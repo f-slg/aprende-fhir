@@ -1,0 +1,964 @@
+{
+ "version": 1,
+ "tarjetas": [
+  {
+   "m": 1,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `id` e `identifier`?",
+   "r": "El `id` lo asigna el servidor y solo vale en ese servidor. El `identifier` es un identificador del mundo real (cédula, historia clínica) que es el mismo en todos los sistemas.",
+   "id": "c001"
+  },
+  {
+   "m": 1,
+   "tipo": "autoeval",
+   "p": "Un elemento tiene cardinalidad `0..*`. ¿Cómo se escribe si tiene un solo valor?",
+   "r": "Como lista: `\"name\": [ { … } ]`. Los elementos que pueden repetirse van siempre entre corchetes.",
+   "id": "c002"
+  },
+  {
+   "m": 1,
+   "tipo": "autoeval",
+   "p": "¿Cómo se escribe la temperatura 38,4 °C en un `valueQuantity`?",
+   "r": "`{\"value\": 38.4, \"unit\": \"°C\", \"system\": \"http://unitsofmeasure.org\", \"code\": \"Cel\"}`: número con punto decimal y sin comillas.",
+   "id": "c003"
+  },
+  {
+   "m": 1,
+   "tipo": "autoeval",
+   "p": "El servidor respondió `201 Created`. ¿Ya sé que mi recurso es correcto?",
+   "r": "No. Solo sabes que el servidor lo guardó. Puede haber descartado elementos o aceptado un recurso al que le falta algo obligatorio. Para saberlo hay que validarlo.",
+   "id": "c004"
+  },
+  {
+   "m": 1,
+   "tipo": "concepto",
+   "p": "¿Cuáles son las tres piezas con las que FHIR organiza la información?",
+   "r": "**Recursos** (las unidades de información), **referencias** (que los enlazan entre sí) y una **API REST** para intercambiarlos.",
+   "id": "c065"
+  },
+  {
+   "m": 1,
+   "tipo": "dato",
+   "p": "¿Qué elemento tiene todo recurso FHIR, y cuáles agrega el servidor?",
+   "r": "Todo recurso tiene `resourceType`. El servidor agrega `id` y `meta` (con `versionId` y `lastUpdated`).",
+   "id": "c066"
+  },
+  {
+   "m": 1,
+   "tipo": "dato",
+   "p": "Nombra los cuatro tipos de datos más usados en FHIR.",
+   "r": "`CodeableConcept` (un concepto codificado), `Identifier` (un identificador del mundo real), `Reference` (un enlace a otro recurso) y `Quantity` (un número con unidad).",
+   "id": "c067"
+  },
+  {
+   "m": 1,
+   "tipo": "concepto",
+   "p": "¿Qué te dice la cardinalidad de un elemento?",
+   "r": "Dos cosas: si es **obligatorio** (el mínimo es 1) y si se **repite** (el máximo es `*`). `1..1` obligatorio y único; `0..*` opcional y repetible.",
+   "id": "c068"
+  },
+  {
+   "m": 1,
+   "tipo": "dato",
+   "p": "¿En qué idioma van los nombres de los elementos y en cuál los contenidos?",
+   "r": "Los **nombres** de FHIR siempre en inglés (`birthDate`, `gender`); los **contenidos** en el idioma que corresponda (español, en este taller).",
+   "id": "c069"
+  },
+  {
+   "m": 1,
+   "tipo": "concepto",
+   "p": "¿Cuáles son los dos tipos de error que devuelve un servidor FHIR?",
+   "r": "Los de **HTTP** (el código de estado: 404, 409, 422) y los de **FHIR** (el `OperationOutcome` en el cuerpo, con un `issue` por cada problema).",
+   "id": "c070"
+  },
+  {
+   "m": 2,
+   "tipo": "autoeval",
+   "p": "¿Por qué el nombre usa extensiones para los dos apellidos?",
+   "r": "Porque `HumanName.family` es un solo texto. Las extensiones estándar `humanname-fathers-family` y `humanname-mothers-family` permiten guardar cada apellido por separado sin perder el texto completo.",
+   "id": "c005"
+  },
+  {
+   "m": 2,
+   "tipo": "autoeval",
+   "p": "Envías un `PUT` solo con el teléfono nuevo. ¿Qué pasa con el nombre y la cédula?",
+   "r": "Se pierden: `PUT` reemplaza el recurso completo por lo que envíes. Siempre se envía el recurso entero, con su `id`.",
+   "id": "c006"
+  },
+  {
+   "m": 2,
+   "tipo": "autoeval",
+   "p": "¿Qué búsqueda usarías para no confundir a Luis con otro paciente del mismo nombre?",
+   "r": "La búsqueda por identificador: `Patient?identifier=<system>|<valor de la cédula>`.",
+   "id": "c007"
+  },
+  {
+   "m": 2,
+   "tipo": "autoeval",
+   "p": "¿Dónde registrarías que Luis es alérgico a la penicilina?",
+   "r": "En un recurso **AllergyIntolerance** que apunte a Luis, no dentro del Patient (módulo 07).",
+   "id": "c008"
+  },
+  {
+   "m": 2,
+   "tipo": "concepto",
+   "p": "¿Qué guarda Patient y qué no?",
+   "r": "Guarda la identidad y los datos **administrativos**: quién es, cómo se le identifica y cómo se le contacta. **Nada clínico**.",
+   "id": "c071"
+  },
+  {
+   "m": 2,
+   "tipo": "sintaxis",
+   "p": "¿Qué pareja de elementos identifica a una persona en el mundo real?",
+   "r": "`system` + `value` dentro de `identifier`: el `system` dice de qué tipo de identificador se trata y `value`, cuál es.",
+   "id": "c072"
+  },
+  {
+   "m": 2,
+   "tipo": "concepto",
+   "p": "¿Para qué sirven las extensiones?",
+   "r": "Para agregar información que el recurso base no contempla, sin romper la compatibilidad: los dos apellidos, el lugar de nacimiento, el código de división político-administrativa.",
+   "id": "c073"
+  },
+  {
+   "m": 2,
+   "tipo": "dato",
+   "p": "¿Cómo ves todas las versiones de un recurso?",
+   "r": "Con `GET /Patient/{id}/_history`. Cada `PUT` crea una versión nueva, que se refleja en `meta.versionId` y en el encabezado `ETag`.",
+   "id": "c074"
+  },
+  {
+   "m": 3,
+   "tipo": "autoeval",
+   "p": "¿A qué dirección se envía una transacción?",
+   "r": "A la raíz del servidor: `POST {{FHIRURL}}`, no a `/Patient` ni a `/Bundle`.",
+   "id": "c009"
+  },
+  {
+   "m": 3,
+   "tipo": "autoeval",
+   "p": "¿Cuándo usarías `batch` en lugar de `transaction`?",
+   "r": "Cuando las operaciones son independientes y prefieres que se guarden las correctas aunque alguna falle. Por ejemplo, una carga masiva de vacunas de muchos centros de salud: no conviene rechazar todo por un registro con error.",
+   "id": "c010"
+  },
+  {
+   "m": 3,
+   "tipo": "autoeval",
+   "p": "¿Para qué sirve `ifNoneExist`?",
+   "r": "Para no crear un recurso si ya existe uno que cumple la búsqueda indicada (aquí, la misma cédula). Evita duplicados cuando se reenvía información.",
+   "id": "c011"
+  },
+  {
+   "m": 3,
+   "tipo": "concepto",
+   "p": "¿Qué es un Bundle y qué le dice su `type`?",
+   "r": "Un Bundle agrupa varios recursos en un solo paquete. Su `type` dice para qué sirve: `transaction`, `batch`, `document`, `searchset`, `collection`.",
+   "id": "c075"
+  },
+  {
+   "m": 3,
+   "tipo": "dato",
+   "p": "¿Qué significa que una transacción sea 'todo o nada'?",
+   "r": "Que el servidor aplica todas las operaciones o ninguna. Si una falla, se revierten las demás y no queda nada a medias.",
+   "id": "c076"
+  },
+  {
+   "m": 3,
+   "tipo": "sintaxis",
+   "p": "¿Para qué sirve `urn:uuid:` en un Bundle?",
+   "r": "Es un identificador **temporal** que permite enlazar recursos que todavía no existen en el servidor: dentro del mismo Bundle, una referencia a `urn:uuid:...` se resuelve al recurso que lo declara.",
+   "id": "c077"
+  },
+  {
+   "m": 4,
+   "tipo": "autoeval",
+   "p": "La Dra. Salazar atiende en dos hospitales. ¿Cuántos Practitioner necesitas?",
+   "r": "Uno solo: es la misma persona. Lo que cambia es su rol en cada lugar, que se modela con un **PractitionerRole** por hospital.",
+   "id": "c012"
+  },
+  {
+   "m": 4,
+   "tipo": "autoeval",
+   "p": "¿Organization o Location para el \"Consultorio 3 de Medicina General\"?",
+   "r": "**Location**: es un lugar físico. La organización es el hospital al que pertenece el consultorio.",
+   "id": "c013"
+  },
+  {
+   "m": 4,
+   "tipo": "autoeval",
+   "p": "¿Por qué hay que crear la red antes que el hospital?",
+   "r": "Porque el hospital la referencia con `partOf`, y el servidor exige que el recurso referenciado exista. Otra opción es enviar ambos en una transacción usando `urn:uuid:` (módulo 03).",
+   "id": "c014"
+  },
+  {
+   "m": 4,
+   "tipo": "decision",
+   "p": "Practitioner, PractitionerRole, Organization y Location: ¿qué es cada uno?",
+   "r": "**Practitioner** es la persona. **PractitionerRole**, su rol en un lugar y una organización. **Organization**, la institución. **Location**, el lugar físico.",
+   "id": "c078"
+  },
+  {
+   "m": 4,
+   "tipo": "sintaxis",
+   "p": "¿Qué elemento construye jerarquías de organizaciones o lugares?",
+   "r": "`partOf`: el hospital es `partOf` la red, el consultorio es `partOf` el hospital. Se recorre con búsquedas por referencia.",
+   "id": "c079"
+  },
+  {
+   "m": 5,
+   "tipo": "autoeval",
+   "p": "Sospechas un dengue y pides la prueba. ¿Qué estados tiene la Condition?",
+   "r": "`clinicalStatus: active` y `verificationStatus: provisional`. Si la prueba sale negativa, se actualiza a `refuted`.",
+   "id": "c015"
+  },
+  {
+   "m": 5,
+   "tipo": "autoeval",
+   "p": "¿La Condition debe apuntar al Encounter o el Encounter a la Condition?",
+   "r": "Pueden hacerlo los dos: `Condition.encounter` dice en qué atención se registró el diagnóstico, y `Encounter.diagnosis` lista los diagnósticos de la atención, con su rol y orden. En el taller usamos `Encounter.diagnosis`.",
+   "id": "c016"
+  },
+  {
+   "m": 5,
+   "tipo": "autoeval",
+   "p": "¿Qué significa el `[x]` en `onset[x]`?",
+   "r": "Que el elemento admite varios tipos de dato y el nombre cambia según el tipo: `onsetDateTime`, `onsetAge`, `onsetPeriod`, `onsetString`... Solo se usa uno.",
+   "id": "c017"
+  },
+  {
+   "m": 5,
+   "tipo": "decision",
+   "p": "¿Qué es Condition y qué es Encounter?",
+   "r": "**Condition** es el problema de salud (el diagnóstico). **Encounter** es la atención: el acto asistencial durante el cual se registró.",
+   "id": "c080"
+  },
+  {
+   "m": 5,
+   "tipo": "dato",
+   "p": "¿Qué dos sistemas de códigos usa el taller para los diagnósticos?",
+   "r": "**CIE-10** (estadística de morbilidad y mortalidad) y **SNOMED CT** (más detallado, para la historia clínica y el apoyo a decisiones). Ambos dentro de un mismo `CodeableConcept`.",
+   "id": "c081"
+  },
+  {
+   "m": 5,
+   "tipo": "concepto",
+   "p": "¿Qué distingue `clinicalStatus` de `verificationStatus`?",
+   "r": "`clinicalStatus` dice **cómo está** el problema (`active`, `resolved`, `remission`). `verificationStatus` dice **qué tan seguro** es el diagnóstico (`provisional`, `confirmed`, `refuted`). Los dos son modificadores.",
+   "id": "c082"
+  },
+  {
+   "m": 5,
+   "tipo": "sintaxis",
+   "p": "¿Qué hace `_include` en una búsqueda?",
+   "r": "Trae en la misma respuesta los recursos **referenciados** por los resultados. Por ejemplo `_include=Encounter:diagnosis` agrega las Condition que cita el Encounter.",
+   "id": "c083"
+  },
+  {
+   "m": 6,
+   "tipo": "autoeval",
+   "p": "¿Por qué la presión arterial no usa `valueRatio` ni `valueString`?",
+   "r": "Porque son dos mediciones distintas, cada una con su propio código LOINC. Con componentes, un sistema puede graficar la sistólica o alertar si la diastólica supera un umbral. Con un texto `\"128/84\"`, no.",
+   "id": "c018"
+  },
+  {
+   "m": 6,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `unit` y `code` en un `valueQuantity`?",
+   "r": "`unit` es lo que lee la persona (`°C`, `latidos/min`). `code` es la unidad UCUM que entiende la máquina (`Cel`, `/min`). Para comparar o convertir se usa `code`.",
+   "id": "c019"
+  },
+  {
+   "m": 6,
+   "tipo": "autoeval",
+   "p": "El servidor aceptó una observación sin `code`. ¿Por qué?",
+   "r": "Porque muchos servidores no validan la cardinalidad al guardar. Que el servidor acepte un recurso no garantiza que sea válido: hay que validarlo.",
+   "id": "c020"
+  },
+  {
+   "m": 6,
+   "tipo": "concepto",
+   "p": "En una Observation, ¿qué dice `code` y qué dice `value[x]`?",
+   "r": "`code` dice **qué** se midió (el concepto, normalmente LOINC); `value[x]`, **cuál fue el resultado**.",
+   "id": "c084"
+  },
+  {
+   "m": 6,
+   "tipo": "dato",
+   "p": "¿Qué exige el perfil de signos vitales?",
+   "r": "Categoría `vital-signs`, código LOINC, paciente, fecha y unidades **UCUM**.",
+   "id": "c085"
+  },
+  {
+   "m": 6,
+   "tipo": "decision",
+   "p": "¿Cuándo se usa `component` en vez de varias Observation?",
+   "r": "Cuando son mediciones que forman parte de **una misma observación** y se toman juntas: la presión sistólica y la diastólica de una misma toma, por ejemplo.",
+   "id": "c086"
+  },
+  {
+   "m": 6,
+   "tipo": "sintaxis",
+   "p": "¿Cómo se escriben los números en JSON de FHIR?",
+   "r": "Con **punto** decimal y **sin comillas**: `38.4`, no `\"38,4\"` ni `\"38.4\"`.",
+   "id": "c087"
+  },
+  {
+   "m": 7,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `criticality` y `reaction.severity`?",
+   "r": "La criticidad es el riesgo de una reacción grave en el futuro. La severidad describe una reacción concreta que ya ocurrió.",
+   "id": "c021"
+  },
+  {
+   "m": 7,
+   "tipo": "autoeval",
+   "p": "Luis dice \"tomo losartán\". ¿MedicationStatement o MedicationRequest?",
+   "r": "**MedicationStatement**: es lo que el paciente informa que toma. Una MedicationRequest es una orden de un prescriptor.",
+   "id": "c022"
+  },
+  {
+   "m": 7,
+   "tipo": "autoeval",
+   "p": "Luis tiene dos hermanos con hipertensión. ¿Cuántos FamilyMemberHistory registras?",
+   "r": "Dos: uno por cada familiar. Si un hermano tuviera también diabetes, iría como otra `condition` en su mismo recurso.",
+   "id": "c023"
+  },
+  {
+   "m": 7,
+   "tipo": "decision",
+   "p": "¿Qué registra cada uno: AllergyIntolerance, MedicationStatement y FamilyMemberHistory?",
+   "r": "**AllergyIntolerance**: el riesgo de reacción a una sustancia. **MedicationStatement**: lo que el paciente dice que toma. **FamilyMemberHistory**: un familiar y sus enfermedades, un recurso por familiar.",
+   "id": "c088"
+  },
+  {
+   "m": 7,
+   "tipo": "concepto",
+   "p": "¿Por qué conviene codificar los antecedentes y no dejarlos en texto?",
+   "r": "Porque codificados sirven para **alertas** automáticas (no recetar penicilina) y para **estimar riesgos**. En texto libre no los puede usar ningún sistema.",
+   "id": "c089"
+  },
+  {
+   "m": 8,
+   "tipo": "autoeval",
+   "p": "¿Por qué se registra una vacuna que no se aplicó?",
+   "r": "Para que quede constancia de que se ofreció y por qué no se aplicó. Sirve para el seguimiento del paciente y para analizar oportunidades perdidas de vacunación.",
+   "id": "c024"
+  },
+  {
+   "m": 8,
+   "tipo": "autoeval",
+   "p": "Una vacuna se transcribe de un carné de papel. ¿Qué cambia?",
+   "r": "`primarySource: false`, y se puede indicar el origen con `reportOrigin`. No se conoce, en general, el lote ni quién vacunó.",
+   "id": "c025"
+  },
+  {
+   "m": 8,
+   "tipo": "autoeval",
+   "p": "¿Por qué `status` es un modificador?",
+   "r": "Porque `not-done` invierte el significado: el resto del recurso describe una vacuna que **no** se aplicó. Un sistema que ignore el estado la contaría como aplicada.",
+   "id": "c026"
+  },
+  {
+   "m": 8,
+   "tipo": "dato",
+   "p": "¿Qué estados usa Immunization para una dosis aplicada y para una que no?",
+   "r": "`completed` si se aplicó; `not-done` si no, y entonces `statusReason` explica por qué.",
+   "id": "c090"
+  },
+  {
+   "m": 8,
+   "tipo": "dato",
+   "p": "¿Qué datos de una vacuna son clave para la seguridad?",
+   "r": "El **lote** (`lotNumber`), el **sitio** de aplicación, la **vía** y **quién** vacunó.",
+   "id": "c091"
+  },
+  {
+   "m": 8,
+   "tipo": "sintaxis",
+   "p": "¿Qué elemento dice qué dosis del esquema es?",
+   "r": "`protocolApplied`, con el número de dosis y la serie a la que pertenece.",
+   "id": "c092"
+  },
+  {
+   "m": 9,
+   "tipo": "autoeval",
+   "p": "Mañana se corrige la presión arterial de Luis con `PUT`. ¿Cambia el documento?",
+   "r": "No. El documento lleva su propia copia de las observaciones. Así debe ser: un documento firmado no cambia; si hay un error, se emite uno nuevo que reemplaza al anterior (`relatesTo`).",
+   "id": "c027"
+  },
+  {
+   "m": 9,
+   "tipo": "autoeval",
+   "p": "¿Qué entrada va primero en un Bundle document?",
+   "r": "La Composition. Después, todos los recursos a los que se refiere.",
+   "id": "c028"
+  },
+  {
+   "m": 9,
+   "tipo": "autoeval",
+   "p": "¿Por qué se usan `urn:uuid:` en lugar de `Patient/1006`?",
+   "r": "Porque el documento debe poder leerse fuera del servidor. `Patient/1006` solo tiene sentido en ese servidor; el `urn:uuid:` apunta a una entrada del propio Bundle.",
+   "id": "c029"
+  },
+  {
+   "m": 9,
+   "tipo": "concepto",
+   "p": "¿Qué caracteriza a un documento clínico en FHIR?",
+   "r": "Es un conjunto **inmutable** y **firmado por un autor**: no se modifica. Si hay un error, se emite uno nuevo que reemplaza al anterior con `relatesTo`.",
+   "id": "c093"
+  },
+  {
+   "m": 9,
+   "tipo": "concepto",
+   "p": "¿Qué papel cumple la Composition dentro de un documento?",
+   "r": "Es su **índice**: el tipo de documento, el autor, la fecha y las secciones, cada una con su código y sus referencias.",
+   "id": "c094"
+  },
+  {
+   "m": 9,
+   "tipo": "dato",
+   "p": "¿A qué dirección se envía un Bundle `document`, y a cuál una transacción?",
+   "r": "El documento, a `/Bundle` (es un recurso que se guarda). La transacción, a la **raíz** del servidor (es una operación que se ejecuta).",
+   "id": "c095"
+  },
+  {
+   "m": 10,
+   "tipo": "autoeval",
+   "p": "¿Practitioner o PractitionerRole en `ServiceRequest.requester`?",
+   "r": "Mejor **PractitionerRole**: dice quién pide la orden, con qué rol y en qué organización. Los dos están permitidos.",
+   "id": "c030"
+  },
+  {
+   "m": 10,
+   "tipo": "autoeval",
+   "p": "¿Cómo sabe el sistema que el informe de la ecografía cumple esa orden?",
+   "r": "Porque el DiagnosticReport tiene `basedOn` apuntando a la ServiceRequest. Con `_revinclude=DiagnosticReport:based-on` se recupera desde la orden.",
+   "id": "c031"
+  },
+  {
+   "m": 10,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `performerType` y `performer`?",
+   "r": "`performerType` dice qué **tipo** de profesional o servicio debe atender (oncología clínica); `performer`, **quién** concretamente (el rol del Dr. Ruiz). Se puede indicar solo el tipo y dejar que el servicio asigne a la persona.",
+   "id": "c032"
+  },
+  {
+   "m": 10,
+   "tipo": "concepto",
+   "p": "¿Qué pide una ServiceRequest?",
+   "r": "Un servicio: un estudio (una ecografía), un procedimiento (una biopsia) o una derivación a otra especialidad.",
+   "id": "c096"
+  },
+  {
+   "m": 10,
+   "tipo": "sintaxis",
+   "p": "¿Cómo se enlaza un resultado con la orden que lo pidió?",
+   "r": "Con `basedOn` apuntando a la ServiceRequest (en Specimen el elemento se llama `request`).",
+   "id": "c097"
+  },
+  {
+   "m": 10,
+   "tipo": "sintaxis",
+   "p": "¿Qué diferencia hay entre `_include` y `_revinclude`?",
+   "r": "`_include` trae los recursos a los que **apuntan** los resultados. `_revinclude` trae los que **apuntan hacia** ellos: desde la orden, los informes que la cumplen.",
+   "id": "c098"
+  },
+  {
+   "m": 11,
+   "tipo": "autoeval",
+   "p": "¿Por qué no se borra la observación de 2,5 cm y se crea otra de 3,5 cm?",
+   "r": "Porque se perdería el rastro: no se sabría que hubo una medida anterior ni cuándo se corrigió. Con `PUT` y `amended`, el historial conserva ambas.",
+   "id": "c033"
+  },
+  {
+   "m": 11,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `bodySite` y un BodyStructure?",
+   "r": "`bodySite` dice dónde, con un código: \"mama izquierda\". BodyStructure identifica **una** estructura concreta del paciente (este tumor) a la que varios recursos pueden apuntar a lo largo del tiempo.",
+   "id": "c034"
+  },
+  {
+   "m": 11,
+   "tipo": "autoeval",
+   "p": "¿Para qué sirven dos códigos en el diagnóstico de cáncer?",
+   "r": "CIE-10 para la estadística de morbilidad y mortalidad; SNOMED CT, más detallado, para la historia clínica y el apoyo a decisiones.",
+   "id": "c035"
+  },
+  {
+   "m": 11,
+   "tipo": "decision",
+   "p": "¿Qué es BodyStructure y qué es Specimen?",
+   "r": "**BodyStructure** identifica una estructura concreta del paciente (este tumor, esta lesión), a la que varios recursos pueden apuntar en el tiempo. **Specimen** es la muestra tomada.",
+   "id": "c099"
+  },
+  {
+   "m": 11,
+   "tipo": "dato",
+   "p": "¿Cómo se corrige un resultado ya emitido?",
+   "r": "Con `PUT` y `status: amended`. El historial conserva la versión anterior: no se borra ni se crea un recurso nuevo.",
+   "id": "c100"
+  },
+  {
+   "m": 11,
+   "tipo": "concepto",
+   "p": "¿Qué agrupa un DiagnosticReport?",
+   "r": "Los resultados (`result`), la muestra (`specimen`) y la **conclusión** interpretativa del profesional.",
+   "id": "c101"
+  },
+  {
+   "m": 11,
+   "tipo": "sintaxis",
+   "p": "¿Cómo se enlaza un diagnóstico con lo que lo sustenta?",
+   "r": "Con `evidence` en la Condition, apuntando a las observaciones o informes que lo respaldan.",
+   "id": "c102"
+  },
+  {
+   "m": 12,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre un CarePlan con `intent: plan` y una ServiceRequest con `intent: order`?",
+   "r": "El plan describe lo que se acordó hacer; la orden es el pedido concreto que alguien debe cumplir. Del plan salen las órdenes, que pueden apuntar a él con `basedOn`.",
+   "id": "c036"
+  },
+  {
+   "m": 12,
+   "tipo": "autoeval",
+   "p": "¿Por qué Goal tiene dos estados?",
+   "r": "`lifecycleStatus` dice en qué etapa está la meta (propuesta, activa, completada); `achievementStatus`, si se está logrando (en curso, mejorando, lograda, no lograda).",
+   "id": "c037"
+  },
+  {
+   "m": 12,
+   "tipo": "autoeval",
+   "p": "Luis decide no aceptar la quimioterapia. ¿Cómo se registra?",
+   "r": "Con un Consent cuya `provision.type` sea `deny` para la quimioterapia, y actualizando la actividad del plan a `cancelled`.",
+   "id": "c038"
+  },
+  {
+   "m": 12,
+   "tipo": "decision",
+   "p": "CareTeam, Goal, CarePlan y Consent: ¿qué aporta cada uno?",
+   "r": "**CareTeam**: quiénes atienden y con qué rol. **Goal**: metas medibles con plazo. **CarePlan**: reúne problema, metas, equipo y actividades. **Consent**: lo que el paciente permite o niega, y bajo qué norma.",
+   "id": "c103"
+  },
+  {
+   "m": 12,
+   "tipo": "concepto",
+   "p": "¿Qué debe tener una Goal para ser útil?",
+   "r": "Ser **medible** y tener **plazo**: un objetivo con su valor esperado y su fecha, no una intención genérica.",
+   "id": "c104"
+  },
+  {
+   "m": 13,
+   "tipo": "autoeval",
+   "p": "El cirujano pide una mastectomía para la próxima semana. ¿Procedure?",
+   "r": "No: todavía no se hizo. Es una **ServiceRequest**. Cuando se realice, se registra el Procedure, que puede apuntar a la orden con `basedOn`.",
+   "id": "c039"
+  },
+  {
+   "m": 13,
+   "tipo": "autoeval",
+   "p": "¿Para qué sirve `reasonReference` si ya hay un `code`?",
+   "r": "`code` dice **qué** se hizo; `reasonReference`, **por qué**, apuntando al diagnóstico concreto del paciente. Permite responder \"¿qué procedimientos se hicieron por este cáncer?\".",
+   "id": "c040"
+  },
+  {
+   "m": 13,
+   "tipo": "decision",
+   "p": "¿Procedure o ServiceRequest?",
+   "r": "**Procedure** es algo que **ya se hizo**. **ServiceRequest** es el pedido de algo que todavía no se ha hecho.",
+   "id": "c105"
+  },
+  {
+   "m": 13,
+   "tipo": "sintaxis",
+   "p": "¿Qué tres elementos completan el registro de un procedimiento?",
+   "r": "`outcome` (cómo resultó), `followUp` (qué seguimiento requiere) y `complication` (qué complicaciones hubo).",
+   "id": "c106"
+  },
+  {
+   "m": 14,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre un Slot y un Appointment?",
+   "r": "El Slot es un intervalo disponible de una agenda; el Appointment es la cita concreta de un paciente, que ocupa uno o más cupos.",
+   "id": "c041"
+  },
+  {
+   "m": 14,
+   "tipo": "autoeval",
+   "p": "Al reservar la cita, ¿cambia solo el estado del cupo?",
+   "r": "No necesariamente. Muchos servidores no actualizan el Slot por su cuenta: el sistema que agenda debe marcarlo como `busy`, como en el paso 14f.",
+   "id": "c042"
+  },
+  {
+   "m": 14,
+   "tipo": "autoeval",
+   "p": "¿Appointment o Encounter para \"Luis recibió el ciclo 1\"?",
+   "r": "Las dos cosas: la cita pasa a `fulfilled` y la atención se registra como un Encounter (con la administración del medicamento del módulo 15).",
+   "id": "c043"
+  },
+  {
+   "m": 14,
+   "tipo": "decision",
+   "p": "Schedule, Slot, Appointment y AppointmentResponse: ¿qué es cada uno?",
+   "r": "**Schedule** es la agenda. **Slot**, cada cupo de esa agenda. **Appointment**, la cita concreta. **AppointmentResponse**, la respuesta de un participante a la invitación.",
+   "id": "c107"
+  },
+  {
+   "m": 14,
+   "tipo": "dato",
+   "p": "¿Qué recorrido de estados sigue una cita?",
+   "r": "De `booked` a `fulfilled` (se cumplió), `cancelled` (se canceló) o `noshow` (el paciente no acudió). **Nunca se borra.**",
+   "id": "c108"
+  },
+  {
+   "m": 14,
+   "tipo": "error",
+   "p": "Buscas una cita recién creada y el servidor no la devuelve. ¿Qué pasa?",
+   "r": "Puede estar reutilizando una búsqueda reciente de su caché. Envía `Cache-Control: no-cache` cuando necesites el dato fresco.",
+   "id": "c109"
+  },
+  {
+   "m": 15,
+   "tipo": "autoeval",
+   "p": "La enfermera registra que administró la dosis de las 08:00. ¿Qué recurso?",
+   "r": "**MedicationAdministration**, con `request` apuntando a la MedicationRequest que se cumple.",
+   "id": "c044"
+  },
+  {
+   "m": 15,
+   "tipo": "autoeval",
+   "p": "¿Por qué no se borra la receta de tamoxifeno al suspenderla?",
+   "r": "Porque es parte de la historia del paciente: se prescribió, se tomó y se suspendió por intolerancia. Esa información sirve para no volver a indicarlo. Se actualiza a `stopped` con su `statusReason`.",
+   "id": "c045"
+  },
+  {
+   "m": 15,
+   "tipo": "autoeval",
+   "p": "¿Para qué sirve `supportingInformation` en la receta de doxorrubicina?",
+   "r": "Para enlazar los datos que justifican la dosis (la superficie corporal), de modo que se pueda verificar el cálculo.",
+   "id": "c046"
+  },
+  {
+   "m": 15,
+   "tipo": "decision",
+   "p": "¿Qué diferencia MedicationRequest de MedicationAdministration?",
+   "r": "**MedicationRequest** es la orden (lo que se prescribió). **MedicationAdministration** es lo que realmente se administró. `request` enlaza la segunda con la primera.",
+   "id": "c110"
+  },
+  {
+   "m": 15,
+   "tipo": "concepto",
+   "p": "¿Qué combina el elemento `Dosage`?",
+   "r": "Un **texto** para que lo lea una persona (`text`) y los **datos estructurados** equivalentes (dosis, vía, frecuencia) para que los procese una máquina.",
+   "id": "c111"
+  },
+  {
+   "m": 15,
+   "tipo": "dato",
+   "p": "¿Cómo se suspende una receta?",
+   "r": "Se actualiza a `status: stopped` con su `statusReason`. **No se borra**: forma parte de la historia del paciente.",
+   "id": "c112"
+  },
+  {
+   "m": 16,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre Questionnaire y QuestionnaireResponse?",
+   "r": "Questionnaire es la plantilla (las preguntas); QuestionnaireResponse, las respuestas de una persona en un momento.",
+   "id": "c047"
+  },
+  {
+   "m": 16,
+   "tipo": "autoeval",
+   "p": "¿Cómo se sabe a qué pregunta corresponde cada respuesta?",
+   "r": "Por el `linkId`, que es el mismo en la pregunta y en la respuesta.",
+   "id": "c048"
+  },
+  {
+   "m": 16,
+   "tipo": "autoeval",
+   "p": "¿Para qué sirve extraer el dolor como una Observation?",
+   "r": "Para poder buscarlo, graficarlo y analizarlo como cualquier otro dato clínico, sin abrir cada formulario. `derivedFrom` conserva el vínculo con la respuesta original.",
+   "id": "c049"
+  },
+  {
+   "m": 16,
+   "tipo": "decision",
+   "p": "¿Questionnaire o QuestionnaireResponse?",
+   "r": "**Questionnaire** es la plantilla: las preguntas. **QuestionnaireResponse** son las respuestas de una persona en un momento dado.",
+   "id": "c113"
+  },
+  {
+   "m": 16,
+   "tipo": "sintaxis",
+   "p": "¿Qué identifica un Questionnaire en todas partes, y qué enlaza cada respuesta con su pregunta?",
+   "r": "La `url` canónica identifica el cuestionario. El `linkId` enlaza cada respuesta con su pregunta.",
+   "id": "c114"
+  },
+  {
+   "m": 16,
+   "tipo": "sintaxis",
+   "p": "¿Qué elemento conserva el vínculo entre una Observation extraída y la respuesta original?",
+   "r": "`derivedFrom`, apuntando a la QuestionnaireResponse de la que salió el dato.",
+   "id": "c115"
+  },
+  {
+   "m": 17,
+   "tipo": "autoeval",
+   "p": "¿Cómo buscas las vacunas de un paciente si solo conoces su cédula?",
+   "r": "Con una búsqueda encadenada: `Immunization?patient.identifier=<system>|<cédula>`.",
+   "id": "c050"
+  },
+  {
+   "m": 17,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `_include` y `_has`?",
+   "r": "`_include` **agrega** al resultado los recursos relacionados. `_has` **filtra**: devuelve los recursos que tienen otros recursos que cumplen una condición, sin agregarlos.",
+   "id": "c051"
+  },
+  {
+   "m": 17,
+   "tipo": "autoeval",
+   "p": "El servidor responde 409 a tu `PUT` con `If-Match`. ¿Qué haces?",
+   "r": "Vuelves a leer el recurso (que tiene cambios de otra persona), aplicas tu cambio sobre esa versión y lo envías con el `If-Match` de la versión nueva.",
+   "id": "c052"
+  },
+  {
+   "m": 17,
+   "tipo": "dato",
+   "p": "Nombra los tipos de parámetro de búsqueda.",
+   "r": "`string`, `token`, `reference`, `date`, `quantity`, `number` y `uri`. El tipo determina cómo se escribe el valor.",
+   "id": "c116"
+  },
+  {
+   "m": 17,
+   "tipo": "sintaxis",
+   "p": "¿Qué prefijos comparan valores y qué significan?",
+   "r": "`eq` (igual, por defecto), `ne` (distinto), `gt`/`lt` (mayor/menor), `ge`/`le` (mayor o igual / menor o igual), `sa`/`eb` (empieza después / termina antes).",
+   "id": "c117"
+  },
+  {
+   "m": 17,
+   "tipo": "sintaxis",
+   "p": "¿Cómo se escribe un rango de fechas en una búsqueda?",
+   "r": "Repitiendo el parámetro: `date=ge2025-04-01&date=lt2025-05-01` es 'en abril de 2025'.",
+   "id": "c118"
+  },
+  {
+   "m": 17,
+   "tipo": "sintaxis",
+   "p": "¿Qué hacen los modificadores `:exact`, `:not` y `:missing`?",
+   "r": "`:exact` exige el texto idéntico (mayúsculas y tildes incluidas). `:not` excluye ese código. `:missing=true` devuelve los recursos a los que **falta** ese elemento.",
+   "id": "c119"
+  },
+  {
+   "m": 17,
+   "tipo": "sintaxis",
+   "p": "¿Cómo pides solo el total de resultados, sin los recursos?",
+   "r": "Con `_summary=count`. Devuelve únicamente el número: ideal para indicadores.",
+   "id": "c120"
+  },
+  {
+   "m": 17,
+   "tipo": "error",
+   "p": "¿Cómo se recorren todas las páginas de una búsqueda?",
+   "r": "Siguiendo la relación `next` del elemento `link` que devuelve el servidor, hasta que no aparezca. **No construyas tú la dirección** de la página siguiente.",
+   "id": "c121"
+  },
+  {
+   "m": 17,
+   "tipo": "concepto",
+   "p": "¿Para qué sirve `If-Match` en un PUT?",
+   "r": "Para el control de concurrencia: actualiza solo si el recurso **sigue** en la versión que leíste. Evita que dos personas se pisen los cambios.",
+   "id": "c122"
+  },
+  {
+   "m": 18,
+   "tipo": "autoeval",
+   "p": "¿LOINC es un CodeSystem o un ValueSet?",
+   "r": "Un **CodeSystem**: define los códigos. \"Los códigos LOINC de signos vitales\" sería un ValueSet.",
+   "id": "c053"
+  },
+  {
+   "m": 18,
+   "tipo": "autoeval",
+   "p": "Un perfil, ¿puede volver opcional un elemento obligatorio de la base?",
+   "r": "No. Un perfil solo **restringe**: puede volver obligatorio lo opcional, pero no al revés.",
+   "id": "c054"
+  },
+  {
+   "m": 18,
+   "tipo": "autoeval",
+   "p": "`$validate` respondió `200 OK`. ¿El recurso es válido?",
+   "r": "No necesariamente: hay que leer los `issue` del `OperationOutcome`. El `200` solo dice que la operación se ejecutó.",
+   "id": "c055"
+  },
+  {
+   "m": 18,
+   "tipo": "decision",
+   "p": "¿Qué diferencia un CodeSystem de un ValueSet?",
+   "r": "El **CodeSystem** define los códigos y su significado (LOINC, SNOMED CT). El **ValueSet** selecciona un subconjunto de códigos para un uso concreto.",
+   "id": "c123"
+  },
+  {
+   "m": 18,
+   "tipo": "dato",
+   "p": "¿Qué cuatro operaciones responde un servidor de terminología?",
+   "r": "`$lookup` (qué significa un código), `$validate-code` (¿pertenece a este ValueSet?), `$expand` (lista los códigos del ValueSet) y `$subsumes` (¿uno engloba al otro?).",
+   "id": "c124"
+  },
+  {
+   "m": 18,
+   "tipo": "concepto",
+   "p": "¿Qué es un perfil y qué es una guía de implementación?",
+   "r": "Un **perfil** es una StructureDefinition con `derivation: constraint` que restringe un recurso. Una **guía de implementación** reúne perfiles, terminologías y reglas para un caso de uso.",
+   "id": "c125"
+  },
+  {
+   "m": 18,
+   "tipo": "concepto",
+   "p": "¿Qué hace `$validate` y dónde se lee el resultado?",
+   "r": "Revisa un recurso **sin guardarlo**, con o sin perfil. El resultado está en los `issue` del `OperationOutcome`, no en el código HTTP.",
+   "id": "c126"
+  },
+  {
+   "m": 19,
+   "tipo": "autoeval",
+   "p": "¿Cuáles son las tres secciones obligatorias del IPS?",
+   "r": "Medicación (`10160-0`), alergias e intolerancias (`48765-2`) y problemas (`11450-4`).",
+   "id": "c056"
+  },
+  {
+   "m": 19,
+   "tipo": "autoeval",
+   "p": "Un paciente no tiene alergias conocidas. ¿Se omite la sección?",
+   "r": "No. Se incluye con un recurso que afirma que no hay alergias conocidas, o con un `emptyReason`. Omitirla no permite distinguir \"no tiene\" de \"no sabemos\".",
+   "id": "c057"
+  },
+  {
+   "m": 19,
+   "tipo": "autoeval",
+   "p": "El documento que devolvió `$document`, ¿se puede enviar tal cual?",
+   "r": "No sin revisarlo: le faltan el `identifier` y el `timestamp` que exige todo documento, y trae recursos que el resumen no necesita. Hay que completarlo y validarlo.",
+   "id": "c058"
+  },
+  {
+   "m": 19,
+   "tipo": "autoeval",
+   "p": "¿Por qué el error del IPS sin alergias no lo detecta la especificación base?",
+   "r": "Porque para la base es un documento válido: es la **guía IPS** la que exige esa sección. Por eso se valida contra el perfil de la guía, no solo contra FHIR.",
+   "id": "c059"
+  },
+  {
+   "m": 19,
+   "tipo": "concepto",
+   "p": "¿Qué es el IPS y para qué sirve?",
+   "r": "El **International Patient Summary**: un resumen mínimo del paciente para atención **no planificada**, pensado para cruzar fronteras. Es un Bundle `document` que sigue la guía `hl7.fhir.uv.ips`.",
+   "id": "c127"
+  },
+  {
+   "m": 19,
+   "tipo": "dato",
+   "p": "¿Qué hace la operación `$document` y qué le falta a su resultado?",
+   "r": "Arma el documento en el servidor a partir de una Composition. Al resultado le faltan el `identifier` y el `timestamp` que exige todo documento, y trae recursos que el resumen no necesita.",
+   "id": "c128"
+  },
+  {
+   "m": 20,
+   "tipo": "autoeval",
+   "p": "¿Por qué el validador oficial de HL7 no revisa un ViewDefinition?",
+   "r": "Porque no es un recurso de FHIR R4. Está definido en la guía de implementación SQL on FHIR, no en la especificación base. Quien lo valida es el motor que lo ejecuta: en R, `vista_validar()`.",
+   "id": "c060"
+  },
+  {
+   "m": 20,
+   "tipo": "autoeval",
+   "p": "¿Qué diferencia hay entre `where` y `forEach`?",
+   "r": "`where` **descarta recursos enteros**: los que no cumplen la condición no aparecen. `forEach` **multiplica filas**: por cada elemento que devuelve la expresión sale una fila del mismo recurso.",
+   "id": "c061"
+  },
+  {
+   "m": 20,
+   "tipo": "autoeval",
+   "p": "Tu vista devuelve 6 filas pero el paciente tiene 5 observaciones. ¿Está mal?",
+   "r": "No necesariamente. Si usaste `unionAll` para abrir los componentes de la presión arterial, un panel se convirtió en dos filas. La fila ya no es \"una observación\", es \"una medición\": para contar observaciones, cuenta los valores distintos de `id`.",
+   "id": "c062"
+  },
+  {
+   "m": 20,
+   "tipo": "autoeval",
+   "p": "Una columna sale entera vacía y no hubo ningún error. ¿Qué miras primero?",
+   "r": "La ruta. FHIRPath no da error al pedir un elemento que no existe: devuelve vacío, igual que un elemento que existe pero no está. Revisa la ortografía (`family`, no `familia`) y los avisos del modelo R4, y prueba la expresión suelta con `vista_fhirpath()`.",
+   "id": "c063"
+  },
+  {
+   "m": 20,
+   "tipo": "autoeval",
+   "p": "¿Cuándo usarías `forEachOrNull` en vez de `forEach`?",
+   "r": "Cuando los recursos sin ese elemento **tienen que seguir apareciendo**: un paciente sin dirección en un censo, o uno sin reacciones registradas en una tabla de alergias. Con `forEach` desaparecen de la tabla y el denominador de tu indicador se encoge sin avisar.",
+   "id": "c064"
+  },
+  {
+   "m": 20,
+   "tipo": "concepto",
+   "p": "¿Qué describe un ViewDefinition?",
+   "r": "Cómo convertir recursos FHIR en una **tabla plana**, de forma portable: qué tipo de recurso leer, qué filas producir y qué columnas tiene cada fila.",
+   "id": "c129"
+  },
+  {
+   "m": 20,
+   "tipo": "sintaxis",
+   "p": "En un ViewDefinition, ¿qué hace cada uno: `resource`, `where` y `select`?",
+   "r": "`resource` elige el tipo de recurso. `where` **descarta recursos enteros**. `select` dice **qué filas y qué columnas** salen.",
+   "id": "c130"
+  },
+  {
+   "m": 20,
+   "tipo": "decision",
+   "p": "¿Qué diferencia `forEach` de `forEachOrNull`?",
+   "r": "Con `forEach`, si la expresión no devuelve elementos el **recurso desaparece** de la tabla. Con `forEachOrNull` queda **una fila con las columnas vacías**.",
+   "id": "c131"
+  },
+  {
+   "m": 20,
+   "tipo": "sintaxis",
+   "p": "¿Qué regla deben cumplir las ramas de un `unionAll`?",
+   "r": "Producir **las mismas columnas, con los mismos nombres y en el mismo orden**: se apilan por posición, no por nombre.",
+   "id": "c132"
+  },
+  {
+   "m": 20,
+   "tipo": "dato",
+   "p": "¿Desde qué número empieza `%rowIndex`, y desde cuál los índices de los mensajes de error?",
+   "r": "`%rowIndex` empieza en **0**. Los índices de los mensajes (`select[1].column[2]`) empiezan en **1**.",
+   "id": "c133"
+  },
+  {
+   "m": 20,
+   "tipo": "sintaxis",
+   "p": "¿Para qué sirven `getResourceKey()` y `getReferenceKey()`?",
+   "r": "Son las **claves** que permiten unir las tablas entre sí: la primera da la clave del recurso actual; la segunda, la del recurso al que apunta una referencia. Con un tipo, `getReferenceKey(Patient)` solo devuelve la clave si la referencia es de ese tipo.",
+   "id": "c134"
+  },
+  {
+   "m": 20,
+   "tipo": "error",
+   "p": "Una columna sale vacía y el motor no dio ningún error. ¿Por qué no es un error?",
+   "r": "Porque FHIRPath devuelve una colección vacía tanto si el elemento no existe como si existe pero está vacío. Por eso un elemento mal escrito es solo un **aviso**, no un error.",
+   "id": "c135"
+  },
+  {
+   "m": 20,
+   "tipo": "dato",
+   "p": "¿Por qué las reglas de nombres de columna son tan estrictas?",
+   "r": "Porque una columna de una vista acaba siendo una columna de una tabla SQL: debe empezar por letra y usar solo letras, números y `_`. Nada de espacios, tildes ni guiones.",
+   "id": "c136"
+  },
+  {
+   "m": 20,
+   "tipo": "decision",
+   "p": "¿Cuándo cambiar a `vista_ejecutar_duckdb()` en vez de `vista_ejecutar()`?",
+   "r": "Cuando los datos **no caben en memoria**. Para pocos recursos el motor DuckDB es más lento, porque montar la consulta cuesta más que recorrerlos.",
+   "id": "c137"
+  }
+ ]
+}
