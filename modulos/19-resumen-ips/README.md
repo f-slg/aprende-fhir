@@ -1,6 +1,6 @@
 # Módulo 19 · Resumen del paciente (IPS)
 
-[← Módulo 18](../18-terminologias-y-perfiles/README.md) · [Inicio](../../README.md)
+[← Módulo 18](../18-terminologias-y-perfiles/README.md) · [Inicio](../../README.md) · [Módulo 20 →](../20-sql-on-fhir/README.md)
 
 > **Nivel:** avanzado · **Duración:** 90 minutos · **Necesitas:** módulos 01 a 18
 

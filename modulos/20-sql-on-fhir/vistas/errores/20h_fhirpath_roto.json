@@ -1,0 +1,14 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes_fhirpath_roto",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"},
+        {"name": "sexo", "path": "gender.where("}
+      ]
+    }
+  ]
+}

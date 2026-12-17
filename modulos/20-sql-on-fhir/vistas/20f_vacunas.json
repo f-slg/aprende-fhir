@@ -1,0 +1,24 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "vacunas_taller",
+  "title": "Vacunas registradas",
+  "description": "Una fila por Immunization, aplicada o no. La columna estado distingue 'completed' de 'not-done': contar filas sin mirar el estado sobrestima la cobertura.",
+  "status": "active",
+  "resource": "Immunization",
+  "constant": [
+    {"name": "cvx", "valueString": "http://hl7.org/fhir/sid/cvx"}
+  ],
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()", "description": "Clave del registro"},
+        {"name": "paciente", "path": "patient.getReferenceKey(Patient)", "description": "Clave del paciente"},
+        {"name": "estado", "path": "status", "type": "code", "description": "completed, not-done, entered-in-error"},
+        {"name": "fecha", "path": "occurrence.ofType(dateTime)", "type": "dateTime", "description": "Fecha de aplicación o de la decisión de diferirla"},
+        {"name": "codigo_cvx", "path": "vaccineCode.coding.where(system = %cvx).code.first()", "type": "code", "description": "Código CVX de la vacuna"},
+        {"name": "vacuna", "path": "vaccineCode.text", "type": "string", "description": "Nombre de la vacuna"},
+        {"name": "lote", "path": "lotNumber", "type": "string", "description": "Número de lote (vacío si no se aplicó)"}
+      ]
+    }
+  ]
+}

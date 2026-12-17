@@ -1,0 +1,14 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes_con_errata",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"},
+        {"name": "apellidos", "path": "name.familia", "type": "string"}
+      ]
+    }
+  ]
+}

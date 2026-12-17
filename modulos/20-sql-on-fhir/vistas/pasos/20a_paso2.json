@@ -1,0 +1,15 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"},
+        {"name": "sexo", "path": "gender", "type": "code"},
+        {"name": "nacimiento", "path": "birthDate", "type": "date"}
+      ]
+    }
+  ]
+}
