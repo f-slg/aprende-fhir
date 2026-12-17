@@ -1,0 +1,13 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"}
+      ]
+    }
+  ]
+}

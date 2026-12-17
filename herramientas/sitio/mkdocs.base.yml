@@ -80,6 +80,9 @@ not_in_nav: |
   /modulos/*/soluciones/*
   /modulos/*/pasos/*
   /modulos/*/errores/*
+  /modulos/*/vistas/*
+  /modulos/*/vistas/pasos/*
+  /modulos/*/vistas/errores/*
 
 validation:
   links:

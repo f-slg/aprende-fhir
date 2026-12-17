@@ -1,0 +1,30 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes",
+  "title": "Pacientes del taller",
+  "description": "Una fila por paciente con su cédula, sexo, fecha de nacimiento y la dirección de residencia. La dirección es la primera con uso 'home' o sin uso indicado; si no hay ninguna, las columnas de dirección quedan vacías.",
+  "status": "active",
+  "resource": "Patient",
+  "constant": [
+    {"name": "sid_cedula", "valueString": "https://f-slg.github.io/aprende-fhir/sid/cedula"}
+  ],
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()", "description": "Clave del paciente"},
+        {"name": "cedula", "path": "identifier.where(system = %sid_cedula).value.first()", "type": "string", "description": "Cédula de identidad (ficticia)"},
+        {"name": "sexo", "path": "gender", "type": "code", "description": "Sexo administrativo"},
+        {"name": "nacimiento", "path": "birthDate", "type": "date", "description": "Fecha de nacimiento"}
+      ]
+    },
+    {
+      "forEachOrNull": "address.where(use = 'home' or use.empty()).first()",
+      "column": [
+        {"name": "ciudad", "path": "city", "type": "string", "description": "Ciudad o parroquia"},
+        {"name": "canton", "path": "district", "type": "string", "description": "Cantón"},
+        {"name": "provincia", "path": "state", "type": "string", "description": "Provincia"},
+        {"name": "pais", "path": "country", "type": "string", "description": "País (ISO 3166)"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes_mal_nombradas",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"},
+        {"name": "fecha nacimiento", "path": "birthDate", "type": "date"}
+      ]
+    }
+  ]
+}

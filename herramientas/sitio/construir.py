@@ -20,7 +20,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SITIO = os.path.join(RAIZ, ".sitio")
 DOCS = os.path.join(SITIO, "docs")
 NIVELES = [("Nivel básico", range(1, 7)), ("Nivel intermedio", range(7, 17)),
-           ("Nivel avanzado", range(17, 20))]
+           ("Nivel avanzado", range(17, 21))]
 
 # --- 1. Copiar el contenido ---------------------------------------------------------
 shutil.rmtree(SITIO, ignore_errors=True)
