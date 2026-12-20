@@ -1,0 +1,2769 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Taller práctico de HL7 FHIR R4 en español, paso a paso, con un caso clínico ecuatoriano ficticio. Para Postman, R o curl.">
+      
+      
+        <meta name="author" content="Dr. Fabricio Salas Guerrero">
+      
+      
+        <link rel="canonical" href="https://f-slg.github.io/aprende-fhir/modulos/20-sql-on-fhir/">
+      
+      
+        <link rel="prev" href="../19-resumen-ips/">
+      
+      
+      
+      <link rel="icon" href="../../imagenes/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>20 · SQL on FHIR: de recursos a tablas - Aprende FHIR desde cero</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../estilos/taller.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#módulo-20--sql-on-fhir-de-recursos-a-tablas" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Aprende FHIR desde cero" class="md-header__button md-logo" aria-label="Aprende FHIR desde cero" data-md-component="logo">
+      
+  <img src="../../imagenes/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Aprende FHIR desde cero
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              20 · SQL on FHIR: de recursos a tablas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/f-slg/aprende-fhir" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    f-slg/aprende-fhir
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Aprende FHIR desde cero" class="md-nav__button md-logo" aria-label="Aprende FHIR desde cero" data-md-component="logo">
+      
+  <img src="../../imagenes/logo.png" alt="logo">
+
+    </a>
+    Aprende FHIR desde cero
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/f-slg/aprende-fhir" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    f-slg/aprende-fhir
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Nivel básico
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Nivel básico
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-fundamentos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    01 · Fundamentos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-patient/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    02 · Patient: el paciente
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-transacciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    03 · Transacciones: varios recursos a la vez
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-profesionales-y-organizaciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    04 · Profesionales y organizaciones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-diagnostico-y-encuentro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    05 · Diagnóstico y encuentro
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-observaciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    06 · Observaciones: signos vitales y tipos de valor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Nivel intermedio
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Nivel intermedio
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-antecedentes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    07 · Antecedentes: alergias, medicación habitual y familia
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-vacunacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    08 · Vacunación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-documentos-clinicos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    09 · Documentos clínicos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-ordenes-y-derivacion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    10 · Órdenes y derivación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-anatomia-patologica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    11 · Anatomía patológica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-plan-y-consentimiento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    12 · Plan y consentimiento
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-procedimientos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    13 · Procedimientos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-citas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    14 · Citas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-medicamentos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    15 · Medicamentos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-seguimiento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    16 · Seguimiento: cuestionarios y resultados informados por el paciente
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Nivel avanzado
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Nivel avanzado
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-busquedas-y-versiones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    17 · Búsquedas avanzadas y versiones
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-terminologias-y-perfiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    18 · Terminologías y perfiles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19-resumen-ips/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    19 · Resumen del paciente (IPS)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    20 · SQL on FHIR: de recursos a tablas
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    20 · SQL on FHIR: de recursos a tablas
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lo-que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lo que vas a aprender
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      La historia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-del-recurso-viewdefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha del recurso: ViewDefinition
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-qué-hay-dentro-de-un-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: qué hay dentro de un select
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-las-columnas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: las columnas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-getresourcekey-y-getreferencekey" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: getResourceKey() y getReferenceKey()
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-qué-este-módulo-solo-tiene-camino-de-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      Por qué este módulo solo tiene camino de R
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparar-el-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparar el entorno
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20a--la-vista-de-pacientes-paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      20a · La vista de pacientes, paso a paso
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20a · La vista de pacientes, paso a paso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paso-1--lo-mínimo-que-es-una-vista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1 · Lo mínimo que es una vista
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-2--las-columnas-directas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2 · Las columnas directas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-3--la-cédula-con-una-constante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3 · La cédula, con una constante
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-4--la-dirección-en-un-segundo-nivel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4 · La dirección, en un segundo nivel
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejercicios
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#20b--foreach-una-fila-por-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      20b · forEach: una fila por nombre
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20c--where-y-constant-los-signos-vitales" class="md-nav__link">
+    <span class="md-ellipsis">
+      20c · where y constant: los signos vitales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20d--unionall-aplanar-la-presión-arterial" class="md-nav__link">
+    <span class="md-ellipsis">
+      20d · unionAll: aplanar la presión arterial
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20e--diagnósticos-cuando-falta-un-código" class="md-nav__link">
+    <span class="md-ellipsis">
+      20e · Diagnósticos: cuando falta un código
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20f--vacunas-por-qué-el-estado-importa" class="md-nav__link">
+    <span class="md-ellipsis">
+      20f · Vacunas: por qué el estado importa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-a-propósito" class="md-nav__link">
+    <span class="md-ellipsis">
+      Errores a propósito
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Errores a propósito">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#20g--un-nombre-de-columna-que-sql-no-acepta" class="md-nav__link">
+    <span class="md-ellipsis">
+      20g · Un nombre de columna que SQL no acepta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20h--fhirpath-que-no-compila" class="md-nav__link">
+    <span class="md-ellipsis">
+      20h · FHIRPath que no compila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20i--ramas-de-unionall-desalineadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      20i · Ramas de unionAll desalineadas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20j--un-elemento-que-no-existe-aviso-no-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      20j · Un elemento que no existe: aviso, no error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-catálogo-vistas-que-ya-están-escritas" class="md-nav__link">
+    <span class="md-ellipsis">
+      El catálogo: vistas que ya están escritas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unir-dos-tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unir dos tablas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-motor-duckdb-cuando-son-millones" class="md-nav__link">
+    <span class="md-ellipsis">
+      El motor DuckDB: cuando son millones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contra-el-servidor-del-taller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contra el servidor del taller
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-pensar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para pensar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluación" class="md-nav__link">
+    <span class="md-ellipsis">
+      Autoevaluación
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resumen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecutar-este-módulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejecutar este módulo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-seguir" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para seguir
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lo-que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lo que vas a aprender
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      La historia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-del-recurso-viewdefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha del recurso: ViewDefinition
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-qué-hay-dentro-de-un-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: qué hay dentro de un select
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-las-columnas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: las columnas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ficha-getresourcekey-y-getreferencekey" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ficha: getResourceKey() y getReferenceKey()
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-qué-este-módulo-solo-tiene-camino-de-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      Por qué este módulo solo tiene camino de R
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparar-el-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparar el entorno
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20a--la-vista-de-pacientes-paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      20a · La vista de pacientes, paso a paso
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20a · La vista de pacientes, paso a paso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paso-1--lo-mínimo-que-es-una-vista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1 · Lo mínimo que es una vista
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-2--las-columnas-directas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2 · Las columnas directas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-3--la-cédula-con-una-constante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3 · La cédula, con una constante
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-4--la-dirección-en-un-segundo-nivel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4 · La dirección, en un segundo nivel
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejercicios
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#20b--foreach-una-fila-por-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      20b · forEach: una fila por nombre
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20c--where-y-constant-los-signos-vitales" class="md-nav__link">
+    <span class="md-ellipsis">
+      20c · where y constant: los signos vitales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20d--unionall-aplanar-la-presión-arterial" class="md-nav__link">
+    <span class="md-ellipsis">
+      20d · unionAll: aplanar la presión arterial
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20e--diagnósticos-cuando-falta-un-código" class="md-nav__link">
+    <span class="md-ellipsis">
+      20e · Diagnósticos: cuando falta un código
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20f--vacunas-por-qué-el-estado-importa" class="md-nav__link">
+    <span class="md-ellipsis">
+      20f · Vacunas: por qué el estado importa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-a-propósito" class="md-nav__link">
+    <span class="md-ellipsis">
+      Errores a propósito
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Errores a propósito">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#20g--un-nombre-de-columna-que-sql-no-acepta" class="md-nav__link">
+    <span class="md-ellipsis">
+      20g · Un nombre de columna que SQL no acepta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20h--fhirpath-que-no-compila" class="md-nav__link">
+    <span class="md-ellipsis">
+      20h · FHIRPath que no compila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20i--ramas-de-unionall-desalineadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      20i · Ramas de unionAll desalineadas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20j--un-elemento-que-no-existe-aviso-no-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      20j · Un elemento que no existe: aviso, no error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-catálogo-vistas-que-ya-están-escritas" class="md-nav__link">
+    <span class="md-ellipsis">
+      El catálogo: vistas que ya están escritas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unir-dos-tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unir dos tablas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-motor-duckdb-cuando-son-millones" class="md-nav__link">
+    <span class="md-ellipsis">
+      El motor DuckDB: cuando son millones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contra-el-servidor-del-taller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contra el servidor del taller
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-pensar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para pensar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluación" class="md-nav__link">
+    <span class="md-ellipsis">
+      Autoevaluación
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resumen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecutar-este-módulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejecutar este módulo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-seguir" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para seguir
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/f-slg/aprende-fhir/edit/main/modulos/20-sql-on-fhir/README.md" title="Editar esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="módulo-20--sql-on-fhir-de-recursos-a-tablas">Módulo 20 · SQL on FHIR: de recursos a tablas<a class="headerlink" href="#módulo-20--sql-on-fhir-de-recursos-a-tablas" title="Permanent link">&para;</a></h1>
+<p><a href="../19-resumen-ips/">← Módulo 19</a> · <a href="../../">Inicio</a></p>
+<blockquote>
+<p><strong>Nivel:</strong> avanzado · <strong>Duración:</strong> 90 minutos · <strong>Necesitas:</strong> módulos 01 a 19
+(este módulo consulta el expediente completo de Luis) y R.
+No tiene camino de Postman ni de curl: lee <a href="#por-qué-este-módulo-solo-tiene-camino-de-r">por qué</a>.</p>
+</blockquote>
+<h2 id="lo-que-vas-a-aprender">Lo que vas a aprender<a class="headerlink" href="#lo-que-vas-a-aprender" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Qué es un <strong>ViewDefinition</strong> y por qué no es un recurso de FHIR R4.</li>
+<li>A leer y escribir su estructura: <code>resource</code>, <code>select</code>, <code>column</code>, <code>where</code>
+   y <code>constant</code>.</li>
+<li>A construir una vista <strong>paso a paso</strong>, de una columna a una tabla completa.</li>
+<li>A multiplicar filas con <strong><code>forEach</code></strong> y a conservar las vacías con
+   <strong><code>forEachOrNull</code></strong>.</li>
+<li>A unir ramas con <strong><code>unionAll</code></strong> para aplanar paneles como la presión
+   arterial.</li>
+<li>A enlazar tablas entre sí con <strong><code>getResourceKey()</code></strong> y
+   <strong><code>getReferenceKey()</code></strong>.</li>
+<li>A <strong>leer los errores</strong> del validador de vistas, y a distinguir un error de
+   un aviso.</li>
+</ol>
+<h2 id="la-historia">La historia<a class="headerlink" href="#la-historia" title="Permanent link">&para;</a></h2>
+<p>El expediente de Luis ya está completo: 60 recursos, de la primera consulta
+al IPS. Hasta ahora lo recorriste recurso por recurso, leyendo JSON.</p>
+<p>Ahora llega otra pregunta. La unidad de epidemiología del hospital prepara el
+informe trimestral y necesita <strong>una tabla</strong>: una fila por paciente, otra por
+signo vital, otra por diagnóstico. No quiere JSON anidado; quiere algo que
+entre en una hoja de cálculo, en un gráfico y en una consulta SQL.</p>
+<p>Podrías escribir un script que recorra el JSON y arme la tabla. El problema
+es que ese script solo sirve para ti: no se puede revisar, no se puede
+compartir y, cuando el informe cambie, hay que tocar código.</p>
+<p><strong>SQL on FHIR</strong> resuelve eso. Describes la tabla <strong>una vez</strong>, en un archivo
+JSON llamado <code>ViewDefinition</code>, y ese archivo lo ejecuta cualquier
+implementación compatible: fhirviews en R, Pathling en Spark, Aidbox en
+PostgreSQL. La definición viaja; el motor cambia.</p>
+<blockquote>
+<p><strong>Esto ya no es la API REST.</strong> Los módulos 01 a 19 tratan de cómo se
+<strong>guardan y se buscan</strong> los recursos. Este trata de cómo se <strong>analizan</strong>.
+Son dos mundos que se tocan: la vista se alimenta de lo que devuelve la
+búsqueda.</p>
+</blockquote>
+<hr />
+<h2 id="ficha-del-recurso-viewdefinition">Ficha del recurso: ViewDefinition<a class="headerlink" href="#ficha-del-recurso-viewdefinition" title="Permanent link">&para;</a></h2>
+<p><strong>¿Qué es?</strong> La descripción <strong>portable</strong> de cómo convertir recursos FHIR
+(árboles JSON) en una tabla plana: qué tipo de recurso leer, qué filas
+producir y qué columnas tiene cada fila.</p>
+<p><strong>¿Para qué se usa?</strong> Para análisis, investigación, vigilancia
+epidemiológica, tableros e informes. Es el puente entre FHIR y las
+herramientas que trabajan con tablas: SQL, R, Python, una hoja de cálculo.</p>
+<p><strong>¿Cuándo usar otra cosa?</strong></p>
+<ul>
+<li>Para <strong>obtener</strong> los recursos del servidor, una búsqueda (módulo 17). La
+  vista no busca: transforma lo que ya tienes.</li>
+<li>Para extraer <strong>un solo dato</strong> de <strong>un solo recurso</strong>, una expresión
+  FHIRPath suelta. La vista se justifica cuando quieres una tabla repetible.</li>
+<li>Para validar estructura o terminología, <code>$validate</code> y los perfiles
+  (módulo 18). Una vista no valida nada.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo: no es un recurso de FHIR R4.</strong> <code>ViewDefinition</code> está definido en la
+guía de implementación <a href="https://sql-on-fhir.org/">SQL on FHIR</a>, no en la
+especificación base. Por eso:</p>
+<ul>
+<li>no lo encuentras en <a href="https://hl7.org/fhir/R4/resourcelist.html">https://hl7.org/fhir/R4/resourcelist.html</a>;</li>
+<li>el validador oficial de HL7 que usa el taller
+  (<code>herramientas/validar.sh</code>) <strong>no</strong> lo revisa, y por eso las vistas de
+  este módulo viven en <code>vistas/</code> y no en <code>soluciones/</code>;</li>
+<li>quien lo valida es el motor: en R, <code>vista_validar()</code>.</li>
+</ul>
+<p>La ficha que sigue está escrita a mano desde la especificación de SQL on
+FHIR. Las de los módulos 01 a 19 se generan desde el paquete oficial de
+R4, que no contiene este tipo.</p>
+</blockquote>
+<p><strong>Elementos principales</strong></p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cardinalidad</th>
+<th>Tipo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resourceType</code></td>
+<td>0..1</td>
+<td><code>string</code></td>
+<td>Siempre <code>"ViewDefinition"</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>0..1</td>
+<td><code>string</code></td>
+<td>Nombre de la tabla; debe ser válido como identificador</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>0..1</td>
+<td><code>string</code></td>
+<td>Nombre legible</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>0..1</td>
+<td><code>markdown</code></td>
+<td>Qué contiene cada fila (escríbelo: es la documentación de la tabla)</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>1..1</td>
+<td><code>code</code></td>
+<td><code>draft</code>, <code>active</code>, <code>retired</code>, <code>unknown</code></td>
+</tr>
+<tr>
+<td><strong><code>resource</code></strong></td>
+<td><strong>1..1</strong></td>
+<td><code>code</code></td>
+<td><strong>El tipo de recurso que lee la vista.</strong> Los demás se ignoran</td>
+</tr>
+<tr>
+<td><code>constant</code></td>
+<td>0..*</td>
+<td>—</td>
+<td>Valores con nombre, que las expresiones usan como <code>%nombre</code></td>
+</tr>
+<tr>
+<td><strong><code>select</code></strong></td>
+<td><strong>1..</strong>*</td>
+<td>—</td>
+<td><strong>Qué filas y qué columnas produce</strong></td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>0..*</td>
+<td>—</td>
+<td>Condiciones FHIRPath: solo pasan los recursos que las cumplen <strong>todas</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ficha-qué-hay-dentro-de-un-select">Ficha: qué hay dentro de un <code>select</code><a class="headerlink" href="#ficha-qué-hay-dentro-de-un-select" title="Permanent link">&para;</a></h2>
+<p>Un <code>select</code> responde dos preguntas: <strong>cuántas filas</strong> y <strong>qué columnas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cardinalidad</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td>0..*</td>
+<td>Las columnas de este nivel</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>0..*</td>
+<td>Selecciones anidadas; sus filas se combinan con las de este nivel</td>
+</tr>
+<tr>
+<td><code>forEach</code></td>
+<td>0..1</td>
+<td>Una fila por cada elemento que devuelve la expresión. Si no devuelve ninguno, <strong>el recurso desaparece</strong> de la tabla</td>
+</tr>
+<tr>
+<td><code>forEachOrNull</code></td>
+<td>0..1</td>
+<td>Igual, pero si no devuelve ninguno deja <strong>una fila con las columnas vacías</strong></td>
+</tr>
+<tr>
+<td><code>unionAll</code></td>
+<td>0..*</td>
+<td>Apila las filas de varias ramas. Todas deben producir <strong>las mismas columnas, en el mismo orden</strong></td>
+</tr>
+<tr>
+<td><code>repeat</code></td>
+<td>0..1</td>
+<td>Recorre una estructura que se anida en sí misma (los <code>item</code> de un Questionnaire, por ejemplo)</td>
+</tr>
+</tbody>
+</table>
+<p>Un mismo <code>select</code> puede tener <strong>como mucho uno</strong> de <code>forEach</code>,
+<code>forEachOrNull</code> y <code>repeat</code>, y tiene que tener al menos uno de <code>column</code>,
+<code>select</code> o <code>unionAll</code>.</p>
+<p><strong>La regla de las filas.</strong> Sin <code>forEach</code>, un recurso da <strong>una</strong> fila. Con
+<code>forEach</code>, da <strong>tantas como elementos</strong> devuelva la expresión. Los niveles se
+multiplican: un <code>forEach</code> sobre <code>name</code> dentro de otro sobre <code>contact</code> da una
+fila por cada combinación.</p>
+<h2 id="ficha-las-columnas">Ficha: las columnas<a class="headerlink" href="#ficha-las-columnas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cardinalidad</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>1..1</td>
+<td>Nombre de la columna</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>1..1</td>
+<td>Expresión <strong>FHIRPath</strong>, evaluada sobre el nivel en el que está</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>0..1</td>
+<td>Tipo FHIR del valor (<code>code</code>, <code>date</code>, <code>decimal</code>, <code>boolean</code>...)</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>0..1</td>
+<td><code>true</code> si la columna puede tener varios valores; en R llega como lista</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>0..1</td>
+<td>Qué es esta columna</td>
+</tr>
+</tbody>
+</table>
+<p>Dos reglas que cuestan un error si se olvidan:</p>
+<ul>
+<li>El <strong>nombre</strong> tiene que ser válido en SQL: empieza con una letra y solo usa
+  letras, números y <code>_</code>. Nada de espacios, tildes ni guiones.</li>
+<li>Si la columna <strong>no</strong> es <code>collection</code> y la expresión devuelve más de un
+  valor, es un error <strong>al ejecutar</strong>, con los datos delante. Por eso tantas
+  rutas terminan en <code>.first()</code>.</li>
+</ul>
+<p>Conviene indicar <code>type</code> siempre que lo sepas: así la columna tiene el mismo
+tipo aunque los datos de hoy no tengan ningún valor.</p>
+<h2 id="ficha-getresourcekey-y-getreferencekey">Ficha: <code>getResourceKey()</code> y <code>getReferenceKey()</code><a class="headerlink" href="#ficha-getresourcekey-y-getreferencekey" title="Permanent link">&para;</a></h2>
+<p>Son dos funciones que <strong>añade</strong> SQL on FHIR a FHIRPath, y son las que
+permiten <strong>unir las tablas entre sí</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Devuelve</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getResourceKey()</code></td>
+<td>La clave del recurso actual</td>
+<td>En la vista de pacientes, la columna <code>id</code></td>
+</tr>
+<tr>
+<td><code>getReferenceKey()</code></td>
+<td>La clave a la que apunta una referencia</td>
+<td><code>subject.getReferenceKey()</code></td>
+</tr>
+<tr>
+<td><code>getReferenceKey(Patient)</code></td>
+<td>Igual, pero <strong>solo</strong> si la referencia apunta a ese tipo</td>
+<td><code>subject.getReferenceKey(Patient)</code></td>
+</tr>
+</tbody>
+</table>
+<p>En fhirviews devuelven el <strong>id</strong> del recurso: de <code>"Patient/patient"</code> sale
+<code>patient</code>, no <code>Patient/patient</code>. Si pones el tipo y la referencia apunta a
+otro, la columna queda vacía: es la forma de no mezclar un <code>subject</code> que es
+<code>Patient</code> con uno que es <code>Group</code>.</p>
+<p>Con esas dos funciones, la columna <code>id</code> de la tabla de pacientes y la columna
+<code>paciente</code> de la tabla de signos vitales <strong>se pueden unir</strong>, igual que una
+clave primaria y una foránea.</p>
+<hr />
+<h2 id="por-qué-este-módulo-solo-tiene-camino-de-r">Por qué este módulo solo tiene camino de R<a class="headerlink" href="#por-qué-este-módulo-solo-tiene-camino-de-r" title="Permanent link">&para;</a></h2>
+<p>Los módulos 01 a 19 se pueden hacer en Postman, en R o en curl, porque todos
+hablan con el servidor por HTTP: <code>GET</code>, <code>POST</code>, <code>PUT</code>.</p>
+<p>Ejecutar un <code>ViewDefinition</code> es otra cosa: hace falta un <strong>motor</strong> que
+evalúe FHIRPath y arme la tabla. La especificación define una operación
+<code>$run-view</code> para que el servidor lo haga, pero <strong>los servidores HAPI del
+taller no la implementan</strong>. Compruébalo tú, como en el módulo 01: busca
+<code>run-view</code> en la respuesta de <code>GET {{FHIRURL}}/metadata</code>. Sin esa operación,
+Postman y curl no tienen con qué ejecutar la vista.</p>
+<p>Por eso aquí el motor es <a href="https://github.com/f-slg/fhirviews"><strong>fhirviews</strong></a>,
+un paquete de R que implementa SQL on FHIR y pasa las 144 pruebas de la suite
+oficial de conformidad. Lo que escribas es <strong>JSON estándar</strong>: las mismas
+vistas de este módulo funcionan en cualquier otra implementación.</p>
+<h2 id="preparar-el-entorno">Preparar el entorno<a class="headerlink" href="#preparar-el-entorno" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nf">install.packages</span><span class="p">(</span><span class="s">"pak"</span><span class="p">)</span><span class="w">          </span><span class="c1"># una sola vez</span>
+<span class="n">pak</span><span class="o">::</span><span class="nf">pak</span><span class="p">(</span><span class="s">"f-slg/fhirviews"</span><span class="p">)</span><span class="w">      </span><span class="c1"># necesita R &gt;= 4.1</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">fhirviews</span><span class="p">)</span>
+</code></pre></div>
+<blockquote>
+<p>El motor evalúa FHIRPath con <code>fhirpath.js</code> sobre el paquete <strong>V8</strong>. En
+Linux puede pedir <code>libv8-dev</code> (Debian/Ubuntu) o <code>v8-devel</code> (Fedora). No
+hace falta Java ni Spark.</p>
+</blockquote>
+<p>El paquete trae <strong>el expediente de Luis</strong> como archivo NDJSON: los mismos 60
+recursos que construiste en los módulos 02 a 19, uno por línea.</p>
+<div class="highlight"><pre><span></span><code><span class="n">archivo</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">system.file</span><span class="p">(</span><span class="s">"extdata"</span><span class="p">,</span><span class="w"> </span><span class="s">"caso_clinico.ndjson"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fhirviews"</span><span class="p">)</span>
+<span class="n">caso</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fhir_recursos</span><span class="p">(</span><span class="n">archivo</span><span class="p">)</span>
+<span class="nf">length</span><span class="p">(</span><span class="n">caso</span><span class="p">)</span>
+<span class="c1">#&gt; [1] 60</span>
+</code></pre></div>
+<p>Trabajaremos sobre ese archivo, no sobre el servidor, por una razón
+práctica: sus ids son <strong>estables</strong> (<code>patient</code>, <code>obs-fc</code>, <code>condition-cancer</code>),
+así que las tablas de este módulo te van a salir <strong>idénticas</strong>. Al final del
+módulo verás cómo ejecutar la misma vista contra el servidor, donde los ids
+son los que te asignó HAPI.</p>
+<hr />
+<h2 id="20a--la-vista-de-pacientes-paso-a-paso">20a · La vista de pacientes, paso a paso<a class="headerlink" href="#20a--la-vista-de-pacientes-paso-a-paso" title="Permanent link">&para;</a></h2>
+<p>Como en el módulo 02, vamos del mínimo al completo. <strong>Las cuatro versiones
+son válidas</strong>: cada una produce una tabla correcta, solo que con menos
+columnas.</p>
+<h3 id="paso-1--lo-mínimo-que-es-una-vista">Paso 1 · Lo mínimo que es una vista<a class="headerlink" href="#paso-1--lo-mínimo-que-es-una-vista" title="Permanent link">&para;</a></h3>
+<p>Una vista necesita dos cosas: el tipo de recurso y al menos una columna
+(<a href="vistas/pasos/20a_paso1.json"><code>20a_paso1.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ViewDefinition"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pacientes"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"select"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"id"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"getResourceKey()"</span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">vista</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/pasos/20a_paso1.json"</span><span class="p">)</span>
+<span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="n">vista</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Una fila.</strong> De los 60 recursos del archivo, la vista usó solo el único
+<code>Patient</code> y descartó los otros 59: eso es lo que hace <code>resource</code>.</p>
+<h3 id="paso-2--las-columnas-directas">Paso 2 · Las columnas directas<a class="headerlink" href="#paso-2--las-columnas-directas" title="Permanent link">&para;</a></h3>
+<p>Sexo y fecha de nacimiento son elementos de primer nivel: la ruta es el
+nombre del elemento (<a href="vistas/pasos/20a_paso2.json"><code>20a_paso2.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sexo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gender"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"code"</span>
+<span class="p">},</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nacimiento"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"birthDate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"date"</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>sexo</th>
+<th>nacimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+<td>male</td>
+<td>1979-03-12</td>
+</tr>
+</tbody>
+</table>
+<p>La fecha llega como <strong>texto</strong>, no como <code>Date</code> de R. No es un descuido: FHIR
+admite fechas parciales (<code>"1979"</code>, <code>"1979-03"</code>), y ninguna clase de fecha de
+R las representa. Si necesitas una fecha real, conviértela tú después.</p>
+<h3 id="paso-3--la-cédula-con-una-constante">Paso 3 · La cédula, con una constante<a class="headerlink" href="#paso-3--la-cédula-con-una-constante" title="Permanent link">&para;</a></h3>
+<p>La cédula está dentro de <code>identifier</code>, que es una lista: hay que decir
+<strong>cuál</strong> de los identificadores queremos. Luis tiene dos (la cédula y la
+historia clínica), y se distinguen por su <code>system</code>
+(<a href="vistas/pasos/20a_paso3.json"><code>20a_paso3.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"constant"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sid_cedula"</span><span class="p">,</span><span class="w"> </span><span class="nt">"valueString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://f-slg.github.io/aprende-fhir/sid/cedula"</span><span class="p">}</span>
+<span class="p">],</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cedula"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"identifier.where(system = %sid_cedula).value.first()"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Tres piezas en una ruta:</p>
+<ul>
+<li><code>where(system = %sid_cedula)</code> filtra la lista. <code>%sid_cedula</code> es la
+  constante: se escribe una vez arriba y se usa donde haga falta.</li>
+<li><code>.value</code> toma el valor del identificador que quedó.</li>
+<li><code>.first()</code> garantiza <strong>un solo valor</strong>. Sin él, si algún día el paciente
+  tuviera dos identificadores con ese mismo <code>system</code>, la vista fallaría al
+  ejecutarse, porque la columna no es <code>collection</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>cedula</th>
+<th>sexo</th>
+<th>nacimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+<td>9900000017</td>
+<td>male</td>
+<td>1979-03-12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="paso-4--la-dirección-en-un-segundo-nivel">Paso 4 · La dirección, en un segundo nivel<a class="headerlink" href="#paso-4--la-dirección-en-un-segundo-nivel" title="Permanent link">&para;</a></h3>
+<p>Las columnas de la dirección no cuelgan del paciente, sino de un
+<code>Address</code>. En vez de repetir <code>address.where(...).first().city</code>,
+<code>address.where(...).first().state</code> y así cuatro veces, se abre un <strong>segundo
+<code>select</code></strong> que se posiciona una vez en la dirección y evalúa las cuatro
+columnas desde ahí (<a href="vistas/pasos/20a_paso4.json"><code>20a_paso4.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"forEachOrNull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"address.where(use = 'home' or use.empty()).first()"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ciudad"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canton"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"district"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provincia"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"state"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pais"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"country"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Fíjate en que las rutas son <code>city</code>, no <code>address.city</code>: <strong>dentro de un
+<code>forEach</code> las rutas se evalúan sobre el elemento</strong>, no sobre el recurso.</p>
+<p>¿Y por qué <code>forEachOrNull</code> y no <code>forEach</code>, si <code>.first()</code> ya devuelve como
+mucho uno? Por los pacientes <strong>sin</strong> dirección registrada. Con <code>forEach</code>
+desaparecerían de la tabla; con <code>forEachOrNull</code> aparecen con las cuatro
+columnas vacías. En un censo, perder a quien no tiene dirección es un error
+grave: es justo la población que te interesa contar.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>cedula</th>
+<th>sexo</th>
+<th>nacimiento</th>
+<th>ciudad</th>
+<th>canton</th>
+<th>provincia</th>
+<th>pais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+<td>9900000017</td>
+<td>male</td>
+<td>1979-03-12</td>
+<td>Quito</td>
+<td>Quito</td>
+<td>Pichincha</td>
+<td>EC</td>
+</tr>
+</tbody>
+</table>
+<p>La solución <a href="vistas/20a_pacientes.json"><code>20a_pacientes.json</code></a> es esta misma
+vista con <code>title</code>, <code>description</code> y una <code>description</code> por columna. No cambian
+el resultado; cambian que dentro de seis meses alguien entienda la tabla sin
+preguntarte.</p>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="headerlink" href="#ejercicios" title="Permanent link">&para;</a></h2>
+<p>Todas las tablas de esta sección salen del archivo del caso. Si ejecutas las
+vistas contra tu servidor, los valores serán los mismos pero los <strong>ids</strong>
+serán los que te asignó HAPI.</p>
+<h3 id="20b--foreach-una-fila-por-nombre">20b · <code>forEach</code>: una fila por nombre<a class="headerlink" href="#20b--foreach-una-fila-por-nombre" title="Permanent link">&para;</a></h3>
+<p>Luis tiene <strong>dos</strong> nombres registrados: el oficial completo y el usual con el
+que lo llaman. Esta vista hace una fila con cada uno
+(<a href="vistas/20b_nombres.json"><code>20b_nombres.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"forEach"</span><span class="p">:</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"orden"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%rowIndex"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uso"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"use"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"code"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"texto"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apellidos"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"family"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nombres"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"given"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20b_nombres.json"</span><span class="p">))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>orden</th>
+<th>uso</th>
+<th>texto</th>
+<th>apellidos</th>
+<th>nombres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+<td>0</td>
+<td>official</td>
+<td>Luis Alberto Paredes Cevallos</td>
+<td>Paredes Cevallos</td>
+<td>Luis, Alberto</td>
+</tr>
+<tr>
+<td>patient</td>
+<td>1</td>
+<td>usual</td>
+<td>Luis Paredes</td>
+<td><em>(vacío)</em></td>
+<td><em>(vacío)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Cuatro cosas que mirar:</p>
+<ul>
+<li><strong>Un recurso, dos filas.</strong> La columna <code>id</code> del primer <code>select</code> se repite en
+  las dos: las columnas del nivel de arriba se copian en cada fila de abajo.</li>
+<li><strong><code>%rowIndex</code> empieza en 0</strong>, no en 1. Es la posición del elemento dentro
+  de la lista, y es la forma de hacer una clave única por fila
+  (<code>id</code> + <code>orden</code>) cuando un recurso produce varias.</li>
+<li><strong>El nombre usual está vacío</strong> en <code>apellidos</code> y <code>nombres</code>: solo tiene
+  <code>text</code>. No es un fallo de la vista, es cómo está el dato. Una tabla honesta
+  muestra el hueco.</li>
+<li><strong><code>nombres</code> es <code>collection: true</code></strong> porque Luis tiene dos nombres de pila.
+  En R esa columna es una <strong>lista</strong>, no texto. Si quieres texto, pide
+  <code>given.join(' ')</code> y quita <code>collection</code>.</li>
+</ul>
+<h3 id="20c--where-y-constant-los-signos-vitales">20c · <code>where</code> y <code>constant</code>: los signos vitales<a class="headerlink" href="#20c--where-y-constant-los-signos-vitales" title="Permanent link">&para;</a></h3>
+<p>Ahora cambiamos de recurso. <code>where</code> filtra <strong>recursos enteros</strong>: solo pasan
+los que cumplen la condición (<a href="vistas/20c_signos_vitales.json"><code>20c_signos_vitales.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"category.coding.where(code = 'vital-signs').exists()"</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>paciente</th>
+<th>fecha</th>
+<th>codigo</th>
+<th>descripcion</th>
+<th>valor</th>
+<th>unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>obs-pa</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>85354-9</td>
+<td>Presión arterial</td>
+<td><em>(vacío)</em></td>
+<td><em>(vacío)</em></td>
+</tr>
+<tr>
+<td>obs-temp</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8310-5</td>
+<td>Temperatura corporal</td>
+<td>38.4</td>
+<td>Cel</td>
+</tr>
+<tr>
+<td>obs-fr</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>9279-1</td>
+<td>Frecuencia respiratoria</td>
+<td>20</td>
+<td>/min</td>
+</tr>
+<tr>
+<td>obs-fc</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8867-4</td>
+<td>Frecuencia cardíaca</td>
+<td>102</td>
+<td>/min</td>
+</tr>
+<tr>
+<td>obs-bsa</td>
+<td>patient</td>
+<td>2025-07-01</td>
+<td>8277-6</td>
+<td>Superficie corporal</td>
+<td>1.77</td>
+<td>m2</td>
+</tr>
+</tbody>
+</table>
+<p>De las 12 observaciones de Luis quedan <strong>5</strong>: las de categoría
+<code>vital-signs</code>. Las de laboratorio, el motivo de consulta y el dolor del
+cuestionario no pasan el filtro.</p>
+<p>Tres detalles:</p>
+<ul>
+<li>La constante se llama <code>sistema_loinc</code> y no <code>loinc</code> porque <code>%loinc</code>, <code>%sct</code> y
+  <code>%ucum</code> son nombres reservados de FHIRPath.</li>
+<li>La columna <code>paciente</code> usa <code>subject.getReferenceKey(Patient)</code> y devuelve
+  <code>patient</code>: <strong>la misma clave</strong> que la columna <code>id</code> de la vista 20a. Ya
+  puedes unir las dos tablas.</li>
+<li><strong>La presión arterial no tiene valor.</strong> No está mal registrada: un panel de
+  presión arterial guarda sus dos cifras en <code>component</code>, y
+  <code>value.ofType(Quantity)</code> no las ve (módulo 06). Si hicieras un promedio de
+  esta columna, la presión simplemente no contaría. Eso lo arregla 20d.</li>
+</ul>
+<h3 id="20d--unionall-aplanar-la-presión-arterial">20d · <code>unionAll</code>: aplanar la presión arterial<a class="headerlink" href="#20d--unionall-aplanar-la-presión-arterial" title="Permanent link">&para;</a></h3>
+<p><code>unionAll</code> <strong>apila</strong> las filas de varias ramas. Aquí la primera rama toma las
+observaciones que sí tienen un valor propio, y la segunda abre los
+componentes de presión sistólica (<code>8480-6</code>) y diastólica (<code>8462-4</code>)
+(<a href="vistas/20d_presion_arterial.json"><code>20d_presion_arterial.json</code></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"unionAll"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"forEach"</span><span class="p">:</span><span class="w"> </span><span class="s2">"where(value.ofType(Quantity).exists())"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"forEach"</span><span class="p">:</span><span class="w"> </span><span class="s2">"component.where(code.coding.where(system = %sistema_loinc and (code = '8480-6' or code = '8462-4')).exists())"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>paciente</th>
+<th>fecha</th>
+<th>codigo</th>
+<th>descripcion</th>
+<th>valor</th>
+<th>unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>obs-pa</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8480-6</td>
+<td>Presión sistólica</td>
+<td>128</td>
+<td>mm[Hg]</td>
+</tr>
+<tr>
+<td>obs-pa</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8462-4</td>
+<td>Presión diastólica</td>
+<td>84</td>
+<td>mm[Hg]</td>
+</tr>
+<tr>
+<td>obs-temp</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8310-5</td>
+<td>Temperatura corporal</td>
+<td>38.4</td>
+<td>Cel</td>
+</tr>
+<tr>
+<td>obs-fr</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>9279-1</td>
+<td>Frecuencia respiratoria</td>
+<td>20</td>
+<td>/min</td>
+</tr>
+<tr>
+<td>obs-fc</td>
+<td>patient</td>
+<td>2025-03-20T07:30:00-05:00</td>
+<td>8867-4</td>
+<td>Frecuencia cardíaca</td>
+<td>102</td>
+<td>/min</td>
+</tr>
+<tr>
+<td>obs-bsa</td>
+<td>patient</td>
+<td>2025-07-01</td>
+<td>8277-6</td>
+<td>Superficie corporal</td>
+<td>1.77</td>
+<td>m2</td>
+</tr>
+</tbody>
+</table>
+<p>Seis filas en vez de cinco: <code>obs-pa</code> dejó de ser una fila vacía y se convirtió
+en <strong>dos filas con cifras</strong>. Ahora sí puedes calcular una presión sistólica
+media.</p>
+<p>Fíjate en el <strong>orden</strong>: el motor recorre recurso por recurso y, dentro de
+cada recurso, rama por rama. Por eso las dos filas de <code>obs-pa</code> salen juntas y
+primero, aunque vengan de la segunda rama. Y fíjate en que la columna <code>id</code>
+vale <code>obs-pa</code> en las dos: la fila ya no es "una observación", es "una
+medición". Para contar observaciones ahora tendrías que contar <strong>ids
+distintos</strong>.</p>
+<blockquote>
+<p><strong>La regla de <code>unionAll</code>:</strong> todas las ramas tienen que producir <strong>las
+mismas columnas, con los mismos nombres y en el mismo orden</strong>. Es lo que
+rompe el error 20i.</p>
+</blockquote>
+<h3 id="20e--diagnósticos-cuando-falta-un-código">20e · Diagnósticos: cuando falta un código<a class="headerlink" href="#20e--diagnósticos-cuando-falta-un-código" title="Permanent link">&para;</a></h3>
+<p>Dos diagnósticos confirmados, con sus códigos
+(<a href="vistas/20e_diagnosticos.json"><code>20e_diagnosticos.json</code></a>).</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>codigo_cie10</th>
+<th>codigo_sct</th>
+<th>descripcion</th>
+<th>estado_clinico</th>
+<th>categoria</th>
+<th>inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>condition-intox</td>
+<td>A05.9</td>
+<td><em>(vacío)</em></td>
+<td>Intoxicación alimentaria bacteriana, no especificada</td>
+<td>resolved</td>
+<td>encounter-diagnosis</td>
+<td>2025-03-17</td>
+</tr>
+<tr>
+<td>condition-cancer</td>
+<td>C50.9</td>
+<td>254837009</td>
+<td>Carcinoma ductal infiltrante de mama izquierda</td>
+<td>active</td>
+<td>problem-list-item</td>
+<td>2025-05-13</td>
+</tr>
+</tbody>
+</table>
+<p>(La columna <code>paciente</code> se omite aquí por espacio; vale <code>patient</code> en las dos.)</p>
+<p>La intoxicación <strong>no tiene código SNOMED</strong>: solo se codificó en CIE-10
+(módulo 05). La celda vacía es información real. Si tu informe cuenta por
+<code>codigo_sct</code>, la intoxicación no aparece en ninguna parte, y nadie te va a
+avisar: el total simplemente sale más bajo. <strong>Mira siempre las celdas vacías
+antes de agregar.</strong></p>
+<h3 id="20f--vacunas-por-qué-el-estado-importa">20f · Vacunas: por qué el estado importa<a class="headerlink" href="#20f--vacunas-por-qué-el-estado-importa" title="Permanent link">&para;</a></h3>
+<p>(<a href="vistas/20f_vacunas.json"><code>20f_vacunas.json</code></a>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>estado</th>
+<th>fecha</th>
+<th>codigo_cvx</th>
+<th>vacuna</th>
+<th>lote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08a-immunization-diferida</td>
+<td>not-done</td>
+<td>2025-03-20T08:00:00-05:00</td>
+<td>141</td>
+<td>Influenza estacional</td>
+<td><em>(vacío)</em></td>
+</tr>
+<tr>
+<td>flu-immunization</td>
+<td>completed</td>
+<td>2025-04-03T10:10:00-05:00</td>
+<td>141</td>
+<td>Influenza estacional</td>
+<td>FLU-25-0417</td>
+</tr>
+<tr>
+<td>08e-immunization-td</td>
+<td>completed</td>
+<td>2025-04-03T10:10:00-05:00</td>
+<td>09</td>
+<td>Td (tétanos y difteria, adultos)</td>
+<td>TD-24-1180</td>
+</tr>
+</tbody>
+</table>
+<p>Tres filas, pero <strong>dos vacunas aplicadas</strong>. La primera es la influenza que se
+difirió porque Luis tenía fiebre (módulo 08): existe como registro, con su
+motivo, pero no se puso. Por eso no tiene lote.</p>
+<p>Contar las filas de esta tabla daría una cobertura de influenza del doble de
+la real. El arreglo es un <code>where</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"status = 'completed'"</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>Pruébalo: añade ese <code>where</code> a la vista y vuelve a ejecutarla. Quedan dos
+filas.</p>
+<hr />
+<h2 id="errores-a-propósito">Errores a propósito<a class="headerlink" href="#errores-a-propósito" title="Permanent link">&para;</a></h2>
+<p>Como en los módulos 01, 06 y 15, aquí rompes la vista <strong>a propósito</strong> para
+aprender a leer lo que te dice el motor. Los cuatro archivos están en
+<code>vistas/errores/</code>.</p>
+<p>La diferencia con los módulos anteriores: quien te responde ya no es el
+servidor con un <code>OperationOutcome</code>, sino <code>vista_validar()</code>, a la que
+<code>vista_leer()</code> llama automáticamente <strong>antes</strong> de tocar los datos. Los tres
+primeros son <strong>errores</strong> y la vista no se ejecuta; el cuarto es un <strong>aviso</strong> y
+sí se ejecuta.</p>
+<h3 id="20g--un-nombre-de-columna-que-sql-no-acepta">20g · Un nombre de columna que SQL no acepta<a class="headerlink" href="#20g--un-nombre-de-columna-que-sql-no-acepta" title="Permanent link">&para;</a></h3>
+<p>(<a href="vistas/errores/20g_columna_invalida.json"><code>20g_columna_invalida.json</code></a>)</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fecha nacimiento"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"birthDate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"date"</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/errores/20g_columna_invalida.json"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Error:
+! El ViewDefinition no es válido.
+✖ El nombre de columna "fecha nacimiento" (select[1].column[2]) no es válido:
+  debe empezar con una letra y usar solo letras, números y _.
+</code></pre></div>
+<p>El espacio. Una columna de una vista va a terminar siendo una columna de una
+tabla SQL, y <code>fecha nacimiento</code> no es un identificador válido. Usa
+<code>fecha_nacimiento</code>. Lo mismo pasa con tildes (<code>año</code>), guiones (<code>fecha-nac</code>) y
+nombres que empiezan con número (<code>1er_nombre</code>).</p>
+<p>Fíjate en cómo te ubica el error: <code>select[1].column[2]</code> es la <strong>segunda
+columna del primer <code>select</code></strong>. Los índices son 1 en 1 (a diferencia de
+<code>%rowIndex</code>, que empieza en 0).</p>
+<h3 id="20h--fhirpath-que-no-compila">20h · FHIRPath que no compila<a class="headerlink" href="#20h--fhirpath-que-no-compila" title="Permanent link">&para;</a></h3>
+<p>(<a href="vistas/errores/20h_fhirpath_roto.json"><code>20h_fhirpath_roto.json</code></a>)</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sexo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gender.where("</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Error:
+! El ViewDefinition no es válido.
+✖ La expresión de select[1].column[2].path no es válida: `gender.where(`.
+</code></pre></div>
+<p>El paréntesis sin cerrar. El motor <strong>compila todas las expresiones</strong> durante
+la validación, así que un error de sintaxis aparece aquí y no en mitad de un
+recorrido de dos millones de recursos. Es la diferencia entre enterarte en un
+segundo o en veinte minutos.</p>
+<h3 id="20i--ramas-de-unionall-desalineadas">20i · Ramas de <code>unionAll</code> desalineadas<a class="headerlink" href="#20i--ramas-de-unionall-desalineadas" title="Permanent link">&para;</a></h3>
+<p>(<a href="vistas/errores/20i_unionall_desalineado.json"><code>20i_unionall_desalineado.json</code></a>)</p>
+<p>Las dos ramas declaran <code>codigo</code> y <code>valor</code>, pero <strong>en orden distinto</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"forEach"</span><span class="p">:</span><span class="w"> </span><span class="s2">"where(...)"</span><span class="p">,</span><span class="w">   </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"codigo"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valor"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">}]},</span>
+<span class="p">{</span><span class="nt">"forEach"</span><span class="p">:</span><span class="w"> </span><span class="s2">"component"</span><span class="p">,</span><span class="w">    </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valor"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"codigo"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">}]}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Error:
+! El ViewDefinition no es válido.
+✖ Las ramas de select[2].unionAll no tienen las mismas columnas en el mismo
+  orden: (codigo, valor) frente a (valor, codigo).
+</code></pre></div>
+<p>Las columnas se apilan <strong>por posición</strong>, no por nombre: sin esta regla, los
+códigos LOINC acabarían en la columna de valores y nadie se daría cuenta
+hasta ver un gráfico absurdo. Es el error más fácil de cometer cuando una
+vista crece, porque copias una rama y reordenas sin pensar.</p>
+<h3 id="20j--un-elemento-que-no-existe-aviso-no-error">20j · Un elemento que no existe: aviso, no error<a class="headerlink" href="#20j--un-elemento-que-no-existe-aviso-no-error" title="Permanent link">&para;</a></h3>
+<p>(<a href="vistas/errores/20j_elemento_inexistente.json"><code>20j_elemento_inexistente.json</code></a>)</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apellidos"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"name.familia"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">}</span>
+</code></pre></div>
+<p>En español sería <code>familia</code>; en FHIR el elemento se llama <code>family</code>. FHIRPath
+<strong>no da error</strong> por eso: pedir un elemento que no existe devuelve una
+colección vacía, exactamente igual que pedir uno que existe pero está vacío.
+La vista se ejecuta y devuelve una columna llena de nada.</p>
+<p>Por eso fhirviews compara las rutas contra el modelo de FHIR R4 y <strong>avisa</strong>:</p>
+<div class="highlight"><pre><span></span><code>Warning:
+! El ViewDefinition usa elementos que no existen en FHIR R4.
+! select[1].column[2].path: familia no es un elemento de &lt;HumanName&gt;
+  (`name.familia`).
+ℹ Esas rutas no devuelven valores: revisa la ortografía.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/errores/20j_elemento_inexistente.json"</span><span class="p">))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>apellidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>patient</td>
+<td><em>(vacío)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aviso, no error</strong>, y la vista corre igual. Esta es la clase de fallo más
+peligrosa de todo el módulo: no rompe nada, no sale en rojo, y tu informe
+dice que el 100 % de los pacientes no tiene apellido registrado. Si una
+columna sale entera vacía, sospecha de la ruta antes que de los datos.</p>
+<blockquote>
+<p>El aviso solo cubre los <strong>pasos de navegación simples</strong>. En los elementos
+de elección (<code>value</code>, <code>effective</code>), las extensiones y las expresiones con
+operadores, el motor no puede decidir sin los datos y no avisa. Ahí la
+única defensa es probar la expresión suelta con
+<code>vista_fhirpath(caso, "...")</code>.</p>
+</blockquote>
+<hr />
+<h2 id="el-catálogo-vistas-que-ya-están-escritas">El catálogo: vistas que ya están escritas<a class="headerlink" href="#el-catálogo-vistas-que-ya-están-escritas" title="Permanent link">&para;</a></h2>
+<p>Para las tablas más habituales no hace falta empezar de cero. El paquete trae
+ocho vistas listas, pensadas para vigilancia y salud pública:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">vista_catalogo</span><span class="p">()[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"nombre"</span><span class="p">,</span><span class="w"> </span><span class="s">"recurso"</span><span class="p">,</span><span class="w"> </span><span class="s">"titulo"</span><span class="p">)]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>nombre</th>
+<th>recurso</th>
+<th>Qué trae</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alergias</code></td>
+<td>AllergyIntolerance</td>
+<td>Una fila por manifestación de cada reacción</td>
+</tr>
+<tr>
+<td><code>diagnosticos</code></td>
+<td>Condition</td>
+<td>Diagnósticos con sus códigos</td>
+</tr>
+<tr>
+<td><code>encuentros</code></td>
+<td>Encounter</td>
+<td>Atenciones con su periodo y su clase</td>
+</tr>
+<tr>
+<td><code>inmunizaciones</code></td>
+<td>Immunization</td>
+<td>Vacunas con lote y dosis</td>
+</tr>
+<tr>
+<td><code>medicamentos</code></td>
+<td>MedicationRequest</td>
+<td>Prescripciones</td>
+</tr>
+<tr>
+<td><code>notificacion_obligatoria</code></td>
+<td>Condition</td>
+<td>Solo las enfermedades de notificación obligatoria</td>
+</tr>
+<tr>
+<td><code>pacientes</code></td>
+<td>Patient</td>
+<td>Como tu 20a, con el código de división político-administrativa</td>
+</tr>
+<tr>
+<td><code>signos_vitales</code></td>
+<td>Observation</td>
+<td>Como tu 20d, con la presión ya separada</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_plantilla</span><span class="p">(</span><span class="s">"signos_vitales"</span><span class="p">))</span>
+</code></pre></div>
+<p>Todas usan <code>getResourceKey()</code> para <code>id</code> y <code>getReferenceKey()</code> para las claves
+de otros recursos, así que <strong>se pueden unir entre sí</strong>. Compara
+<code>vista_plantilla("signos_vitales")</code> con tu <code>20d_presion_arterial.json</code>: vas a
+reconocer el mismo <code>unionAll</code>, porque el problema de la presión arterial es
+el mismo para todo el mundo.</p>
+<p>Son JSON normales, en <code>system.file("vistas", package = "fhirviews")</code>:
+cópialos y ajústalos a tu informe.</p>
+<h2 id="unir-dos-tablas">Unir dos tablas<a class="headerlink" href="#unir-dos-tablas" title="Permanent link">&para;</a></h2>
+<p>Esto es lo que hacen posible <code>getResourceKey()</code> y <code>getReferenceKey()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">pacientes</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20a_pacientes.json"</span><span class="p">))</span>
+<span class="n">vitales</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20d_presion_arterial.json"</span><span class="p">))</span>
+
+<span class="nf">merge</span><span class="p">(</span><span class="n">vitales</span><span class="p">,</span><span class="w"> </span><span class="n">pacientes</span><span class="p">,</span><span class="w"> </span><span class="n">by.x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"paciente"</span><span class="p">,</span><span class="w"> </span><span class="n">by.y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"id"</span><span class="p">)</span>
+</code></pre></div>
+<p>Una tabla con la provincia de cada medición, lista para agrupar por
+territorio. Ninguna de las dos vistas sabe nada de la otra: lo único que
+comparten es el <strong>convenio</strong> de las claves.</p>
+<h2 id="el-motor-duckdb-cuando-son-millones">El motor DuckDB: cuando son millones<a class="headerlink" href="#el-motor-duckdb-cuando-son-millones" title="Permanent link">&para;</a></h2>
+<p>Hasta aquí, el motor evaluó FHIRPath recurso por recurso en memoria. Para un
+expediente de 60 recursos sobra. Para una exportación poblacional de millones
+(<code>$export</code>, módulo 17 de la especificación bulk data), no.</p>
+<p>fhirviews puede <strong>traducir la misma vista a SQL de DuckDB</strong> y dejar que el
+trabajo lo haga la base de datos, leyendo NDJSON o Parquet desde el disco:</p>
+<div class="highlight"><pre><span></span><code><span class="n">vista</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20a_pacientes.json"</span><span class="p">)</span>
+
+<span class="nf">cat</span><span class="p">(</span><span class="nf">vista_sql</span><span class="p">(</span><span class="n">vista</span><span class="p">,</span><span class="w"> </span><span class="n">archivo</span><span class="p">))</span><span class="w">              </span><span class="c1"># solo mira la consulta traducida</span>
+<span class="nf">vista_ejecutar_duckdb</span><span class="p">(</span><span class="n">archivo</span><span class="p">,</span><span class="w"> </span><span class="n">vista</span><span class="p">)</span><span class="w">       </span><span class="c1"># ejecútala</span>
+</code></pre></div>
+<p>La tabla que sale es <strong>la misma</strong> que con <code>vista_ejecutar()</code>: esa es la
+promesa de SQL on FHIR, y la razón de que exista una suite de conformidad.</p>
+<p>Tres advertencias, por orden de importancia:</p>
+<ul>
+<li>Es un motor <strong>experimental</strong>, y necesita el paquete <code>duckdb</code> 1.5.5 o
+  posterior.</li>
+<li>No traduce <strong>todo</strong> FHIRPath. Lo que no puede traducir con certeza da un
+  error que te manda a <code>vista_ejecutar()</code>; nunca un resultado distinto en
+  silencio.</li>
+<li>Para 60 recursos es <strong>más lento</strong>, no más rápido: montar la consulta cuesta
+  más que recorrerlos. Cambia el motor cuando los datos no te caben en
+  memoria, no antes.</li>
+</ul>
+<h2 id="contra-el-servidor-del-taller">Contra el servidor del taller<a class="headerlink" href="#contra-el-servidor-del-taller" title="Permanent link">&para;</a></h2>
+<p>Todo lo anterior salió de un archivo. Para aplicar una vista a lo que hay en
+el servidor que vienes usando desde el módulo 01:</p>
+<div class="highlight"><pre><span></span><code><span class="n">con</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fhir_conectar</span><span class="p">(</span><span class="s">"https://hapi.fhir.org/baseR4"</span><span class="p">)</span>
+
+<span class="nf">fhir_vista</span><span class="p">(</span><span class="n">con</span><span class="p">,</span>
+<span class="w">           </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20a_pacientes.json"</span><span class="p">),</span>
+<span class="w">           </span><span class="n">identifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://f-slg.github.io/aprende-fhir/sid/cedula|9900000017"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>fhir_vista()</code> hace dos cosas seguidas: <strong>busca</strong> los recursos del tipo de la
+vista (con paginación automática, módulo 17) y les <strong>aplica</strong> la vista.</p>
+<p>Un detalle que importa: <strong>el <code>where</code> de la vista se aplica después de
+descargar</strong>. Si tu vista filtra <code>vital-signs</code> pero no filtras también en la
+búsqueda, te traes todas las observaciones del servidor para tirar la mayoría.
+Filtra en los dos sitios:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">fhir_vista</span><span class="p">(</span><span class="n">con</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas/20c_signos_vitales.json"</span><span class="p">),</span>
+<span class="w">           </span><span class="n">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Patient/&lt;tu patientId&gt;"</span><span class="p">,</span><span class="w"> </span><span class="n">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vital-signs"</span><span class="p">)</span>
+</code></pre></div>
+<p>En el servidor público los ids serán los tuyos, no <code>patient</code> ni <code>obs-fc</code>, y
+una búsqueda por la cédula ficticia puede traer recursos de otros
+participantes (módulo 17). Para resultados predecibles, filtra por
+<code>Patient/{{patientId}}</code>.</p>
+<h2 id="para-pensar">Para pensar<a class="headerlink" href="#para-pensar" title="Permanent link">&para;</a></h2>
+<p>La unidad de epidemiología te pide <strong>la presión sistólica media de los
+pacientes con hipertensión, por provincia</strong>.</p>
+<p>Con lo de este módulo tienes las piezas: <code>20a_pacientes.json</code> da la
+provincia, <code>20d_presion_arterial.json</code> da las cifras de presión y una vista de
+<code>Condition</code> da el diagnóstico. ¿Cómo las unes? ¿En qué orden filtras para no
+descargar todo el servidor? ¿Y qué pasa con los pacientes que tienen
+hipertensión registrada pero <strong>ninguna</strong> presión tomada: los quieres en la
+tabla con la celda vacía, o fuera? La respuesta a esa última pregunta cambia
+una palabra en tu vista —<code>forEach</code> o <code>forEachOrNull</code>— y cambia el
+denominador de tu indicador.</p>
+<h2 id="autoevaluación">Autoevaluación<a class="headerlink" href="#autoevaluación" title="Permanent link">&para;</a></h2>
+<details>
+<summary>1. ¿Por qué el validador oficial de HL7 no revisa un ViewDefinition?</summary>
+<p>Porque no es un recurso de FHIR R4. Está definido en la guía de
+implementación SQL on FHIR, no en la especificación base. Quien lo valida es
+el motor que lo ejecuta: en R, <code>vista_validar()</code>.</p>
+</details>
+<details>
+<summary>2. ¿Qué diferencia hay entre <code>where</code> y <code>forEach</code>?</summary>
+<p><code>where</code> <strong>descarta recursos enteros</strong>: los que no cumplen la condición no
+aparecen. <code>forEach</code> <strong>multiplica filas</strong>: por cada elemento que devuelve la
+expresión sale una fila del mismo recurso.</p>
+</details>
+<details>
+<summary>3. Tu vista devuelve 6 filas pero el paciente tiene 5 observaciones. ¿Está mal?</summary>
+<p>No necesariamente. Si usaste <code>unionAll</code> para abrir los componentes de la
+presión arterial, un panel se convirtió en dos filas. La fila ya no es "una
+observación", es "una medición": para contar observaciones, cuenta los
+valores distintos de <code>id</code>.</p>
+</details>
+<details>
+<summary>4. Una columna sale entera vacía y no hubo ningún error. ¿Qué miras primero?</summary>
+<p>La ruta. FHIRPath no da error al pedir un elemento que no existe: devuelve
+vacío, igual que un elemento que existe pero no está. Revisa la ortografía
+(<code>family</code>, no <code>familia</code>) y los avisos del modelo R4, y prueba la expresión
+suelta con <code>vista_fhirpath()</code>.</p>
+</details>
+<details>
+<summary>5. ¿Cuándo usarías <code>forEachOrNull</code> en vez de <code>forEach</code>?</summary>
+<p>Cuando los recursos sin ese elemento <strong>tienen que seguir apareciendo</strong>: un
+paciente sin dirección en un censo, o uno sin reacciones registradas en una
+tabla de alergias. Con <code>forEach</code> desaparecen de la tabla y el denominador de
+tu indicador se encoge sin avisar.</p>
+</details>
+<h2 id="resumen">Resumen<a class="headerlink" href="#resumen" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Un <strong><code>ViewDefinition</code></strong> describe una tabla de forma portable. <strong>No es un
+  recurso de R4</strong>: lo define la guía SQL on FHIR y lo valida el motor, no el
+  validador de HL7.</li>
+<li><code>resource</code> elige el tipo de recurso, <code>where</code> <strong>descarta recursos</strong> y
+  <code>select</code> dice <strong>qué filas y qué columnas</strong> salen.</li>
+<li>Sin <code>forEach</code>, un recurso da una fila. <code>forEach</code> <strong>multiplica</strong> filas;
+  <code>forEachOrNull</code> conserva las vacías; <code>unionAll</code> <strong>apila</strong> ramas que deben
+  tener las mismas columnas en el mismo orden.</li>
+<li><code>%rowIndex</code> empieza en <strong>0</strong>; los índices de los mensajes de error, en
+  <strong>1</strong>.</li>
+<li><code>getResourceKey()</code> y <code>getReferenceKey()</code> son las claves que permiten
+  <strong>unir las tablas</strong> entre sí.</li>
+<li>Un nombre de columna inválido, un FHIRPath roto o un <code>unionAll</code>
+  desalineado son <strong>errores</strong> y paran la vista. Un elemento mal escrito es
+  solo un <strong>aviso</strong>: la columna sale vacía y nadie te avisa dos veces.</li>
+<li>La misma vista corre en memoria (<code>vista_ejecutar()</code>), sobre DuckDB
+  (<code>vista_ejecutar_duckdb()</code>) o contra un servidor (<code>fhir_vista()</code>), y en
+  cualquier otra implementación de SQL on FHIR.</li>
+</ul>
+<h2 id="ejecutar-este-módulo">Ejecutar este módulo<a class="headerlink" href="#ejecutar-este-módulo" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Postman y curl:</strong> no hay. Ejecutar una vista necesita un motor de
+  FHIRPath; ver <a href="#por-qué-este-módulo-solo-tiene-camino-de-r">por qué</a>.</li>
+<li><strong>R:</strong></li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">fhirviews</span><span class="p">)</span>
+<span class="n">archivo</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">system.file</span><span class="p">(</span><span class="s">"extdata"</span><span class="p">,</span><span class="w"> </span><span class="s">"caso_clinico.ndjson"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fhirviews"</span><span class="p">)</span>
+<span class="n">caso</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fhir_recursos</span><span class="p">(</span><span class="n">archivo</span><span class="p">)</span>
+
+<span class="c1"># Todas las vistas del módulo, una tras otra</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">list.files</span><span class="p">(</span><span class="s">"modulos/20-sql-on-fhir/vistas"</span><span class="p">,</span><span class="w"> </span><span class="n">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\\.json$"</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">full.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nf">cat</span><span class="p">(</span><span class="s">"\n=="</span><span class="p">,</span><span class="w"> </span><span class="nf">basename</span><span class="p">(</span><span class="n">v</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nf">vista_ejecutar</span><span class="p">(</span><span class="n">caso</span><span class="p">,</span><span class="w"> </span><span class="nf">vista_leer</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="para-seguir">Para seguir<a class="headerlink" href="#para-seguir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>La <strong>especificación</strong>: <a href="https://sql-on-fhir.org/">https://sql-on-fhir.org/</a></li>
+<li>La <strong>suite de conformidad</strong> (144 pruebas), que es la mejor documentación
+  por ejemplos que existe de cada elemento:
+  <code>system.file("sof-tests", package = "fhirviews")</code></li>
+<li>La viñeta <strong>ViewDefinition en detalle</strong>: <code>vignette("vistas", package = "fhirviews")</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../19-resumen-ips/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 19 · Resumen del paciente (IPS)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                19 · Resumen del paciente (IPS)
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Contenido CC BY 4.0 · Código MIT · HL7® y FHIR® son marcas registradas de Health Level Seven International; este taller no implica afiliación ni aval de HL7.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "signos_vitales_desalineados",
+  "status": "active",
+  "resource": "Observation",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"}
+      ]
+    },
+    {
+      "unionAll": [
+        {
+          "forEach": "where(value.ofType(Quantity).exists())",
+          "column": [
+            {"name": "codigo", "path": "code.coding.code.first()", "type": "code"},
+            {"name": "valor", "path": "value.ofType(Quantity).value", "type": "decimal"}
+          ]
+        },
+        {
+          "forEach": "component",
+          "column": [
+            {"name": "valor", "path": "value.ofType(Quantity).value", "type": "decimal"},
+            {"name": "codigo", "path": "code.coding.code.first()", "type": "code"}
+          ]
+        }
+      ]
+    }
+  ]
+}

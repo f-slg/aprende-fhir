@@ -950,6 +950,27 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="modulos/20-sql-on-fhir/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    20 · SQL on FHIR: de recursos a tablas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1137,7 +1158,8 @@ hands-on HL7 FHIR R4 (4.0.1) workshop <strong>in Spanish</strong>. You create, s
 fix and link <strong>36 resource types</strong> while following a single Ecuadorian
 patient, from the first visit to the International Patient Summary (IPS)
 they take abroad. Each module has a card per resource and exercises for
-Postman, R or curl, and every example resource is validated in CI.
+Postman, R or curl (module 20 is R-only), and every R4 example resource is
+validated in CI.
 <a href="https://f-slg.github.io/aprende-fhir/">Open the workshop site</a>.</p>
 </blockquote>
 <p>Un recorrido para aprender FHIR haciendo, <strong>paso a paso</strong>: crearás, buscarás,
@@ -1297,7 +1319,7 @@ Postman al otro, sigues la explicación y ejecutas cada paso sin salir del edito
 </tbody>
 </table>
 <h2 id="módulos">Módulos<a class="headerlink" href="#módulos" title="Permanent link">&para;</a></h2>
-<p>El taller tiene tres niveles y 19 módulos, que se siguen en orden.</p>
+<p>El taller tiene tres niveles y 20 módulos, que se siguen en orden.</p>
 <p><strong>Nivel básico</strong></p>
 <table>
 <thead>
@@ -1448,6 +1470,12 @@ Postman al otro, sigues la explicación y ejecutas cada paso sin salir del edito
 <td><a href="modulos/19-resumen-ips/">Resumen del paciente (IPS)</a></td>
 <td>Composition IPS, Bundle <code>document</code></td>
 <td>Armar el IPS de Luis, usar <code>$document</code> y validar contra la guía oficial IPS</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="modulos/20-sql-on-fhir/">SQL on FHIR</a></td>
+<td>ViewDefinition</td>
+<td>Convertir los recursos en tablas con <code>ViewDefinition</code>: <code>select</code>, <code>column</code>, <code>where</code>, <code>forEach</code> y <code>unionAll</code>, en R con fhirviews</td>
 </tr>
 </tbody>
 </table>
@@ -1603,6 +1631,7 @@ real se usan las que defina la guía de implementación nacional.</p>
 modulos/NN-tema/soluciones/     recursos FHIR de solución (JSON)
 modulos/NN-tema/pasos/          versiones intermedias de la construcción paso a paso
 modulos/NN-tema/errores/        errores a propósito
+modulos/20-sql-on-fhir/vistas/  ViewDefinition de SQL on FHIR (no son recursos R4: ver el módulo 20)
 postman/                        colección completa y entornos de Postman (público y local)
 postman/niveles/                la misma colección en tres partes (básico, intermedio, avanzado)
 .vscode/                        tareas y extensiones recomendadas para VS Code

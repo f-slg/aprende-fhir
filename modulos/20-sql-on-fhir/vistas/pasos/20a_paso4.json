@@ -1,0 +1,28 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "pacientes",
+  "status": "active",
+  "resource": "Patient",
+  "constant": [
+    {"name": "sid_cedula", "valueString": "https://f-slg.github.io/aprende-fhir/sid/cedula"}
+  ],
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()"},
+        {"name": "cedula", "path": "identifier.where(system = %sid_cedula).value.first()", "type": "string"},
+        {"name": "sexo", "path": "gender", "type": "code"},
+        {"name": "nacimiento", "path": "birthDate", "type": "date"}
+      ]
+    },
+    {
+      "forEachOrNull": "address.where(use = 'home' or use.empty()).first()",
+      "column": [
+        {"name": "ciudad", "path": "city", "type": "string"},
+        {"name": "canton", "path": "district", "type": "string"},
+        {"name": "provincia", "path": "state", "type": "string"},
+        {"name": "pais", "path": "country", "type": "string"}
+      ]
+    }
+  ]
+}
