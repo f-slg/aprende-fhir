@@ -79,6 +79,7 @@ flowchart TD
     M11 --> M13["13 Procedimientos"]
     M12 --> M13
     M10 --> M14["14 Citas"]
+    M11 --> M14
     M11 --> M15["15 Medicamentos"]
     M14 --> M15
     M15 --> M16["16 Seguimiento"]
@@ -310,9 +311,10 @@ de recuperar es lo que fija el recuerdo; reconocer la respuesta no hace nada.
 | Me costó | 1 día |
 | Bien | 3 días, luego 1 semana, 2 semanas, 1 mes... |
 
-Es el algoritmo **SM-2**, el mismo de Anki. La app de repaso lo lleva por ti;
-si prefieres papel, tres montones (hoy / esta semana / este mes) funcionan
-casi igual de bien.
+Es el algoritmo **SM-2**, el mismo de Anki. Si llevas el banco a una app de
+repaso espaciado (convirtiendo los campos `p` y `r` del JSON a TSV para Anki,
+por ejemplo), la aplicación calcula los intervalos por ti; si prefieres papel,
+tres montones (hoy / esta semana / este mes) funcionan casi igual de bien.
 
 **Después de las 22 semanas:** quince minutos de tarjetas una vez por semana
 mantienen los 20 módulos vivos. Es muchísimo menos esfuerzo que volver a

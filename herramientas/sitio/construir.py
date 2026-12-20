@@ -25,12 +25,12 @@ NIVELES = [("Nivel básico", range(1, 7)), ("Nivel intermedio", range(7, 17)),
 # --- 1. Copiar el contenido ---------------------------------------------------------
 shutil.rmtree(SITIO, ignore_errors=True)
 os.makedirs(DOCS)
-for nombre in ("README.md", "LICENSE"):
+for nombre in ("README.md", "GUIA-DE-ESTUDIO.md", "LICENSE"):
     shutil.copy(os.path.join(RAIZ, nombre), DOCS)
 for carpeta in ("modulos", "imagenes", "postman", "r", "curl"):
     shutil.copytree(os.path.join(RAIZ, carpeta), os.path.join(DOCS, carpeta))
 os.makedirs(os.path.join(DOCS, "herramientas"))
-for nombre in ("pasos.json", "validar.sh", "construccion.json"):
+for nombre in ("pasos.json", "validar.sh", "construccion.json", "tarjetas.json"):
     shutil.copy(os.path.join(RAIZ, "herramientas", nombre), os.path.join(DOCS, "herramientas"))
 shutil.copytree(os.path.join(RAIZ, "herramientas", "sitio", "estilos"), os.path.join(DOCS, "estilos"))
 
@@ -43,7 +43,7 @@ def titulo(md):
 
 modulos = {int(os.path.basename(os.path.dirname(m))[:2]): m
            for m in glob.glob(os.path.join(RAIZ, "modulos", "*", "README.md"))}
-nav = ["  - Inicio: README.md"]
+nav = ["  - Inicio: README.md", "  - Guía de estudio: GUIA-DE-ESTUDIO.md"]
 for nivel, rango in NIVELES:
     nav.append(f"  - {nivel}:")
     for n in rango:
