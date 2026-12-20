@@ -26,7 +26,8 @@
 > fix and link **36 resource types** while following a single Ecuadorian
 > patient, from the first visit to the International Patient Summary (IPS)
 > they take abroad. Each module has a card per resource and exercises for
-> Postman, R or curl, and every example resource is validated in CI.
+> Postman, R or curl (module 20 is R-only), and every R4 example resource is
+> validated in CI.
 > [Open the workshop site](https://f-slg.github.io/aprende-fhir/).
 
 Un recorrido para aprender FHIR haciendo, **paso a paso**: crearás, buscarás,

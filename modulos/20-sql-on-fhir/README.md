@@ -73,7 +73,7 @@ herramientas que trabajan con tablas: SQL, R, Python, una hoja de cálculo.
 > - no lo encuentras en <https://hl7.org/fhir/R4/resourcelist.html>;
 > - el validador oficial de HL7 que usa el taller
 >   (`herramientas/validar.sh`) **no** lo revisa, y por eso las vistas de
->   este módulo viven en [`vistas/`](vistas/) y no en `soluciones/`;
+>   este módulo viven en `vistas/` y no en `soluciones/`;
 > - quien lo valida es el motor: en R, `vista_validar()`.
 >
 > La ficha que sigue está escrita a mano desde la especificación de SQL on
@@ -412,8 +412,10 @@ De las 12 observaciones de Luis quedan **5**: las de categoría
 `vital-signs`. Las de laboratorio, el motivo de consulta y el dolor del
 cuestionario no pasan el filtro.
 
-Dos detalles:
+Tres detalles:
 
+- La constante se llama `sistema_loinc` y no `loinc` porque `%loinc`, `%sct` y
+  `%ucum` son nombres reservados de FHIRPath.
 - La columna `paciente` usa `subject.getReferenceKey(Patient)` y devuelve
   `patient`: **la misma clave** que la columna `id` de la vista 20a. Ya
   puedes unir las dos tablas.
@@ -436,7 +438,7 @@ componentes de presión sistólica (`8480-6`) y diastólica (`8462-4`)
     "column": [ ... ]
   },
   {
-    "forEach": "component.where(code.coding.where(system = %loinc and (code = '8480-6' or code = '8462-4')).exists())",
+    "forEach": "component.where(code.coding.where(system = %sistema_loinc and (code = '8480-6' or code = '8462-4')).exists())",
     "column": [ ... ]
   }
 ]
@@ -516,12 +518,13 @@ filas.
 
 Como en los módulos 01, 06 y 15, aquí rompes la vista **a propósito** para
 aprender a leer lo que te dice el motor. Los cuatro archivos están en
-[`vistas/errores/`](vistas/errores/).
+`vistas/errores/`.
 
 La diferencia con los módulos anteriores: quien te responde ya no es el
-servidor con un `OperationOutcome`, sino `vista_validar()`, que revisa la
-vista **antes** de tocar los datos. Los tres primeros son **errores** y la
-vista no se ejecuta; el cuarto es un **aviso** y sí se ejecuta.
+servidor con un `OperationOutcome`, sino `vista_validar()`, a la que
+`vista_leer()` llama automáticamente **antes** de tocar los datos. Los tres
+primeros son **errores** y la vista no se ejecuta; el cuarto es un **aviso** y
+sí se ejecuta.
 
 ### 20g · Un nombre de columna que SQL no acepta
 
@@ -532,7 +535,7 @@ vista no se ejecuta; el cuarto es un **aviso** y sí se ejecuta.
 ```
 
 ```r
-vista_validar(vista_leer("modulos/20-sql-on-fhir/vistas/errores/20g_columna_invalida.json"))
+vista_leer("modulos/20-sql-on-fhir/vistas/errores/20g_columna_invalida.json")
 ```
 
 ```

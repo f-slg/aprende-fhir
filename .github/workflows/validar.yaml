@@ -77,3 +77,19 @@ jobs:
         env:
           FHIRURL: http://localhost:8080/fhir
         run: curl/taller.sh
+
+  sitio:
+    name: Sitio web (MkDocs estricto)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar MkDocs Material
+        run: pip install -r herramientas/sitio/requisitos.txt
+
+      - name: Construir el sitio en modo estricto
+        run: python3 herramientas/sitio/construir.py
