@@ -191,6 +191,11 @@ El taller tiene tres niveles y 20 módulos, que se siguen en orden.
 | 19 | [Resumen del paciente (IPS)](modulos/19-resumen-ips/README.md) | Composition IPS, Bundle `document` | Armar el IPS de Luis, usar `$document` y validar contra la guía oficial IPS |
 | 20 | [SQL on FHIR](modulos/20-sql-on-fhir/README.md) | ViewDefinition | Convertir los recursos en tablas con `ViewDefinition`: `select`, `column`, `where`, `forEach` y `unionAll`, en R con fhirviews |
 
+> **¿Quieres dominarlos, no solo recorrerlos?** La
+> [**guía de estudio**](GUIA-DE-ESTUDIO.md) propone un plan de 22 semanas a
+> 3-5 h, con criterios de dominio por módulo, cuatro checkpoints prácticos y
+> 137 tarjetas de repaso espaciado.
+
 ## El caso
 
 **Luis Alberto Paredes Cevallos**, 46 años, nacido en Riobamba y residente en
@@ -320,6 +325,7 @@ herramientas/pasos.json         lista ordenada de pasos del taller (y errores es
 herramientas/construccion.json  qué campos agrega cada paso de la construcción
 herramientas/actualizar.py      genera los pasos, las fichas y Postman
 herramientas/validar.sh         validación con el validador oficial de HL7
+herramientas/tarjetas.json      banco de 137 tarjetas de repaso (ver GUIA-DE-ESTUDIO.md)
 herramientas/sitio/             sitio web (MkDocs Material) a partir de los README
 ```
 
