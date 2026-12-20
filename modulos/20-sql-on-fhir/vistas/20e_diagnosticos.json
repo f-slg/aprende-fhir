@@ -1,0 +1,29 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "diagnosticos_taller",
+  "title": "Diagnósticos confirmados",
+  "description": "Una fila por Condition confirmada, con su código CIE-10 y su código SNOMED CT. Un mismo diagnóstico puede tener los dos, uno o ninguno: las columnas vacías son parte del dato, no un fallo de la vista.",
+  "status": "active",
+  "resource": "Condition",
+  "constant": [
+    {"name": "sistema_cie10", "valueString": "http://hl7.org/fhir/sid/icd-10"},
+    {"name": "sistema_snomed", "valueString": "http://snomed.info/sct"}
+  ],
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()", "description": "Clave del diagnóstico"},
+        {"name": "paciente", "path": "subject.getReferenceKey(Patient)", "description": "Clave del paciente"},
+        {"name": "codigo_cie10", "path": "code.coding.where(system = %sistema_cie10).code.first()", "type": "code", "description": "Código CIE-10"},
+        {"name": "codigo_sct", "path": "code.coding.where(system = %sistema_snomed).code.first()", "type": "code", "description": "Código SNOMED CT"},
+        {"name": "descripcion", "path": "code.text", "type": "string", "description": "Texto del diagnóstico"},
+        {"name": "estado_clinico", "path": "clinicalStatus.coding.code.first()", "type": "code", "description": "active, resolved, remission..."},
+        {"name": "categoria", "path": "category.coding.code.first()", "type": "code", "description": "encounter-diagnosis o problem-list-item"},
+        {"name": "inicio", "path": "onset.ofType(dateTime)", "type": "dateTime", "description": "Fecha de inicio"}
+      ]
+    }
+  ],
+  "where": [
+    {"path": "verificationStatus.coding.where(code = 'confirmed').exists()", "description": "Solo diagnósticos confirmados"}
+  ]
+}

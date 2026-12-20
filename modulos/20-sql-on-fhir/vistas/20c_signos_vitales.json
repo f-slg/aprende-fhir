@@ -1,0 +1,27 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "signos_vitales_taller",
+  "title": "Signos vitales de la consulta",
+  "description": "Una fila por observación de la categoría vital-signs, con su código LOINC y su valor numérico. Los paneles como la presión arterial aparecen sin valor: sus cifras están en component (ver 20d).",
+  "status": "active",
+  "resource": "Observation",
+  "constant": [
+    {"name": "sistema_loinc", "valueString": "http://loinc.org"}
+  ],
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()", "description": "Clave de la observación"},
+        {"name": "paciente", "path": "subject.getReferenceKey(Patient)", "description": "Clave del paciente"},
+        {"name": "fecha", "path": "effective.ofType(dateTime)", "type": "dateTime", "description": "Fecha y hora de la medición"},
+        {"name": "codigo", "path": "code.coding.where(system = %sistema_loinc).code.first()", "type": "code", "description": "Código LOINC"},
+        {"name": "descripcion", "path": "code.text", "type": "string", "description": "Texto del código"},
+        {"name": "valor", "path": "value.ofType(Quantity).value", "type": "decimal", "description": "Valor medido"},
+        {"name": "unidad", "path": "value.ofType(Quantity).code", "type": "code", "description": "Unidad en UCUM"}
+      ]
+    }
+  ],
+  "where": [
+    {"path": "category.coding.where(code = 'vital-signs').exists()", "description": "Solo signos vitales"}
+  ]
+}

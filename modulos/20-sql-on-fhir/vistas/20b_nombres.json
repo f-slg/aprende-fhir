@@ -1,0 +1,25 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "nombres_paciente",
+  "title": "Nombres del paciente",
+  "description": "Una fila por cada HumanName del paciente, con su uso y su posición dentro de la lista. Sirve para ver cómo forEach multiplica las filas.",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {"name": "id", "path": "getResourceKey()", "description": "Clave del paciente"}
+      ]
+    },
+    {
+      "forEach": "name",
+      "column": [
+        {"name": "orden", "path": "%rowIndex", "type": "integer", "description": "Posición del nombre en la lista, empezando en 0"},
+        {"name": "uso", "path": "use", "type": "code", "description": "official, usual, nickname..."},
+        {"name": "texto", "path": "text", "type": "string", "description": "El nombre completo tal como se escribe"},
+        {"name": "apellidos", "path": "family", "type": "string", "description": "Apellidos (HumanName.family)"},
+        {"name": "nombres", "path": "given", "type": "string", "collection": true, "description": "Nombres de pila, como lista"}
+      ]
+    }
+  ]
+}

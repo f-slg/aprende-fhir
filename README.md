@@ -26,7 +26,8 @@
 > fix and link **36 resource types** while following a single Ecuadorian
 > patient, from the first visit to the International Patient Summary (IPS)
 > they take abroad. Each module has a card per resource and exercises for
-> Postman, R or curl, and every example resource is validated in CI.
+> Postman, R or curl (module 20 is R-only), and every R4 example resource is
+> validated in CI.
 > [Open the workshop site](https://f-slg.github.io/aprende-fhir/).
 
 Un recorrido para aprender FHIR haciendo, **paso a paso**: crearás, buscarás,
@@ -153,7 +154,7 @@ En **Terminal → Ejecutar tarea…** tienes atajos para lo demás:
 
 ## Módulos
 
-El taller tiene tres niveles y 19 módulos, que se siguen en orden.
+El taller tiene tres niveles y 20 módulos, que se siguen en orden.
 
 **Nivel básico**
 
@@ -188,6 +189,7 @@ El taller tiene tres niveles y 19 módulos, que se siguen en orden.
 | 17 | [Búsquedas avanzadas y versiones](modulos/17-busquedas-y-versiones/README.md) | — | Tipos de parámetros, prefijos, modificadores, búsquedas encadenadas e inversas (`_has`), paginación, versiones y `If-Match` |
 | 18 | [Terminologías y perfiles](modulos/18-terminologias-y-perfiles/README.md) | CodeSystem, ValueSet, StructureDefinition | `$lookup`, `$validate-code`, `$expand`, `$subsumes`; escribir un perfil y validar con `$validate` |
 | 19 | [Resumen del paciente (IPS)](modulos/19-resumen-ips/README.md) | Composition IPS, Bundle `document` | Armar el IPS de Luis, usar `$document` y validar contra la guía oficial IPS |
+| 20 | [SQL on FHIR](modulos/20-sql-on-fhir/README.md) | ViewDefinition | Convertir los recursos en tablas con `ViewDefinition`: `select`, `column`, `where`, `forEach` y `unionAll`, en R con fhirviews |
 
 ## El caso
 
@@ -308,6 +310,7 @@ modulos/NN-tema/README.md       explicación, ejercicios y pistas
 modulos/NN-tema/soluciones/     recursos FHIR de solución (JSON)
 modulos/NN-tema/pasos/          versiones intermedias de la construcción paso a paso
 modulos/NN-tema/errores/        errores a propósito
+modulos/20-sql-on-fhir/vistas/  ViewDefinition de SQL on FHIR (no son recursos R4: ver el módulo 20)
 postman/                        colección completa y entornos de Postman (público y local)
 postman/niveles/                la misma colección en tres partes (básico, intermedio, avanzado)
 .vscode/                        tareas y extensiones recomendadas para VS Code
