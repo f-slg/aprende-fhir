@@ -20,7 +20,7 @@
 
 Han pasado diez meses desde la primera consulta. El expediente de Luis tiene
 más de 60 recursos. Ahora no se trata de registrar, sino de **encontrar**: la
-última frecuencia cardíaca, las consultas de abril, los problemas activos,
+última frecuencia cardíaca, las atenciones de marzo, los problemas activos,
 los pacientes con cáncer de mama. Y la admisionista necesita agregar el
 correo electrónico de Luis sin pisar los cambios que otra persona pueda estar
 haciendo al mismo tiempo.
@@ -144,11 +144,11 @@ de la consulta de marzo.
 ### 17e · Un rango de fechas
 
 ```http
-GET {{FHIRURL}}/Encounter?subject=Patient/{{patientId}}&date=ge2025-04-01&date=lt2025-05-01
+GET {{FHIRURL}}/Encounter?subject=Patient/{{patientId}}&date=ge2025-03-01&date=lt2025-04-01
 ```
 
-Las atenciones de abril: el vacunatorio (3 de abril) y la consulta por el
-nódulo (22 de abril).
+Las atenciones de marzo: la consulta por el dolor abdominal (20 de marzo) y el
+vacunatorio (28 de marzo).
 
 ### 17f, 17g y 17h · Modificadores
 

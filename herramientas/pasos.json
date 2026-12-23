@@ -1099,9 +1099,9 @@
     {
       "id": "17e",
       "modulo": "17-busquedas-y-versiones",
-      "nombre": "Rango de fechas: encuentros de abril de 2025",
+      "nombre": "Rango de fechas: encuentros de marzo de 2025",
       "metodo": "GET",
-      "ruta": "Encounter?subject=Patient/{{patientId}}&date=ge2025-04-01&date=lt2025-05-01",
+      "ruta": "Encounter?subject=Patient/{{patientId}}&date=ge2025-03-01&date=lt2025-04-01",
       "encabezados": {
         "Cache-Control": "no-cache"
       }

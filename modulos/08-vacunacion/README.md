@@ -21,7 +21,8 @@ aplica cada 10 años. Pero Luis tiene **38,4 °C**: una enfermedad aguda con
 fiebre es motivo para **diferir** la vacunación. La médica registra que no se
 vacunó y por qué, y le indica volver cuando esté bien.
 
-El **3 de abril de 2025**, ya recuperado, Luis va al vacunatorio. La
+El **28 de marzo de 2025**, ya recuperado y antes de que
+termine la campaña, Luis va al vacunatorio. La
 **Lcda. Rosa Elena Quishpe Tenesaca** le aplica las dos vacunas.
 
 ---
@@ -167,12 +168,12 @@ Solución: [`08a_immunization_diferida.json`](soluciones/08a_immunization_diferi
 
 Antes de registrar las vacunas, crea a la enfermera
 ([`08b_practitioner_enfermera.json`](soluciones/08b_practitioner_enfermera.json))
-y la atención del 3 de abril
+y la atención del 28 de marzo
 ([`08c_encounter_vacunacion.json`](soluciones/08c_encounter_vacunacion.json)).
 Ya sabes construirlos (módulos 04 y 05). Fíjate en dos detalles:
 
 - Cada visita es **un Encounter nuevo**: la consulta del 20 de marzo y la
-  vacunación del 3 de abril son dos atenciones distintas.
+  vacunación del 28 de marzo son dos atenciones distintas.
 - En la enfermera, `qualification.code` solo tiene `text`: cuando no hay un
   código adecuado, un texto es mejor que un código equivocado.
 
@@ -199,7 +200,7 @@ Ya sabes construirlos (módulos 04 y 05). Fíjate en dos detalles:
     "reference": "Patient/{{patientId}}",
     "display": "Luis Alberto Paredes Cevallos"
   },
-  "occurrenceDateTime": "2025-04-03T10:10:00-05:00"
+  "occurrenceDateTime": "2025-03-28T10:10:00-05:00"
 }
 ```
 <!-- /paso -->
@@ -214,9 +215,9 @@ ser el nombre oficial de CVX, en inglés.
 {
   "encounter": {
     "reference": "Encounter/{{vaccinationEncounterId}}",
-    "display": "Vacunatorio, 3 de abril de 2025"
+    "display": "Vacunatorio, 28 de marzo de 2025"
   },
-  "recorded": "2025-04-03",
+  "recorded": "2025-03-28",
   "primarySource": true
 }
 ```
@@ -427,7 +428,7 @@ GET {{FHIRURL}}/Immunization?patient=Patient/{{patientId}}&_sort=date
 ```
 
 `_sort=date` ordena por fecha. Verás las tres: la diferida del 20 de marzo y
-las dos del 3 de abril. Para el carné solo cuentan las aplicadas: agrega
+las dos del 28 de marzo. Para el carné solo cuentan las aplicadas: agrega
 `&status=completed`.
 
 ### 08g y 08h · Error a propósito: la vacuna sin fecha
