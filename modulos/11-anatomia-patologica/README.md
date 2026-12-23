@@ -19,8 +19,8 @@ existe, y Luis tiene un antecedente importante: su madre lo tuvo a los 52
 años (módulo 07).
 
 - **6 de mayo:** se toma la **biopsia** que se pidió en el módulo 10.
-- **8 de mayo:** el patólogo informa un tumor de **2,5 cm**. Al revisar la
-  pieza, corrige la medida a **3,5 cm**.
+- **8 de mayo:** se registra un tumor de **2,5 cm**. Era un error al
+  transcribir el informe: la medida se corrige a **3,5 cm**.
 - **12 de mayo:** la inmunohistoquímica muestra **receptor de estrógeno
   positivo** (90 % de las células, Allred 8).
 - **13 de mayo:** el informe concluye **carcinoma ductal infiltrante** de la
@@ -445,7 +445,7 @@ una medida futura del mismo tumor se compara con esta. Solución:
 
 ### Corregir un resultado: `amended`
 
-El patólogo revisa la pieza y la medida correcta es 3,5 cm. **No se borra ni
+Al revisar el informe, la medida correcta es 3,5 cm. **No se borra ni
 se crea otra observación**: se actualiza la misma con `PUT`, con
 `status: amended` y una nota que explica la corrección. Lo que cambia:
 
@@ -462,7 +462,7 @@ se crea otra observación**: se actualiza la misma con `PUT`, con
   },
   "note": [
     {
-      "text": "Corrección: la medición inicial de 2,5 cm se rectifica a 3,5 cm tras la revisión de la pieza."
+      "text": "Corrección: la medición inicial de 2,5 cm se rectifica a 3,5 cm por un error de transcripción del informe."
     }
   ]
 }

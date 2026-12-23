@@ -493,8 +493,8 @@ antes de agregar.**
 | id | estado | fecha | codigo_cvx | vacuna | lote |
 |---|---|---|---|---|---|
 | 08a-immunization-diferida | not-done | 2025-03-20T08:00:00-05:00 | 141 | Influenza estacional | *(vacío)* |
-| flu-immunization | completed | 2025-04-03T10:10:00-05:00 | 141 | Influenza estacional | FLU-25-0417 |
-| 08e-immunization-td | completed | 2025-04-03T10:10:00-05:00 | 09 | dT (tétanos y difteria, adultos) | TD-24-1180 |
+| flu-immunization | completed | 2025-03-28T10:10:00-05:00 | 141 | Influenza estacional | FLU-25-0417 |
+| 08e-immunization-td | completed | 2025-03-28T10:10:00-05:00 | 09 | dT (tétanos y difteria, adultos) | TD-24-1180 |
 
 Tres filas, pero **dos vacunas aplicadas**. La primera es la influenza que se
 difirió porque Luis tenía fiebre (módulo 08): existe como registro, con su

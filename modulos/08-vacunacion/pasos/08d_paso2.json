@@ -17,9 +17,9 @@
   },
   "encounter": {
     "reference": "Encounter/{{vaccinationEncounterId}}",
-    "display": "Vacunatorio, 3 de abril de 2025"
+    "display": "Vacunatorio, 28 de marzo de 2025"
   },
-  "occurrenceDateTime": "2025-04-03T10:10:00-05:00",
-  "recorded": "2025-04-03",
+  "occurrenceDateTime": "2025-03-28T10:10:00-05:00",
+  "recorded": "2025-03-28",
   "primarySource": true
 }

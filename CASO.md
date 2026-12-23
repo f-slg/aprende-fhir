@@ -10,8 +10,8 @@ Quito, consulta en el *Hospital General Docente Ejemplo* por dolor abdominal,
 náuseas y diarrea. La Dra. Andrea Salazar diagnostica una intoxicación
 alimentaria y, en la anamnesis, registra su **alergia a la penicilina**, el
 **losartán** que toma por hipertensión y un dato importante: **su madre tuvo
-cáncer de mama**. Como Luis tiene fiebre, las vacunas se difieren; dos
-semanas después recibe la de la influenza y el refuerzo de dT.
+cáncer de mama**. Como Luis tiene fiebre, las vacunas se difieren; ocho
+días después recibe la de la influenza y el refuerzo de dT.
 
 En abril, Luis se palpa un nódulo en la mama izquierda. La ecografía es
 sospechosa y una biopsia confirma un **carcinoma ductal infiltrante** con
@@ -24,7 +24,7 @@ recibe su **resumen internacional del paciente (IPS)**.
 | Fecha | Qué pasa | Módulos |
 |---|---|---|
 | 20-mar-2025 | Consulta: diagnóstico, signos vitales, antecedentes, vacunas diferidas | 02 a 08 |
-| 03-abr-2025 | Vacunatorio: influenza y dT | 08 |
+| 28-mar-2025 | Vacunatorio: influenza y dT | 08 |
 | 22 a 28-abr-2025 | Nódulo en la mama: ecografía BI-RADS 4, orden de biopsia e interconsulta a oncología | 10 |
 | 06 a 13-may-2025 | Biopsia, informe de patología y diagnóstico de cáncer | 11 |
 | 20 y 27-may-2025 | Comité de tumores: plan, metas y consentimiento informado | 12 |

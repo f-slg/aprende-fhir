@@ -105,16 +105,16 @@
             },
             "text": {
               "status": "generated",
-              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>dT, refuerzo (3 de abril de 2025).</p></div>"
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (28 de marzo de 2025).</p><p>dT, refuerzo (28 de marzo de 2025).</p></div>"
             },
             "entry": [
               {
                 "reference": "urn:uuid:1c23a482-34bb-5dc6-b674-31cd0c22e699",
-                "display": "Influenza, 3 de abril de 2025"
+                "display": "Influenza, 28 de marzo de 2025"
               },
               {
                 "reference": "urn:uuid:7a34d1ce-2f4f-5266-bcba-2bfbbc582b04",
-                "display": "dT, 3 de abril de 2025"
+                "display": "dT, 28 de marzo de 2025"
               }
             ]
           },
@@ -660,8 +660,8 @@
           "reference": "urn:uuid:e0a33887-7d17-5a74-b931-ff942cb15b50",
           "display": "Luis Alberto Paredes Cevallos"
         },
-        "occurrenceDateTime": "2025-04-03T10:10:00-05:00",
-        "recorded": "2025-04-03",
+        "occurrenceDateTime": "2025-03-28T10:10:00-05:00",
+        "recorded": "2025-03-28",
         "primarySource": true,
         "lotNumber": "FLU-25-0417",
         "expirationDate": "2025-12-31",
@@ -734,8 +734,8 @@
           "reference": "urn:uuid:e0a33887-7d17-5a74-b931-ff942cb15b50",
           "display": "Luis Alberto Paredes Cevallos"
         },
-        "occurrenceDateTime": "2025-04-03T10:10:00-05:00",
-        "recorded": "2025-04-03",
+        "occurrenceDateTime": "2025-03-28T10:10:00-05:00",
+        "recorded": "2025-03-28",
         "primarySource": true,
         "lotNumber": "TD-24-1180",
         "expirationDate": "2026-06-30",
