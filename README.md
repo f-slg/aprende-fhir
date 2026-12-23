@@ -8,6 +8,7 @@
   <a href="https://github.com/f-slg/aprende-fhir/actions/workflows/validar.yaml"><img src="https://github.com/f-slg/aprende-fhir/actions/workflows/validar.yaml/badge.svg" alt="Recursos validados"></a>
   <img src="https://img.shields.io/badge/FHIR-R4%20(4.0.1)-0F2233" alt="FHIR R4">
   <img src="https://img.shields.io/badge/idioma-espa%C3%B1ol-F2B705" alt="En español">
+  <a href="https://doi.org/10.5281/zenodo.25549760"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25549760.svg" alt="DOI 10.5281/zenodo.25549760"></a>
 </p>
 <p align="center">
   <a href="https://f-slg.github.io/aprende-fhir/"><strong>Abrir el sitio web del taller</strong></a>
@@ -124,7 +125,11 @@ hagas un módulo y cuentes dónde te trabaste, en el
 
 > Salas Guerrero, R. F., & Canto Rondón, S. (2026). *Aprende FHIR desde cero:
 > taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano* (versión 1.0.0).
-> <https://github.com/f-slg/aprende-fhir>
+> Zenodo. <https://doi.org/10.5281/zenodo.25549761>
+
+Ese DOI es el de la versión 1.0.0. Para citar el taller en general, usa
+[10.5281/zenodo.25549760](https://doi.org/10.5281/zenodo.25549760), que lleva
+siempre a la versión más reciente.
 
 GitHub ofrece la cita en otros formatos con **Cite this repository**
 ([`CITATION.cff`](CITATION.cff)).
