@@ -42,11 +42,47 @@ es un error clínico o de codificación, añade la fuente.
     | El sitio o las tarjetas | `python3 herramientas/sitio/construir.py` |
 
     Usa un servidor HAPI local y nuevo en cada ejecución:
-    [cómo levantarlo](README.md#los-servidores).
+    [cómo levantarlo](PREPARACION.md#los-servidores).
 4. Abre el *pull request*. GitHub repite todas estas pruebas.
 
 Las tarjetas están en `herramientas/tarjetas.json`. No cambies el `id` de una
 tarjeta que ya existe: con él se conserva el progreso de cada persona.
+
+## Estructura del repositorio
+
+```
+modulos/NN-tema/README.md       explicación, ejercicios y pistas
+modulos/NN-tema/soluciones/     recursos FHIR de solución (JSON)
+modulos/NN-tema/pasos/          versiones intermedias de la construcción paso a paso
+modulos/NN-tema/errores/        errores a propósito
+modulos/20-sql-on-fhir/vistas/  ViewDefinition de SQL on FHIR (no son recursos R4: ver el módulo 20)
+postman/                        colección completa y entornos de Postman (público y local)
+postman/niveles/                la misma colección en tres partes (básico, intermedio, avanzado)
+.vscode/                        tareas y extensiones recomendadas para VS Code
+r/                              funciones y scripts para R/RStudio
+curl/                           script para la terminal
+herramientas/pasos.json         lista ordenada de pasos del taller (y errores esperados)
+herramientas/construccion.json  qué campos agrega cada paso de la construcción
+herramientas/actualizar.py      genera los pasos, las fichas y Postman
+herramientas/validar.sh         validación con el validador oficial de HL7
+herramientas/tarjetas.json      banco de 137 tarjetas de repaso (ver GUIA-DE-ESTUDIO.md)
+herramientas/probar_postman.py  ejecuta la colección completa de Postman con newman
+herramientas/probar_vistas.R    comprueba las vistas del módulo 20 con fhirviews
+herramientas/sitio/             sitio web (MkDocs Material) a partir de los README
+```
+
+### Sitio web y archivos generados
+
+El **sitio web** (<https://f-slg.github.io/aprende-fhir/>) se arma con los
+mismos README y se publica solo en cada cambio. Para verlo en tu equipo:
+`pip install -r herramientas/sitio/requisitos.txt` y
+`python3 herramientas/sitio/construir.py --servir`.
+
+Si cambias una solución, un paso o un README, ejecuta
+`python3 herramientas/actualizar.py`: regenera las versiones intermedias,
+rellena en los README las fichas (con la cardinalidad y el tipo de la
+especificación oficial) y los bloques de cada paso, y actualiza la colección
+de Postman. Después, valida con `herramientas/validar.sh`.
 
 ## Licencia y créditos
 

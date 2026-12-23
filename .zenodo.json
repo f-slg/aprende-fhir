@@ -1,0 +1,22 @@
+{
+  "title": "Aprende FHIR desde cero: taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano",
+  "upload_type": "lesson",
+  "description": "<p>Taller práctico de HL7 FHIR R4 (4.0.1) en español: 20 módulos y 36 tipos de recursos con un caso clínico ecuatoriano ficticio, para Postman, R o curl. Incluye guía de estudio y tarjetas de repaso. Contenido bajo CC BY 4.0 y código bajo licencia MIT.</p>",
+  "creators": [
+    {
+      "name": "Salas Guerrero, Ronald Fabricio",
+      "orcid": "0000-0001-5077-1522"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "spa",
+  "keywords": [
+    "HL7 FHIR",
+    "FHIR R4",
+    "SQL on FHIR",
+    "interoperabilidad",
+    "salud digital",
+    "Ecuador"
+  ]
+}
