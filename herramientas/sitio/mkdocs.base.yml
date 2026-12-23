@@ -2,7 +2,7 @@ site_name: Aprende FHIR desde cero
 site_description: >-
   Taller práctico de HL7 FHIR R4 en español, paso a paso, con un caso clínico
   ecuatoriano ficticio. Para Postman, R o curl.
-site_author: Dr. Fabricio Salas Guerrero
+site_author: Dr. Fabricio Salas Guerrero y Styp Canto Rondón
 site_url: https://f-slg.github.io/aprende-fhir/
 repo_url: https://github.com/f-slg/aprende-fhir
 repo_name: f-slg/aprende-fhir

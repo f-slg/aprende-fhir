@@ -6,6 +6,10 @@
     {
       "name": "Salas Guerrero, Ronald Fabricio",
       "orcid": "0000-0001-5077-1522"
+    },
+    {
+      "name": "Canto Rondón, Styp",
+      "orcid": "0000-0003-2756-4781"
     }
   ],
   "access_right": "open",
@@ -18,5 +22,6 @@
     "interoperabilidad",
     "salud digital",
     "Ecuador"
-  ]
+  ],
+  "version": "1.0.0"
 }
