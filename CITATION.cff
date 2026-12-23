@@ -11,6 +11,7 @@ authors:
     orcid: "https://orcid.org/0000-0003-2756-4781"
 version: 1.0.0
 date-released: 2026-12-23
+doi: 10.5281/zenodo.25549761
 repository-code: "https://github.com/f-slg/aprende-fhir"
 url: "https://f-slg.github.io/aprende-fhir/"
 license:
