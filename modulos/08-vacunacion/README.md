@@ -16,7 +16,7 @@
 
 En la consulta del 20 de marzo, la Dra. Salazar revisa el esquema de
 vacunación de Luis: le falta la **vacuna contra la influenza** de la campaña
-de este año y el **refuerzo de Td** (tétanos y difteria), que en adultos se
+2024-2025 (le corresponde por su hipertensión) y el **refuerzo de dT** (tétanos y difteria), que en adultos se
 aplica cada 10 años. Pero Luis tiene **38,4 °C**: una enfermedad aguda con
 fiebre es motivo para **diferir** la vacunación. La médica registra que no se
 vacunó y por qué, y le indica volver cuando esté bien.
@@ -303,7 +303,7 @@ tabla `v3-RouteOfAdministration` (`IM`, intramuscular) y la dosis con UCUM
   ],
   "protocolApplied": [
     {
-      "series": "Campaña de influenza 2025",
+      "series": "Campaña de influenza 2024-2025",
       "targetDisease": [
         {
           "coding": [
@@ -329,12 +329,17 @@ tabla `v3-RouteOfAdministration` (`IM`, intramuscular) y la dosis con UCUM
 
 `performer.function` con `AP` (*Administering Provider*) indica que la
 enfermera es quien la aplicó. `protocolApplied` dice que es la dosis 1 de la
-campaña 2025, contra la influenza. Solución:
+campaña 2024-2025, contra la influenza. Solución:
 [`08d_immunization_influenza.json`](soluciones/08d_immunization_influenza.json).
 
-## El refuerzo de Td: otra vacuna, otro esquema
+## El refuerzo de dT: otra vacuna, otro esquema
 
-Lo que cambia en la vacuna Td:
+> **¿dT o Td?** Es la misma vacuna contra la difteria y el tétanos. En Ecuador
+> el Ministerio de Salud Pública la llama **dT**; el catálogo CVX usa **Td**.
+> Por eso `display` conserva el nombre oficial del código y `text` lleva el
+> nombre que usa tu equipo.
+
+Lo que cambia en la vacuna dT:
 
 <!-- diferencia 08e -->
 ```json
@@ -347,7 +352,7 @@ Lo que cambia en la vacuna Td:
         "display": "Td (adult), 2 Lf tetanus toxoid, preservative free, adsorbed"
       }
     ],
-    "text": "Td (tétanos y difteria, adultos)"
+    "text": "dT (tétanos y difteria, adultos)"
   },
   "lotNumber": "TD-24-1180",
   "expirationDate": "2026-06-30",
@@ -363,7 +368,7 @@ Lo que cambia en la vacuna Td:
   },
   "protocolApplied": [
     {
-      "series": "Esquema de adultos (refuerzo cada 10 años)",
+      "series": "Refuerzo de dT en adultos (cada 10 años)",
       "targetDisease": [
         {
           "coding": [
@@ -374,18 +379,31 @@ Lo que cambia en la vacuna Td:
             }
           ],
           "text": "Tétanos"
+        },
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "397428000",
+              "display": "Diphtheria"
+            }
+          ],
+          "text": "Difteria"
         }
       ],
-      "doseNumberPositiveInt": 4,
-      "seriesDosesPositiveInt": 4
+      "doseNumberString": "Refuerzo"
     }
   ]
 }
 ```
 <!-- /diferencia -->
 
-Es la **cuarta dosis** de un esquema de cuatro (`doseNumberPositiveInt: 4`,
-`seriesDosesPositiveInt: 4`), en el brazo derecho. Solución:
+Es un **refuerzo**, en el brazo derecho. El
+[lineamiento del MSP](https://www.salud.gob.ec/wp-content/uploads/2026/07/Lineamiento-DT-final.pdf)
+pide un mínimo de 5 dosis y, después, un refuerzo cada 10 años. Como ese
+refuerzo no es «la dosis N de N», aquí se usa la otra forma de
+`doseNumber[x]`: el texto `doseNumberString`. `targetDisease` lleva las **dos**
+enfermedades que previene. Solución:
 [`08e_immunization_td.json`](soluciones/08e_immunization_td.json).
 
 ---
@@ -399,7 +417,7 @@ POST {{FHIRURL}}/Immunization        (vacuna diferida)
 POST {{FHIRURL}}/Practitioner        → nursePractitionerId
 POST {{FHIRURL}}/Encounter           → vaccinationEncounterId
 POST {{FHIRURL}}/Immunization        (influenza)
-POST {{FHIRURL}}/Immunization        (Td)
+POST {{FHIRURL}}/Immunization        (dT)
 ```
 
 ### 08f · El carné de vacunación

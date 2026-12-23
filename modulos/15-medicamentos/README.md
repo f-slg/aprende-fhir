@@ -33,6 +33,12 @@ Luis informa en el cuestionario de seguimiento del módulo 16.
 > Antes de prescribir, el sistema puede revisar las alergias del módulo 07:
 > Luis es alérgico a la penicilina, no a estos medicamentos.
 
+> **¿Quién puede recetarlos en Ecuador?** El
+> [Cuadro Nacional de Medicamentos Básicos](https://www.conasa.gob.ec/wp-content/uploads/2026/09/Cuadro%20Nacional%20de%20Medicamentos%20FINAL%202026.pdf)
+> (12.ª revisión, 2026) reserva la doxorrubicina y el tamoxifeno a un
+> especialista en la patología, bajo protocolo. Por eso los receta el Dr. Ruiz,
+> oncólogo, y no la Dra. Salazar. La infusión la administra enfermería.
+
 ---
 
 ## Ficha del recurso: MedicationRequest
@@ -174,8 +180,8 @@ del comité de tumores sería `proposal`; un plan, `plan`.
   ],
   "authoredOn": "2025-07-01",
   "requester": {
-    "reference": "Practitioner/{{practitionerId}}",
-    "display": "Dra. Andrea Lucía Salazar Moreno"
+    "reference": "PractitionerRole/{{oncologistRoleId}}",
+    "display": "Dr. Ruiz · Oncología clínica"
   },
   "reasonReference": [
     {
@@ -313,8 +319,8 @@ verificar el cálculo de 60 mg/m² × 1,77 m² = 106,2 mg. Solución:
   "performer": [
     {
       "actor": {
-        "reference": "Practitioner/{{practitionerId}}",
-        "display": "Dra. Andrea Lucía Salazar Moreno"
+        "reference": "Practitioner/{{nursePractitionerId}}",
+        "display": "Lcda. Rosa Elena Quishpe Tenesaca"
       }
     }
   ],

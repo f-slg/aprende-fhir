@@ -52,7 +52,7 @@ las 14 que define el perfil `Composition-uv-ips` (versión 1.1.0):
 | **Alergias e intolerancias** | `48765-2` | **1..1** | Penicilina (módulo 07) |
 | **Problemas** | `11450-4` | **1..1** | Cáncer de mama (módulo 11) |
 | Procedimientos | `47519-4` | 0..1 | Mastectomía parcial (módulo 13) |
-| Vacunas | `11369-6` | 0..1 | Influenza y Td (módulo 08) |
+| Vacunas | `11369-6` | 0..1 | Influenza y dT (módulo 08) |
 | Dispositivos médicos | `46264-8` | 0..1 | — |
 | Resultados | `30954-2` | 0..1 | Informe de patología (módulo 11) |
 | Signos vitales | `8716-3` | 0..1 | — |
@@ -303,7 +303,7 @@ Cada sección tiene título, código LOINC, narrativa y sus `entry`.
       },
       "text": {
         "status": "generated",
-        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>Td, refuerzo (3 de abril de 2025).</p></div>"
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>dT, refuerzo (3 de abril de 2025).</p></div>"
       },
       "entry": [
         {
@@ -312,7 +312,7 @@ Cada sección tiene título, código LOINC, narrativa y sus `entry`.
         },
         {
           "reference": "Immunization/{{tdImmunizationId}}",
-          "display": "Td, 3 de abril de 2025"
+          "display": "dT, 3 de abril de 2025"
         }
       ]
     },
