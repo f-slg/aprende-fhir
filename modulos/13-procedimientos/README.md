@@ -147,8 +147,7 @@ la estadística de producción (cirugías realizadas).
   "performer": [
     {
       "actor": {
-        "reference": "Practitioner/{{practitionerId}}",
-        "display": "Dra. Andrea Lucía Salazar Moreno"
+        "display": "Cirugía oncológica · Hospital General Docente Ejemplo"
       },
       "onBehalfOf": {
         "reference": "Organization/{{hospitalId}}",
@@ -172,7 +171,10 @@ la estadística de producción (cirugías realizadas).
 ```
 <!-- /paso -->
 
-`performer.onBehalfOf`: la cirujana opera **en nombre del** hospital.
+`performer.actor` solo tiene `display`: opera el equipo de cirugía oncológica,
+que no hemos creado en el servidor. Una referencia puede llevar solo el nombre
+cuando no hay un recurso al que apuntar. `performer.onBehalfOf`: el equipo
+opera **en nombre del** hospital.
 `reasonReference` apunta al diagnóstico de cáncer del módulo 11: la cirugía
 tiene un motivo verificable. `basedOn` apunta al plan del comité (módulo 12):
 la cirugía es la primera actividad de ese plan.
@@ -252,8 +254,8 @@ GET {{FHIRURL}}/Procedure?subject=Patient/{{patientId}}&reason-reference=Conditi
 
 ## Para pensar
 
-En el caso, la cirujana es la misma médica de la consulta. En la realidad
-operaría un equipo: cirujano, ayudante, anestesiólogo e instrumentista. ¿Cómo
+En el caso, el equipo quirúrgico es un solo texto. En la realidad son varias
+personas: cirujano, ayudante, anestesiólogo e instrumentista. ¿Cómo
 lo registrarías? *(Pista: `performer` es una lista, y `performer.function`
 dice el rol de cada uno.)*
 

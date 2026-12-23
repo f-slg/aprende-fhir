@@ -15,7 +15,7 @@
 
 Con el diagnóstico confirmado (módulo 11), el **20 de mayo de 2025** se reúne
 el **comité de tumores de mama** del hospital, coordinado por el Dr. Ruiz,
-con la Dra. Salazar como médica de cabecera. El comité acuerda:
+con la Dra. Salazar como médica tratante. El comité acuerda:
 
 | Metas | Plan |
 |---|---|
@@ -26,6 +26,11 @@ con la Dra. Salazar como médica de cabecera. El comité acuerda:
 El **27 de mayo**, después de que el equipo le explicara la cirugía, sus
 riesgos y sus alternativas, Luis **firma el consentimiento informado** para
 la mastectomía parcial.
+
+> **Un plan simplificado.** Para tener pocos recursos, el caso usa solo
+> doxorrubicina y no incluye radioterapia. En la práctica, la doxorrubicina
+> suele combinarse con ciclofosfamida, y después de una mastectomía parcial
+> se suele indicar radioterapia. No uses este plan como guía clínica.
 
 ---
 
@@ -207,7 +212,7 @@ decir **según qué norma** se otorga.
     {
       "role": [
         {
-          "text": "Médica de cabecera"
+          "text": "Médica tratante"
         }
       ],
       "member": {
@@ -481,8 +486,7 @@ La segunda meta cambia la descripción y la prioridad:
         },
         "performer": [
           {
-            "reference": "PractitionerRole/{{oncologistRoleId}}",
-            "display": "Dr. Ruiz · Oncología clínica"
+            "display": "Cirugía oncológica · Hospital General Docente Ejemplo"
           }
         ],
         "description": "Mastectomía parcial de la mama izquierda"
@@ -600,7 +604,7 @@ En el módulo 13, la cirugía tendrá `basedOn` apuntando a este plan.
     "display": "Luis Alberto Paredes Cevallos"
   },
   "policyRule": {
-    "text": "Consentimiento informado para procedimientos quirúrgicos (normativa nacional)"
+    "text": "Acuerdo Ministerial 5316 del MSP: consentimiento informado en la práctica asistencial (Ecuador)"
   }
 }
 ```
@@ -657,8 +661,7 @@ obligatorios, y la regla `ppc-1` exige `policy` o `policyRule`. El alcance es
           "text": "Equipo quirúrgico tratante"
         },
         "reference": {
-          "reference": "PractitionerRole/{{oncologistRoleId}}",
-          "display": "Dr. Ruiz · Oncología clínica"
+          "display": "Cirugía oncológica · Hospital General Docente Ejemplo"
         }
       }
     ],

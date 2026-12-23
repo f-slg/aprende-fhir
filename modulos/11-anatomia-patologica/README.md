@@ -656,8 +656,8 @@ ecografía en el módulo 10.
     "coding": [
       {
         "system": "http://hl7.org/fhir/sid/icd-10",
-        "code": "C50.9",
-        "display": "Breast, unspecified"
+        "code": "C50.4",
+        "display": "Upper-outer quadrant of breast"
       },
       {
         "system": "http://snomed.info/sct",
@@ -672,7 +672,8 @@ ecografía en el módulo 10.
 <!-- /paso -->
 
 Un `CodeableConcept` puede tener **varios** `coding` que dicen lo mismo en
-distintas terminologías: CIE-10 `C50.9` para la estadística y SNOMED CT
+distintas terminologías: CIE-10 `C50.4`
+(cuadrante superior externo de la mama) para la estadística y SNOMED CT
 `254837009` para la historia clínica.
 
 ### Paso 2 · Estados, categoría y sitio

@@ -31,8 +31,8 @@
   "performer": [
     {
       "actor": {
-        "reference": "Practitioner/{{practitionerId}}",
-        "display": "Dra. Andrea Lucía Salazar Moreno"
+        "reference": "Practitioner/{{nursePractitionerId}}",
+        "display": "Lcda. Rosa Elena Quishpe Tenesaca"
       }
     }
   ],

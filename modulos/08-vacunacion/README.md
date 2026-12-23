@@ -16,7 +16,7 @@
 
 En la consulta del 20 de marzo, la Dra. Salazar revisa el esquema de
 vacunación de Luis: le falta la **vacuna contra la influenza** de la campaña
-de este año y el **refuerzo de dT** (tétanos y difteria), que en adultos se
+2024-2025 (le corresponde por su hipertensión) y el **refuerzo de dT** (tétanos y difteria), que en adultos se
 aplica cada 10 años. Pero Luis tiene **38,4 °C**: una enfermedad aguda con
 fiebre es motivo para **diferir** la vacunación. La médica registra que no se
 vacunó y por qué, y le indica volver cuando esté bien.
@@ -303,7 +303,7 @@ tabla `v3-RouteOfAdministration` (`IM`, intramuscular) y la dosis con UCUM
   ],
   "protocolApplied": [
     {
-      "series": "Campaña de influenza 2025",
+      "series": "Campaña de influenza 2024-2025",
       "targetDisease": [
         {
           "coding": [
@@ -329,7 +329,7 @@ tabla `v3-RouteOfAdministration` (`IM`, intramuscular) y la dosis con UCUM
 
 `performer.function` con `AP` (*Administering Provider*) indica que la
 enfermera es quien la aplicó. `protocolApplied` dice que es la dosis 1 de la
-campaña 2025, contra la influenza. Solución:
+campaña 2024-2025, contra la influenza. Solución:
 [`08d_immunization_influenza.json`](soluciones/08d_immunization_influenza.json).
 
 ## El refuerzo de dT: otra vacuna, otro esquema

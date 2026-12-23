@@ -548,7 +548,7 @@
     {
       "id": "10i",
       "modulo": "10-ordenes-y-derivacion",
-      "nombre": "Derivación a oncología",
+      "nombre": "Interconsulta a oncología",
       "metodo": "POST",
       "ruta": "ServiceRequest",
       "archivo": "modulos/10-ordenes-y-derivacion/soluciones/10i_servicerequest_derivacion.json",

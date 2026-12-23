@@ -9,7 +9,8 @@
 1. A modelar **dónde** se atiende (Location) y **en qué rol** trabaja un
    profesional (PractitionerRole).
 2. A **pedir** un estudio o un procedimiento con ServiceRequest.
-3. A **derivar** a un paciente a otro servicio.
+3. A **enviar** a un paciente a otro servicio (interconsulta, referencia o
+   derivación).
 4. A cerrar el ciclo **orden → resultado** con `basedOn`.
 5. A buscar "hacia atrás" con `_revinclude`.
 
@@ -22,8 +23,8 @@ nódulo de unos 2 cm en el cuadrante superior externo y pide una
 
 El 25 de abril la ecografía muestra un nódulo sólido e irregular de 2,4 cm:
 **BI-RADS 4**, sospechoso. El 28 de abril la médica pide una **biopsia** y
-**deriva a Luis a Oncología Clínica**, con el **Dr. Esteban Patricio Ruiz
-Montalvo**. En la derivación menciona el antecedente que registró en el
+**pide una interconsulta a Oncología Clínica**, con el **Dr. Esteban Patricio Ruiz
+Montalvo**. En la interconsulta menciona el antecedente que registró en el
 módulo 07: la madre de Luis tuvo cáncer de mama.
 
 ---
@@ -662,7 +663,7 @@ LOINC `24601-7`, *US Breast*.
 "sospechoso", con indicación de biopsia. Solución:
 [`10g_diagnosticreport_ecografia.json`](soluciones/10g_diagnosticreport_ecografia.json).
 
-## La orden de biopsia y la derivación
+## La orden de biopsia y la interconsulta
 
 Las dos se construyen como la orden de ecografía. Lo que cambia en la
 **biopsia** ([`10h`](soluciones/10h_servicerequest_biopsia.json)):
@@ -713,7 +714,14 @@ Su motivo (`reasonReference`) es el informe de la ecografía: el BI-RADS 4
 justifica la biopsia. En el módulo 11, la muestra (`Specimen.request`) y el
 informe de patología (`DiagnosticReport.basedOn`) apuntarán a esta orden.
 
-Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_derivacion.json)):
+> **¿Interconsulta, referencia o derivación?** El inglés usa una sola palabra,
+> *referral*. En Ecuador son tres trámites: **interconsulta**, a otra
+> especialidad del mismo establecimiento (formulario 007); **referencia**, a
+> otro establecimiento de la misma institución, y **derivación**, a otra
+> institución de la red pública o a la red privada (formulario 053). El Dr.
+> Ruiz trabaja en el mismo hospital: es una interconsulta.
+
+Lo que cambia en la **interconsulta** ([`10i`](soluciones/10i_servicerequest_derivacion.json)):
 
 <!-- diferencia 10i -->
 ```json
@@ -734,7 +742,7 @@ Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_deriv
           "display": "Patient referral"
         }
       ],
-      "text": "Derivación"
+      "text": "Interconsulta"
     }
   ],
   "code": {
@@ -745,7 +753,7 @@ Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_deriv
         "display": "Patient referral"
       }
     ],
-    "text": "Derivación a Oncología Clínica"
+    "text": "Interconsulta a Oncología Clínica"
   },
   "authoredOn": "2025-04-28T09:05:00-05:00",
   "performerType": {
@@ -786,11 +794,11 @@ Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_deriv
 <!-- /diferencia -->
 
 - `category` y `code` SNOMED `3457005`, *Patient referral*.
-- `performerType` dice **a qué servicio** se deriva (oncología clínica) y
+- `performerType` dice **a qué servicio** se envía (oncología clínica) y
   `performer`, **a quién** concretamente: al rol del Dr. Ruiz.
 - `supportingInfo` apunta al antecedente familiar del módulo 07: el oncólogo
   lo verá sin buscarlo.
-- `status: active`: la derivación sigue abierta hasta que el oncólogo
+- `status: active`: la interconsulta sigue abierta hasta que el oncólogo
   atienda a Luis.
 
 ---
@@ -807,7 +815,7 @@ Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_deriv
 | 10f | `POST /ServiceRequest` (ecografía) | `ultrasoundRequestId` |
 | 10g | `POST /DiagnosticReport` (ecografía) | `ultrasoundReportId` |
 | 10h | `POST /ServiceRequest` (biopsia) | `biopsyRequestId` |
-| 10i | `POST /ServiceRequest` (derivación) | `referralId` |
+| 10i | `POST /ServiceRequest` (interconsulta) | `referralId` |
 
 ### 10j · Las órdenes del paciente
 
@@ -815,8 +823,8 @@ Lo que cambia en la **derivación** ([`10i`](soluciones/10i_servicerequest_deriv
 GET {{FHIRURL}}/ServiceRequest?subject=Patient/{{patientId}}&_sort=authored
 ```
 
-Devuelve las tres órdenes en orden cronológico: ecografía, biopsia y
-derivación.
+Devuelve las tres órdenes en orden cronológico: ecografía, biopsia e
+interconsulta.
 
 ### 10k · ¿Qué se hizo con cada orden? `_revinclude`
 
@@ -829,7 +837,7 @@ resultados. `_revinclude` hace lo contrario: trae los recursos **que apuntan
 a** los resultados. Aquí, los informes cuyo `basedOn` es alguna de las
 órdenes. Verás las tres órdenes (`search.mode: match`) y dos informes
 (`include`): el de la ecografía y, cuando hagas el módulo 11, el de
-patología. La derivación no tiene informe: todavía está abierta.
+patología. La interconsulta no tiene informe: todavía está abierta.
 
 ### 10l · Los oncólogos del hospital
 

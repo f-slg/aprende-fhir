@@ -25,7 +25,7 @@ recibe su **resumen internacional del paciente (IPS)**.
 |---|---|---|
 | 20-mar-2025 | Consulta: diagnóstico, signos vitales, antecedentes, vacunas diferidas | 02 a 08 |
 | 03-abr-2025 | Vacunatorio: influenza y dT | 08 |
-| 22 a 28-abr-2025 | Nódulo en la mama: ecografía BI-RADS 4, orden de biopsia y derivación a oncología | 10 |
+| 22 a 28-abr-2025 | Nódulo en la mama: ecografía BI-RADS 4, orden de biopsia e interconsulta a oncología | 10 |
 | 06 a 13-may-2025 | Biopsia, informe de patología y diagnóstico de cáncer | 11 |
 | 20 y 27-may-2025 | Comité de tumores: plan, metas y consentimiento informado | 12 |
 | 10-jun-2025 | Mastectomía parcial | 13 |
