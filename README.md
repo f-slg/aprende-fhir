@@ -114,7 +114,7 @@ hagas un módulo y cuentes dónde te trabaste, en el
 
 ## Agradecimientos
 
-- [@stypcanto](https://github.com/stypcanto): escribió el
+- **Styp Canto Rondón** ([@stypcanto](https://github.com/stypcanto)), coautor: escribió el
   [módulo 20 sobre SQL on FHIR](modulos/20-sql-on-fhir/README.md), la
   [guía de estudio](GUIA-DE-ESTUDIO.md) y el banco de 137 tarjetas.
 - [@barsham](https://github.com/barsham): probó el módulo 01 en el servidor
@@ -122,8 +122,9 @@ hagas un módulo y cuentes dónde te trabaste, en el
 
 ## Cómo citar
 
-> Salas Guerrero, R. F. (2026). *Aprende FHIR desde cero: taller práctico de HL7
-> FHIR R4 con un caso clínico ecuatoriano*. <https://github.com/f-slg/aprende-fhir>
+> Salas Guerrero, R. F., & Canto Rondón, S. (2026). *Aprende FHIR desde cero:
+> taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano* (versión 1.0.0).
+> <https://github.com/f-slg/aprende-fhir>
 
 GitHub ofrece la cita en otros formatos con **Cite this repository**
 ([`CITATION.cff`](CITATION.cff)).
@@ -151,5 +152,7 @@ HL7® y FHIR® son marcas registradas de Health Level Seven International. Este
 taller es un proyecto educativo independiente y no implica afiliación ni aval
 de HL7.
 
-Autor: **Dr. Fabricio Salas Guerrero** · [LinkedIn](https://www.linkedin.com/in/fslg/) ·
+Autores: **Dr. Fabricio Salas Guerrero** y **Styp Canto Rondón**
+
+Contacto: [LinkedIn](https://www.linkedin.com/in/fslg/) ·
 [Más proyectos](https://github.com/f-slg)
