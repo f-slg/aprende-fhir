@@ -31,3 +31,7 @@
 .tarjetas__acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .md-typeset .tarjetas .md-button { margin: 0; cursor: pointer; }
 .tarjetas__borrar { margin-top: 1rem; font-size: .7rem; text-decoration: underline; cursor: pointer; color: var(--md-default-fg-color--light); }
+/* En modo oscuro el azul de la marca no se lee sobre el fondo */
+[data-md-color-scheme="slate"] .md-typeset .md-button { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary,
+[data-md-color-scheme="slate"] .md-typeset .md-button:is(:focus, :hover) { color: #0F2233; background-color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }

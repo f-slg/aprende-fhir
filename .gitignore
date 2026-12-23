@@ -11,3 +11,6 @@
 
 # Sitio web generado por herramientas/sitio/construir.py
 .sitio/
+
+# Python
+__pycache__/
