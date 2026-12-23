@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 
+import enlaces
 import tarjetas
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -71,4 +72,12 @@ print(f"Sitio preparado en {os.path.relpath(SITIO, RAIZ)}/ con {len(modulos)} m√
 
 # --- 3. Construir o servir ------------------------------------------------------------
 orden = ["serve"] if "--servir" in sys.argv else ["build", "--strict"]
-sys.exit(subprocess.call([sys.executable, "-m", "mkdocs"] + orden, cwd=SITIO))
+codigo = subprocess.call([sys.executable, "-m", "mkdocs"] + orden, cwd=SITIO)
+if codigo or "--servir" in sys.argv:
+    sys.exit(codigo)
+
+# --- 4. Comprobar los enlaces: el modo estricto no mira los escritos en HTML ------------
+rotos = enlaces.rotos(os.path.join(SITIO, "site"))
+for pagina, enlace in rotos:
+    print(f"Enlace roto en {pagina}: {enlace}")
+sys.exit(1 if rotos else 0)

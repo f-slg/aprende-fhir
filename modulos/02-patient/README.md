@@ -87,7 +87,7 @@ custodia.
 
 Vas a construir el recurso de a poco. Cada paso es un recurso **válido**: si
 quieres, envíalo al servidor o valídalo antes de seguir. Todas las versiones
-intermedias están en [`pasos/`](pasos/).
+intermedias están en [`pasos/`](https://github.com/f-slg/aprende-fhir/tree/main/modulos/02-patient/pasos).
 
 ### Paso 1 · El mínimo: un paciente vacío
 
