@@ -108,9 +108,9 @@ el módulo; el resto de la sesión es reconstrucción y repaso.
 | Qué | Dónde |
 |---|---|
 | Elegir camino e instalar: Postman, R o curl | [Elige tu camino](README.md#elige-tu-camino) |
-| Levantar tu propio HAPI con Docker o Podman | [Los servidores](README.md#los-servidores) |
-| Leer el caso clínico completo, de principio a fin | [El caso](README.md#el-caso) |
-| Abrir un cuaderno de ids: tipo, id, servidor | [Guardar los ID](README.md#guardar-los-id-y-limpiar-los-recursos-de-prueba) |
+| Levantar tu propio HAPI con Docker o Podman | [Los servidores](PREPARACION.md#los-servidores) |
+| Leer el caso clínico completo, de principio a fin | [El caso](CASO.md) |
+| Abrir un cuaderno de ids: tipo, id, servidor | [Guardar los ID](PREPARACION.md#guardar-los-id-y-limpiar-los-recursos-de-prueba) |
 
 > **Levanta tu propio servidor.** Son dos minutos y cambia la experiencia: en
 > el público conviven los recursos de otros participantes y los recuentos de

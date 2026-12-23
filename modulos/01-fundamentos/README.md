@@ -325,7 +325,7 @@ Patient | Unrecognized property 'nombre'
 
 Puedes validar cualquier recurso pegándolo en <https://validator.fhir.org/>,
 o todos los del taller con `herramientas/validar.sh` (ver
-[Validar tus recursos](../../README.md#validar-tus-recursos)).
+[Validar tus recursos](../../PREPARACION.md#validar-tus-recursos)).
 Si pegas este ejemplo en el validador, sustituye antes `{{$guid}}` por un UUID;
 el script de validación ya reemplaza los marcadores por valores de ejemplo.
 
