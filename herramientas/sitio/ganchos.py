@@ -2,10 +2,13 @@
 import re
 
 
-def on_page_markdown(markdown, **kwargs):
+def on_page_markdown(markdown, page, **kwargs):
     # GitHub interpreta Markdown dentro de <details>; MkDocs necesita que se lo pidan.
     markdown = re.sub(r"<details>", '<details markdown="1">', markdown)
     markdown = re.sub(r"<summary>(.*?)</summary>", r"<summary>\1</summary>\n", markdown)
+    if page.file.src_uri == "README.md":
+        # MkDocs no convierte los enlaces escritos en HTML: CASO.md -> CASO/
+        markdown = re.sub(r'href="([\w-]+)\.md"', r'href="\1/"', markdown)
     return markdown
 
 
