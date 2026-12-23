@@ -75,8 +75,7 @@
         },
         "performer": [
           {
-            "reference": "PractitionerRole/{{oncologistRoleId}}",
-            "display": "Dr. Ruiz · Oncología clínica"
+            "display": "Cirugía oncológica · Hospital General Docente Ejemplo"
           }
         ],
         "description": "Mastectomía parcial de la mama izquierda"

@@ -1453,6 +1453,11 @@ Luis informa en el cuestionario de seguimiento del módulo 16.</p>
 <blockquote>
 <p>Antes de prescribir, el sistema puede revisar las alergias del módulo 07:
 Luis es alérgico a la penicilina, no a estos medicamentos.</p>
+<p><strong>¿Quién puede recetarlos en Ecuador?</strong> El
+<a href="https://www.conasa.gob.ec/wp-content/uploads/2026/09/Cuadro%20Nacional%20de%20Medicamentos%20FINAL%202026.pdf">Cuadro Nacional de Medicamentos Básicos</a>
+(12.ª revisión, 2026) reserva la doxorrubicina y el tamoxifeno a un
+especialista en la patología, bajo protocolo. Por eso los receta el Dr. Ruiz,
+oncólogo, y no la Dra. Salazar. La infusión la administra enfermería.</p>
 </blockquote>
 <hr />
 <h2 id="ficha-del-recurso-medicationrequest">Ficha del recurso: MedicationRequest<a class="headerlink" href="#ficha-del-recurso-medicationrequest" title="Permanent link">&para;</a></h2>
@@ -1781,8 +1786,8 @@ del comité de tumores sería <code>proposal</code>; un plan, <code>plan</code>.
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"authoredOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-07-01"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"requester"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Practitioner/{{practitionerId}}"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dra. Andrea Lucía Salazar Moreno"</span>
+<span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole/{{oncologistRoleId}}"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Ruiz · Oncología clínica"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"reasonReference"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -1908,8 +1913,8 @@ verificar el cálculo de 60 mg/m² × 1,77 m² = 106,2 mg. Solución:
 <span class="w">  </span><span class="nt">"performer"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Practitioner/{{practitionerId}}"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dra. Andrea Lucía Salazar Moreno"</span>
+<span class="w">        </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Practitioner/{{nursePractitionerId}}"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lcda. Rosa Elena Quishpe Tenesaca"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>

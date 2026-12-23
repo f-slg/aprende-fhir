@@ -2,7 +2,7 @@
   "resourceType": "ServiceRequest",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Derivación a Oncología Clínica por nódulo mamario BI-RADS 4 en estudio.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Interconsulta a Oncología Clínica por nódulo mamario BI-RADS 4 en estudio.</p></div>"
   },
   "identifier": [
     {
@@ -21,7 +21,7 @@
           "display": "Patient referral"
         }
       ],
-      "text": "Derivación"
+      "text": "Interconsulta"
     }
   ],
   "priority": "urgent",
@@ -33,7 +33,7 @@
         "display": "Patient referral"
       }
     ],
-    "text": "Derivación a Oncología Clínica"
+    "text": "Interconsulta a Oncología Clínica"
   },
   "subject": {
     "reference": "Patient/{{patientId}}",

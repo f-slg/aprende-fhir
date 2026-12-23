@@ -1607,8 +1607,7 @@ la estadística de producción (cirugías realizadas).</p>
 <span class="w">  </span><span class="nt">"performer"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Practitioner/{{practitionerId}}"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dra. Andrea Lucía Salazar Moreno"</span>
+<span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cirugía oncológica · Hospital General Docente Ejemplo"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"onBehalfOf"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Organization/{{hospitalId}}"</span><span class="p">,</span>
@@ -1632,7 +1631,10 @@ la estadística de producción (cirugías realizadas).</p>
 </code></pre></div>
 <!-- /paso -->
 
-<p><code>performer.onBehalfOf</code>: la cirujana opera <strong>en nombre del</strong> hospital.
+<p><code>performer.actor</code> solo tiene <code>display</code>: opera el equipo de cirugía oncológica,
+que no hemos creado en el servidor. Una referencia puede llevar solo el nombre
+cuando no hay un recurso al que apuntar. <code>performer.onBehalfOf</code>: el equipo
+opera <strong>en nombre del</strong> hospital.
 <code>reasonReference</code> apunta al diagnóstico de cáncer del módulo 11: la cirugía
 tiene un motivo verificable. <code>basedOn</code> apunta al plan del comité (módulo 12):
 la cirugía es la primera actividad de ese plan.</p>
@@ -1695,8 +1697,8 @@ la cirugía es la primera actividad de ese plan.</p>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Procedure?subject=Patient/{{patientId}}&amp;reason-reference=Condition/{{conditionCancerId}}</span>
 </code></pre></div>
 <h2 id="para-pensar">Para pensar<a class="headerlink" href="#para-pensar" title="Permanent link">&para;</a></h2>
-<p>En el caso, la cirujana es la misma médica de la consulta. En la realidad
-operaría un equipo: cirujano, ayudante, anestesiólogo e instrumentista. ¿Cómo
+<p>En el caso, el equipo quirúrgico es un solo texto. En la realidad son varias
+personas: cirujano, ayudante, anestesiólogo e instrumentista. ¿Cómo
 lo registrarías? <em>(Pista: <code>performer</code> es una lista, y <code>performer.function</code>
 dice el rol de cada uno.)</em></p>
 <h2 id="autoevaluación">Autoevaluación<a class="headerlink" href="#autoevaluación" title="Permanent link">&para;</a></h2>

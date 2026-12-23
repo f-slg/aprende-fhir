@@ -49,8 +49,7 @@
   "performer": [
     {
       "actor": {
-        "reference": "Practitioner/{{practitionerId}}",
-        "display": "Dra. Andrea Lucía Salazar Moreno"
+        "display": "Cirugía oncológica · Hospital General Docente Ejemplo"
       },
       "onBehalfOf": {
         "reference": "Organization/{{hospitalId}}",

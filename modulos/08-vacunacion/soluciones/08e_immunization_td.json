@@ -2,7 +2,7 @@
   "resourceType": "Immunization",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Refuerzo de Td (tétanos y difteria), 0,5 mL IM en el brazo derecho, lote TD-24-1180.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Refuerzo de dT (tétanos y difteria), 0,5 mL IM en el brazo derecho, lote TD-24-1180.</p></div>"
   },
   "status": "completed",
   "vaccineCode": {
@@ -13,7 +13,7 @@
         "display": "Td (adult), 2 Lf tetanus toxoid, preservative free, adsorbed"
       }
     ],
-    "text": "Td (tétanos y difteria, adultos)"
+    "text": "dT (tétanos y difteria, adultos)"
   },
   "patient": {
     "reference": "Patient/{{patientId}}",
@@ -74,7 +74,7 @@
   ],
   "protocolApplied": [
     {
-      "series": "Esquema de adultos (refuerzo cada 10 años)",
+      "series": "Refuerzo de dT en adultos (cada 10 años)",
       "targetDisease": [
         {
           "coding": [
@@ -85,10 +85,19 @@
             }
           ],
           "text": "Tétanos"
+        },
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "397428000",
+              "display": "Diphtheria"
+            }
+          ],
+          "text": "Difteria"
         }
       ],
-      "doseNumberPositiveInt": 4,
-      "seriesDosesPositiveInt": 4
+      "doseNumberString": "Refuerzo"
     }
   ]
 }

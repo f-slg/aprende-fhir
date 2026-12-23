@@ -415,7 +415,7 @@
     {
       "id": "08e",
       "modulo": "08-vacunacion",
-      "nombre": "Refuerzo de Td",
+      "nombre": "Refuerzo de dT",
       "metodo": "POST",
       "ruta": "Immunization",
       "archivo": "modulos/08-vacunacion/soluciones/08e_immunization_td.json",
@@ -548,7 +548,7 @@
     {
       "id": "10i",
       "modulo": "10-ordenes-y-derivacion",
-      "nombre": "Derivación a oncología",
+      "nombre": "Interconsulta a oncología",
       "metodo": "POST",
       "ruta": "ServiceRequest",
       "archivo": "modulos/10-ordenes-y-derivacion/soluciones/10i_servicerequest_derivacion.json",

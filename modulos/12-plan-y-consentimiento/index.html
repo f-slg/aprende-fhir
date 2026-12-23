@@ -1643,7 +1643,7 @@
 <h2 id="la-historia">La historia<a class="headerlink" href="#la-historia" title="Permanent link">&para;</a></h2>
 <p>Con el diagnóstico confirmado (módulo 11), el <strong>20 de mayo de 2025</strong> se reúne
 el <strong>comité de tumores de mama</strong> del hospital, coordinado por el Dr. Ruiz,
-con la Dra. Salazar como médica de cabecera. El comité acuerda:</p>
+con la Dra. Salazar como médica tratante. El comité acuerda:</p>
 <table>
 <thead>
 <tr>
@@ -1669,6 +1669,12 @@ con la Dra. Salazar como médica de cabecera. El comité acuerda:</p>
 <p>El <strong>27 de mayo</strong>, después de que el equipo le explicara la cirugía, sus
 riesgos y sus alternativas, Luis <strong>firma el consentimiento informado</strong> para
 la mastectomía parcial.</p>
+<blockquote>
+<p><strong>Un plan simplificado.</strong> Para tener pocos recursos, el caso usa solo
+doxorrubicina y no incluye radioterapia. En la práctica, la doxorrubicina
+suele combinarse con ciclofosfamida, y después de una mastectomía parcial
+se suele indicar radioterapia. No uses este plan como guía clínica.</p>
+</blockquote>
 <hr />
 <h2 id="ficha-del-recurso-careteam">Ficha del recurso: CareTeam<a class="headerlink" href="#ficha-del-recurso-careteam" title="Permanent link">&para;</a></h2>
 <p><strong>¿Qué es?</strong> Un <strong>grupo de personas</strong> que participa en la atención de un
@@ -2196,7 +2202,7 @@ decir <strong>según qué norma</strong> se otorga.</p>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Médica de cabecera"</span>
+<span class="w">          </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Médica tratante"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
 <span class="w">      </span><span class="nt">"member"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2445,8 +2451,7 @@ La segunda meta cambia la descripción y la prioridad:</p>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"performer"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole/{{oncologistRoleId}}"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Ruiz · Oncología clínica"</span>
+<span class="w">            </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cirugía oncológica · Hospital General Docente Ejemplo"</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mastectomía parcial de la mama izquierda"</span>
@@ -2559,7 +2564,7 @@ otras dos, <code>not-started</code>. Solución:
 <span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Luis Alberto Paredes Cevallos"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"policyRule"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Consentimiento informado para procedimientos quirúrgicos (normativa nacional)"</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acuerdo Ministerial 5316 del MSP: consentimiento informado en la práctica asistencial (Ecuador)"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2611,8 +2616,7 @@ claro es mejor que un código equivocado.</p>
 <span class="w">          </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Equipo quirúrgico tratante"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PractitionerRole/{{oncologistRoleId}}"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Ruiz · Oncología clínica"</span>
+<span class="w">          </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cirugía oncológica · Hospital General Docente Ejemplo"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>

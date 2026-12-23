@@ -925,9 +925,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#la-orden-de-biopsia-y-la-derivación" class="md-nav__link">
+  <a href="#la-orden-de-biopsia-y-la-interconsulta" class="md-nav__link">
     <span class="md-ellipsis">
-      La orden de biopsia y la derivación
+      La orden de biopsia y la interconsulta
     </span>
   </a>
   
@@ -1582,9 +1582,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#la-orden-de-biopsia-y-la-derivación" class="md-nav__link">
+  <a href="#la-orden-de-biopsia-y-la-interconsulta" class="md-nav__link">
     <span class="md-ellipsis">
-      La orden de biopsia y la derivación
+      La orden de biopsia y la interconsulta
     </span>
   </a>
   
@@ -1710,7 +1710,8 @@
 <li>A modelar <strong>dónde</strong> se atiende (Location) y <strong>en qué rol</strong> trabaja un
    profesional (PractitionerRole).</li>
 <li>A <strong>pedir</strong> un estudio o un procedimiento con ServiceRequest.</li>
-<li>A <strong>derivar</strong> a un paciente a otro servicio.</li>
+<li>A <strong>enviar</strong> a un paciente a otro servicio (interconsulta, referencia o
+   derivación).</li>
 <li>A cerrar el ciclo <strong>orden → resultado</strong> con <code>basedOn</code>.</li>
 <li>A buscar "hacia atrás" con <code>_revinclude</code>.</li>
 </ol>
@@ -1721,8 +1722,8 @@ nódulo de unos 2 cm en el cuadrante superior externo y pide una
 <strong>ecografía</strong> urgente.</p>
 <p>El 25 de abril la ecografía muestra un nódulo sólido e irregular de 2,4 cm:
 <strong>BI-RADS 4</strong>, sospechoso. El 28 de abril la médica pide una <strong>biopsia</strong> y
-<strong>deriva a Luis a Oncología Clínica</strong>, con el <strong>Dr. Esteban Patricio Ruiz
-Montalvo</strong>. En la derivación menciona el antecedente que registró en el
+<strong>pide una interconsulta a Oncología Clínica</strong>, con el <strong>Dr. Esteban Patricio Ruiz
+Montalvo</strong>. En la interconsulta menciona el antecedente que registró en el
 módulo 07: la madre de Luis tuvo cáncer de mama.</p>
 <hr />
 <h2 id="ficha-del-recurso-location">Ficha del recurso: Location<a class="headerlink" href="#ficha-del-recurso-location" title="Permanent link">&para;</a></h2>
@@ -2578,7 +2579,7 @@ allí). Lo nuevo es <code>basedOn</code>: <strong>cierra el ciclo</strong> con l
 <p><strong>BI-RADS</strong> es la clasificación de los estudios de mama: 4 significa
 "sospechoso", con indicación de biopsia. Solución:
 <a href="soluciones/10g_diagnosticreport_ecografia.json"><code>10g_diagnosticreport_ecografia.json</code></a>.</p>
-<h2 id="la-orden-de-biopsia-y-la-derivación">La orden de biopsia y la derivación<a class="headerlink" href="#la-orden-de-biopsia-y-la-derivación" title="Permanent link">&para;</a></h2>
+<h2 id="la-orden-de-biopsia-y-la-interconsulta">La orden de biopsia y la interconsulta<a class="headerlink" href="#la-orden-de-biopsia-y-la-interconsulta" title="Permanent link">&para;</a></h2>
 <p>Las dos se construyen como la orden de ecografía. Lo que cambia en la
 <strong>biopsia</strong> (<a href="soluciones/10h_servicerequest_biopsia.json"><code>10h</code></a>):</p>
 <!-- diferencia 10h -->
@@ -2625,7 +2626,15 @@ allí). Lo nuevo es <code>basedOn</code>: <strong>cierra el ciclo</strong> con l
 <p>Su motivo (<code>reasonReference</code>) es el informe de la ecografía: el BI-RADS 4
 justifica la biopsia. En el módulo 11, la muestra (<code>Specimen.request</code>) y el
 informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta orden.</p>
-<p>Lo que cambia en la <strong>derivación</strong> (<a href="soluciones/10i_servicerequest_derivacion.json"><code>10i</code></a>):</p>
+<blockquote>
+<p><strong>¿Interconsulta, referencia o derivación?</strong> El inglés usa una sola palabra,
+<em>referral</em>. En Ecuador son tres trámites: <strong>interconsulta</strong>, a otra
+especialidad del mismo establecimiento (formulario 007); <strong>referencia</strong>, a
+otro establecimiento de la misma institución, y <strong>derivación</strong>, a otra
+institución de la red pública o a la red privada (formulario 053). El Dr.
+Ruiz trabaja en el mismo hospital: es una interconsulta.</p>
+</blockquote>
+<p>Lo que cambia en la <strong>interconsulta</strong> (<a href="soluciones/10i_servicerequest_derivacion.json"><code>10i</code></a>):</p>
 <!-- diferencia 10i -->
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -2644,7 +2653,7 @@ informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta 
 <span class="w">          </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient referral"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Derivación"</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Interconsulta"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2655,7 +2664,7 @@ informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta 
 <span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient referral"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Derivación a Oncología Clínica"</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Interconsulta a Oncología Clínica"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"authoredOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-04-28T09:05:00-05:00"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"performerType"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2697,11 +2706,11 @@ informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta 
 
 <ul>
 <li><code>category</code> y <code>code</code> SNOMED <code>3457005</code>, <em>Patient referral</em>.</li>
-<li><code>performerType</code> dice <strong>a qué servicio</strong> se deriva (oncología clínica) y
+<li><code>performerType</code> dice <strong>a qué servicio</strong> se envía (oncología clínica) y
   <code>performer</code>, <strong>a quién</strong> concretamente: al rol del Dr. Ruiz.</li>
 <li><code>supportingInfo</code> apunta al antecedente familiar del módulo 07: el oncólogo
   lo verá sin buscarlo.</li>
-<li><code>status: active</code>: la derivación sigue abierta hasta que el oncólogo
+<li><code>status: active</code>: la interconsulta sigue abierta hasta que el oncólogo
   atienda a Luis.</li>
 </ul>
 <hr />
@@ -2757,7 +2766,7 @@ informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta 
 </tr>
 <tr>
 <td>10i</td>
-<td><code>POST /ServiceRequest</code> (derivación)</td>
+<td><code>POST /ServiceRequest</code> (interconsulta)</td>
 <td><code>referralId</code></td>
 </tr>
 </tbody>
@@ -2765,8 +2774,8 @@ informe de patología (<code>DiagnosticReport.basedOn</code>) apuntarán a esta 
 <h3 id="10j--las-órdenes-del-paciente">10j · Las órdenes del paciente<a class="headerlink" href="#10j--las-órdenes-del-paciente" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/ServiceRequest?subject=Patient/{{patientId}}&amp;_sort=authored</span>
 </code></pre></div>
-<p>Devuelve las tres órdenes en orden cronológico: ecografía, biopsia y
-derivación.</p>
+<p>Devuelve las tres órdenes en orden cronológico: ecografía, biopsia e
+interconsulta.</p>
 <h3 id="10k--qué-se-hizo-con-cada-orden-_revinclude">10k · ¿Qué se hizo con cada orden? <code>_revinclude</code><a class="headerlink" href="#10k--qué-se-hizo-con-cada-orden-_revinclude" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/ServiceRequest?subject=Patient/{{patientId}}&amp;_revinclude=DiagnosticReport:based-on</span>
 </code></pre></div>
@@ -2775,7 +2784,7 @@ resultados. <code>_revinclude</code> hace lo contrario: trae los recursos <stron
 a</strong> los resultados. Aquí, los informes cuyo <code>basedOn</code> es alguna de las
 órdenes. Verás las tres órdenes (<code>search.mode: match</code>) y dos informes
 (<code>include</code>): el de la ecografía y, cuando hagas el módulo 11, el de
-patología. La derivación no tiene informe: todavía está abierta.</p>
+patología. La interconsulta no tiene informe: todavía está abierta.</p>
 <h3 id="10l--los-oncólogos-del-hospital">10l · Los oncólogos del hospital<a class="headerlink" href="#10l--los-oncólogos-del-hospital" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/PractitionerRole?specialty=http://snomed.info/sct|394593009&amp;_include=PractitionerRole:practitioner</span>
 </code></pre></div>

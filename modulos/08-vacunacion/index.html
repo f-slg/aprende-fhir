@@ -781,9 +781,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#el-refuerzo-de-td-otra-vacuna-otro-esquema" class="md-nav__link">
+  <a href="#el-refuerzo-de-dt-otra-vacuna-otro-esquema" class="md-nav__link">
     <span class="md-ellipsis">
-      El refuerzo de Td: otra vacuna, otro esquema
+      El refuerzo de dT: otra vacuna, otro esquema
     </span>
   </a>
   
@@ -1369,9 +1369,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#el-refuerzo-de-td-otra-vacuna-otro-esquema" class="md-nav__link">
+  <a href="#el-refuerzo-de-dt-otra-vacuna-otro-esquema" class="md-nav__link">
     <span class="md-ellipsis">
-      El refuerzo de Td: otra vacuna, otro esquema
+      El refuerzo de dT: otra vacuna, otro esquema
     </span>
   </a>
   
@@ -1494,7 +1494,7 @@
 <h2 id="la-historia">La historia<a class="headerlink" href="#la-historia" title="Permanent link">&para;</a></h2>
 <p>En la consulta del 20 de marzo, la Dra. Salazar revisa el esquema de
 vacunación de Luis: le falta la <strong>vacuna contra la influenza</strong> de la campaña
-de este año y el <strong>refuerzo de Td</strong> (tétanos y difteria), que en adultos se
+2024-2025 (le corresponde por su hipertensión) y el <strong>refuerzo de dT</strong> (tétanos y difteria), que en adultos se
 aplica cada 10 años. Pero Luis tiene <strong>38,4 °C</strong>: una enfermedad aguda con
 fiebre es motivo para <strong>diferir</strong> la vacunación. La médica registra que no se
 vacunó y por qué, y le indica volver cuando esté bien.</p>
@@ -1886,7 +1886,7 @@ tabla <code>v3-RouteOfAdministration</code> (<code>IM</code>, intramuscular) y l
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"protocolApplied"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"series"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Campaña de influenza 2025"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"series"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Campaña de influenza 2024-2025"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"targetDisease"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1912,10 +1912,16 @@ tabla <code>v3-RouteOfAdministration</code> (<code>IM</code>, intramuscular) y l
 
 <p><code>performer.function</code> con <code>AP</code> (<em>Administering Provider</em>) indica que la
 enfermera es quien la aplicó. <code>protocolApplied</code> dice que es la dosis 1 de la
-campaña 2025, contra la influenza. Solución:
+campaña 2024-2025, contra la influenza. Solución:
 <a href="soluciones/08d_immunization_influenza.json"><code>08d_immunization_influenza.json</code></a>.</p>
-<h2 id="el-refuerzo-de-td-otra-vacuna-otro-esquema">El refuerzo de Td: otra vacuna, otro esquema<a class="headerlink" href="#el-refuerzo-de-td-otra-vacuna-otro-esquema" title="Permanent link">&para;</a></h2>
-<p>Lo que cambia en la vacuna Td:</p>
+<h2 id="el-refuerzo-de-dt-otra-vacuna-otro-esquema">El refuerzo de dT: otra vacuna, otro esquema<a class="headerlink" href="#el-refuerzo-de-dt-otra-vacuna-otro-esquema" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>¿dT o Td?</strong> Es la misma vacuna contra la difteria y el tétanos. En Ecuador
+el Ministerio de Salud Pública la llama <strong>dT</strong>; el catálogo CVX usa <strong>Td</strong>.
+Por eso <code>display</code> conserva el nombre oficial del código y <code>text</code> lleva el
+nombre que usa tu equipo.</p>
+</blockquote>
+<p>Lo que cambia en la vacuna dT:</p>
 <!-- diferencia 08e -->
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"vaccineCode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -1926,7 +1932,7 @@ campaña 2025, contra la influenza. Solución:
 <span class="w">        </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Td (adult), 2 Lf tetanus toxoid, preservative free, adsorbed"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Td (tétanos y difteria, adultos)"</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dT (tétanos y difteria, adultos)"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"lotNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TD-24-1180"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"expirationDate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-30"</span><span class="p">,</span>
@@ -1942,7 +1948,7 @@ campaña 2025, contra la influenza. Solución:
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"protocolApplied"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"series"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Esquema de adultos (refuerzo cada 10 años)"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"series"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refuerzo de dT en adultos (cada 10 años)"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"targetDisease"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1953,18 +1959,31 @@ campaña 2025, contra la influenza. Solución:
 <span class="w">            </span><span class="p">}</span>
 <span class="w">          </span><span class="p">],</span>
 <span class="w">          </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tétanos"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">              </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://snomed.info/sct"</span><span class="p">,</span>
+<span class="w">              </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"397428000"</span><span class="p">,</span>
+<span class="w">              </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Diphtheria"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Difteria"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"doseNumberPositiveInt"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"seriesDosesPositiveInt"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="nt">"doseNumberString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refuerzo"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <!-- /diferencia -->
 
-<p>Es la <strong>cuarta dosis</strong> de un esquema de cuatro (<code>doseNumberPositiveInt: 4</code>,
-<code>seriesDosesPositiveInt: 4</code>), en el brazo derecho. Solución:
+<p>Es un <strong>refuerzo</strong>, en el brazo derecho. El
+<a href="https://www.salud.gob.ec/wp-content/uploads/2026/07/Lineamiento-DT-final.pdf">lineamiento del MSP</a>
+pide un mínimo de 5 dosis y, después, un refuerzo cada 10 años. Como ese
+refuerzo no es «la dosis N de N», aquí se usa la otra forma de
+<code>doseNumber[x]</code>: el texto <code>doseNumberString</code>. <code>targetDisease</code> lleva las <strong>dos</strong>
+enfermedades que previene. Solución:
 <a href="soluciones/08e_immunization_td.json"><code>08e_immunization_td.json</code></a>.</p>
 <hr />
 <h2 id="ejercicios-en-el-servidor">Ejercicios en el servidor<a class="headerlink" href="#ejercicios-en-el-servidor" title="Permanent link">&para;</a></h2>
@@ -1973,7 +1992,7 @@ campaña 2025, contra la influenza. Solución:
 <span class="err">POST {{FHIRURL}}/Practitioner        → nursePractitionerId</span>
 <span class="err">POST {{FHIRURL}}/Encounter           → vaccinationEncounterId</span>
 <span class="err">POST {{FHIRURL}}/Immunization        (influenza)</span>
-<span class="err">POST {{FHIRURL}}/Immunization        (Td)</span>
+<span class="err">POST {{FHIRURL}}/Immunization        (dT)</span>
 </code></pre></div>
 <h3 id="08f--el-carné-de-vacunación">08f · El carné de vacunación<a class="headerlink" href="#08f--el-carné-de-vacunación" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Immunization?patient=Patient/{{patientId}}&amp;_sort=date</span>
