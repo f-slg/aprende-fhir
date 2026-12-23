@@ -18,3 +18,20 @@
 .md-typeset details summary { cursor: pointer; font-weight: 600; }
 /* Tablas anchas con desplazamiento horizontal en pantallas pequeñas */
 .md-typeset__table { display: block; overflow-x: auto; }
+/* Página de tarjetas de repaso */
+.tarjetas { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; padding: 1rem; }
+.tarjetas select { font: inherit; color: inherit; background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem; padding: .3rem; max-width: 100%; }
+.tarjetas__cuenta { color: var(--md-default-fg-color--light); font-size: .7rem; }
+.tarjetas__ficha { min-height: 9rem; }
+.tarjetas__ficha > a { font-size: .7rem; }
+.tarjetas__pregunta { font-size: 1rem; font-weight: 600; margin: .6rem 0; }
+.tarjetas__respuesta { border-top: 1px solid var(--md-default-fg-color--lighter); padding-top: .8rem; }
+.tarjetas__ficha :focus { outline: none; }
+.tarjetas__ficha code { overflow-wrap: anywhere; }
+.tarjetas__acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.md-typeset .tarjetas .md-button { margin: 0; cursor: pointer; }
+.tarjetas__borrar { margin-top: 1rem; font-size: .7rem; text-decoration: underline; cursor: pointer; color: var(--md-default-fg-color--light); }
+/* En modo oscuro el azul de la marca no se lee sobre el fondo */
+[data-md-color-scheme="slate"] .md-typeset .md-button { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary,
+[data-md-color-scheme="slate"] .md-typeset .md-button:is(:focus, :hover) { color: #0F2233; background-color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
