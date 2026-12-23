@@ -35,10 +35,20 @@ for p in json.load(open(os.path.join(raiz, "herramientas", "pasos.json"), encodi
 PY
 while read -r f; do preparar "$f" "$tmp/errores"; done < "$tmp/deben_fallar.txt"
 
-validar() {
-  java -Duser.language=en -Xmx2g -jar "$jar" -version 4.0.1 -language en \
-    "$1"/*.json -output "$1/resultado.json" > "$1/validador.log" 2>&1 || true
+# Ejecuta el validador sobre una carpeta. Si se cierra sin escribir resultados (no
+# es lo mismo que encontrar errores), muestra el final de su registro y reintenta una vez.
+ejecutar_validador() {   # carpeta memoria [opciones del validador...]
+  local dir="$1" memoria="$2" intento; shift 2
+  for intento in 1 2; do
+    java -Duser.language=en "-Xmx$memoria" -jar "$jar" -version 4.0.1 -language en "$@" \
+      "$dir"/*.json -output "$dir/resultado.json" > "$dir/validador.log" 2>&1 || true
+    [ -s "$dir/resultado.json" ] && return 0
+    echo "El validador terminó sin resultados (intento $intento). Final de su registro:" >&2
+    tail -n 25 "$dir/validador.log" >&2
+  done
+  return 0   # sin resultado.json, el resumen siguiente falla
 }
+validar() { ejecutar_validador "$1" 2g; }
 echo "== Soluciones y pasos intermedios (deben pasar)"
 validar "$tmp/correctos"
 estado=0
@@ -70,8 +80,7 @@ PY
     ls "$dir"/*.json > /dev/null 2>&1 || continue
     echo
     if [ "$tipo" = pasa ]; then echo "== Perfil '$perfil': deben pasar"; else echo "== Perfil '$perfil': errores a propósito (deben detectarse)"; fi
-    java -Duser.language=en -Xmx3g -jar "$jar" -version 4.0.1 -language en -ig "$ig" -profile "$url" \
-      "$dir"/*.json -output "$dir/resultado.json" > "$dir/validador.log" 2>&1 || true
+    ejecutar_validador "$dir" 3g -ig "$ig" -profile "$url"
     if [ "$tipo" = pasa ]; then
       python3 "$raiz/herramientas/resumen_validacion.py" "$dir/resultado.json" || estado=1
     else
