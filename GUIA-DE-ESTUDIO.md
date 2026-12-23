@@ -1,6 +1,6 @@
 # Guía de estudio · Aprende FHIR
 
-[Inicio](README.md) · [Módulos](README.md#módulos) · [Tarjetas de repaso](herramientas/tarjetas.json)
+[Inicio](README.md) · [Módulos](README.md#módulos) · [Tarjetas de repaso](https://f-slg.github.io/aprende-fhir/tarjetas/)
 
 > **Para quién es.** Para quien no quiere "haber hecho el taller", sino
 > **dominarlo**: poder modelar un caso clínico en FHIR desde cero, sin mirar
@@ -279,7 +279,9 @@ qué esa referencia.
 
 ## El repaso espaciado
 
-Las 137 tarjetas están en [`herramientas/tarjetas.json`](herramientas/tarjetas.json):
+Las 137 tarjetas se repasan en la [**página de tarjetas**](https://f-slg.github.io/aprende-fhir/tarjetas/),
+que recuerda en tu navegador cuándo toca cada una. El banco completo está en
+[`herramientas/tarjetas.json`](herramientas/tarjetas.json):
 64 son las autoevaluaciones de los propios módulos y 73 cubren lo que los
 resúmenes dan por sabido.
 
@@ -311,10 +313,11 @@ de recuperar es lo que fija el recuerdo; reconocer la respuesta no hace nada.
 | Me costó | 1 día |
 | Bien | 3 días, luego 1 semana, 2 semanas, 1 mes... |
 
-Es el algoritmo **SM-2**, el mismo de Anki. Si llevas el banco a una app de
-repaso espaciado (convirtiendo los campos `p` y `r` del JSON a TSV para Anki,
-por ejemplo), la aplicación calcula los intervalos por ti; si prefieres papel,
-tres montones (hoy / esta semana / este mes) funcionan casi igual de bien.
+La página de tarjetas aplica estos intervalos por ti (después del mes, 2 y 3
+meses). Si prefieres [Anki](https://apps.ankiweb.net/), descarga desde ahí el
+archivo listo para importar; Anki calcula sus propios intervalos según cómo
+respondas. En papel, tres montones (hoy / esta semana / este mes) funcionan
+casi igual de bien.
 
 **Después de las 22 semanas:** quince minutos de tarjetas una vez por semana
 mantienen los 20 módulos vivos. Es muchísimo menos esfuerzo que volver a
