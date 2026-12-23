@@ -1498,7 +1498,8 @@ vacunación de Luis: le falta la <strong>vacuna contra la influenza</strong> de 
 aplica cada 10 años. Pero Luis tiene <strong>38,4 °C</strong>: una enfermedad aguda con
 fiebre es motivo para <strong>diferir</strong> la vacunación. La médica registra que no se
 vacunó y por qué, y le indica volver cuando esté bien.</p>
-<p>El <strong>3 de abril de 2025</strong>, ya recuperado, Luis va al vacunatorio. La
+<p>El <strong>28 de marzo de 2025</strong>, ya recuperado y antes de que
+termine la campaña, Luis va al vacunatorio. La
 <strong>Lcda. Rosa Elena Quishpe Tenesaca</strong> le aplica las dos vacunas.</p>
 <hr />
 <h2 id="ficha-del-recurso-immunization">Ficha del recurso: Immunization<a class="headerlink" href="#ficha-del-recurso-immunization" title="Permanent link">&para;</a></h2>
@@ -1765,12 +1766,12 @@ precaution</em>, precaución médica por la fiebre. Otros motivos posibles son
 <h2 id="la-enfermera-y-la-atención-en-el-vacunatorio">La enfermera y la atención en el vacunatorio<a class="headerlink" href="#la-enfermera-y-la-atención-en-el-vacunatorio" title="Permanent link">&para;</a></h2>
 <p>Antes de registrar las vacunas, crea a la enfermera
 (<a href="soluciones/08b_practitioner_enfermera.json"><code>08b_practitioner_enfermera.json</code></a>)
-y la atención del 3 de abril
+y la atención del 28 de marzo
 (<a href="soluciones/08c_encounter_vacunacion.json"><code>08c_encounter_vacunacion.json</code></a>).
 Ya sabes construirlos (módulos 04 y 05). Fíjate en dos detalles:</p>
 <ul>
 <li>Cada visita es <strong>un Encounter nuevo</strong>: la consulta del 20 de marzo y la
-  vacunación del 3 de abril son dos atenciones distintas.</li>
+  vacunación del 28 de marzo son dos atenciones distintas.</li>
 <li>En la enfermera, <code>qualification.code</code> solo tiene <code>text</code>: cuando no hay un
   código adecuado, un texto es mejor que un código equivocado.</li>
 </ul>
@@ -1794,7 +1795,7 @@ Ya sabes construirlos (módulos 04 y 05). Fíjate en dos detalles:</p>
 <span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/{{patientId}}"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Luis Alberto Paredes Cevallos"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"occurrenceDateTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-04-03T10:10:00-05:00"</span>
+<span class="w">  </span><span class="nt">"occurrenceDateTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-03-28T10:10:00-05:00"</span>
 <span class="p">}</span>
 </code></pre></div>
 <!-- /paso -->
@@ -1806,9 +1807,9 @@ ser el nombre oficial de CVX, en inglés.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"encounter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Encounter/{{vaccinationEncounterId}}"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Vacunatorio, 3 de abril de 2025"</span>
+<span class="w">    </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Vacunatorio, 28 de marzo de 2025"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"recorded"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-04-03"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recorded"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-03-28"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"primarySource"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1998,7 +1999,7 @@ enfermedades que previene. Solución:
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Immunization?patient=Patient/{{patientId}}&amp;_sort=date</span>
 </code></pre></div>
 <p><code>_sort=date</code> ordena por fecha. Verás las tres: la diferida del 20 de marzo y
-las dos del 3 de abril. Para el carné solo cuentan las aplicadas: agrega
+las dos del 28 de marzo. Para el carné solo cuentan las aplicadas: agrega
 <code>&amp;status=completed</code>.</p>
 <h3 id="08g-y-08h--error-a-propósito-la-vacuna-sin-fecha">08g y 08h · Error a propósito: la vacuna sin fecha<a class="headerlink" href="#08g-y-08h--error-a-propósito-la-vacuna-sin-fecha" title="Permanent link">&para;</a></h3>
 <p>Si el servidor acepta la creación, guarda inmediatamente el <code>id</code> devuelto

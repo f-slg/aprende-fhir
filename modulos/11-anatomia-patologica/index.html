@@ -1713,8 +1713,8 @@ existe, y Luis tiene un antecedente importante: su madre lo tuvo a los 52
 años (módulo 07).</p>
 <ul>
 <li><strong>6 de mayo:</strong> se toma la <strong>biopsia</strong> que se pidió en el módulo 10.</li>
-<li><strong>8 de mayo:</strong> el patólogo informa un tumor de <strong>2,5 cm</strong>. Al revisar la
-  pieza, corrige la medida a <strong>3,5 cm</strong>.</li>
+<li><strong>8 de mayo:</strong> se registra un tumor de <strong>2,5 cm</strong>. Era un error al
+  transcribir el informe: la medida se corrige a <strong>3,5 cm</strong>.</li>
 <li><strong>12 de mayo:</strong> la inmunohistoquímica muestra <strong>receptor de estrógeno
   positivo</strong> (90 % de las células, Allred 8).</li>
 <li><strong>13 de mayo:</strong> el informe concluye <strong>carcinoma ductal infiltrante</strong> de la
@@ -2322,7 +2322,7 @@ Lo que cambia:</p>
 una medida futura del mismo tumor se compara con esta. Solución:
 <a href="soluciones/11e_observation_tamano_tumor.json"><code>11e_observation_tamano_tumor.json</code></a>.</p>
 <h3 id="corregir-un-resultado-amended">Corregir un resultado: <code>amended</code><a class="headerlink" href="#corregir-un-resultado-amended" title="Permanent link">&para;</a></h3>
-<p>El patólogo revisa la pieza y la medida correcta es 3,5 cm. <strong>No se borra ni
+<p>Al revisar el informe, la medida correcta es 3,5 cm. <strong>No se borra ni
 se crea otra observación</strong>: se actualiza la misma con <code>PUT</code>, con
 <code>status: amended</code> y una nota que explica la corrección. Lo que cambia:</p>
 <!-- diferencia 11f -->
@@ -2337,7 +2337,7 @@ se crea otra observación</strong>: se actualiza la misma con <code>PUT</code>, 
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Corrección: la medición inicial de 2,5 cm se rectifica a 3,5 cm tras la revisión de la pieza."</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Corrección: la medición inicial de 2,5 cm se rectifica a 3,5 cm por un error de transcripción del informe."</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>

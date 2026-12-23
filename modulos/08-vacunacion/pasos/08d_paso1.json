@@ -15,5 +15,5 @@
     "reference": "Patient/{{patientId}}",
     "display": "Luis Alberto Paredes Cevallos"
   },
-  "occurrenceDateTime": "2025-04-03T10:10:00-05:00"
+  "occurrenceDateTime": "2025-03-28T10:10:00-05:00"
 }

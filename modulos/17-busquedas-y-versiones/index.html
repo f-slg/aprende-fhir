@@ -1468,7 +1468,7 @@
 <h2 id="la-historia">La historia<a class="headerlink" href="#la-historia" title="Permanent link">&para;</a></h2>
 <p>Han pasado diez meses desde la primera consulta. El expediente de Luis tiene
 más de 60 recursos. Ahora no se trata de registrar, sino de <strong>encontrar</strong>: la
-última frecuencia cardíaca, las consultas de abril, los problemas activos,
+última frecuencia cardíaca, las atenciones de marzo, los problemas activos,
 los pacientes con cáncer de mama. Y la admisionista necesita agregar el
 correo electrónico de Luis sin pisar los cambios que otra persona pueda estar
 haciendo al mismo tiempo.</p>
@@ -1712,10 +1712,10 @@ tumores o de un programa: encontrar personas a partir de sus diagnósticos.</p>
 <p>Frecuencias cardíacas mayores que 100: encuentra los 102 latidos por minuto
 de la consulta de marzo.</p>
 <h3 id="17e--un-rango-de-fechas">17e · Un rango de fechas<a class="headerlink" href="#17e--un-rango-de-fechas" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Encounter?subject=Patient/{{patientId}}&amp;date=ge2025-04-01&amp;date=lt2025-05-01</span>
+<div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Encounter?subject=Patient/{{patientId}}&amp;date=ge2025-03-01&amp;date=lt2025-04-01</span>
 </code></pre></div>
-<p>Las atenciones de abril: el vacunatorio (3 de abril) y la consulta por el
-nódulo (22 de abril).</p>
+<p>Las atenciones de marzo: la consulta por el dolor abdominal (20 de marzo) y el
+vacunatorio (28 de marzo).</p>
 <h3 id="17f-17g-y-17h--modificadores">17f, 17g y 17h · Modificadores<a class="headerlink" href="#17f-17g-y-17h--modificadores" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="err">GET {{FHIRURL}}/Patient?family:exact=Paredes%20Cevallos</span>
 <span class="err">GET {{FHIRURL}}/Condition?subject=Patient/{{patientId}}&amp;clinical-status:not=resolved</span>
