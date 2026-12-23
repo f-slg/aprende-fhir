@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: Si usas este taller, cítalo así.
+type: software
+title: "Aprende FHIR desde cero: taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano"
+authors:
+  - family-names: "Salas Guerrero"
+    given-names: "Ronald Fabricio"
+    orcid: "https://orcid.org/0000-0001-5077-1522"
+repository-code: "https://github.com/f-slg/aprende-fhir"
+url: "https://f-slg.github.io/aprende-fhir/"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - HL7 FHIR
+  - FHIR R4
+  - interoperabilidad
+  - salud digital
+  - Ecuador

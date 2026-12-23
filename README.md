@@ -194,7 +194,7 @@ El taller tiene tres niveles y 20 módulos, que se siguen en orden.
 > **¿Quieres dominarlos, no solo recorrerlos?** La
 > [**guía de estudio**](GUIA-DE-ESTUDIO.md) propone un plan de 22 semanas a
 > 3-5 h, con criterios de dominio por módulo, cuatro checkpoints prácticos y
-> 137 tarjetas de repaso espaciado.
+> 137 [**tarjetas de repaso espaciado**](https://f-slg.github.io/aprende-fhir/tarjetas/), en el navegador o en Anki.
 
 ## El caso
 
@@ -326,6 +326,8 @@ herramientas/construccion.json  qué campos agrega cada paso de la construcción
 herramientas/actualizar.py      genera los pasos, las fichas y Postman
 herramientas/validar.sh         validación con el validador oficial de HL7
 herramientas/tarjetas.json      banco de 137 tarjetas de repaso (ver GUIA-DE-ESTUDIO.md)
+herramientas/probar_postman.py  ejecuta la colección completa de Postman con newman
+herramientas/probar_vistas.R    comprueba las vistas del módulo 20 con fhirviews
 herramientas/sitio/             sitio web (MkDocs Material) a partir de los README
 ```
 
@@ -343,8 +345,26 @@ de Postman. Después, valida con `herramientas/validar.sh`.
 ## Contribuir
 
 ¿Encontraste un error o tienes una idea para un módulo nuevo? Abre un
-[issue](https://github.com/f-slg/aprende-fhir/issues). Las propuestas de
-mejora son bienvenidas.
+[issue](https://github.com/f-slg/aprende-fhir/issues). También ayuda mucho que
+hagas un módulo y cuentes dónde te trabaste, en el
+[issue #2](https://github.com/f-slg/aprende-fhir/issues/2). En
+[CONTRIBUTING.md](CONTRIBUTING.md) está cómo preparar y probar un cambio.
+
+## Agradecimientos
+
+- [@stypcanto](https://github.com/stypcanto): escribió el
+  [módulo 20 sobre SQL on FHIR](modulos/20-sql-on-fhir/README.md), la
+  [guía de estudio](GUIA-DE-ESTUDIO.md) y el banco de 137 tarjetas.
+- [@barsham](https://github.com/barsham): probó el módulo 01 en el servidor
+  público, encontró por qué no se podía repetir y verificó la corrección.
+
+## Cómo citar
+
+> Salas Guerrero, R. F. (2026). *Aprende FHIR desde cero: taller práctico de HL7
+> FHIR R4 con un caso clínico ecuatoriano*. <https://github.com/f-slg/aprende-fhir>
+
+GitHub ofrece la cita en otros formatos con **Cite this repository**
+([`CITATION.cff`](CITATION.cff)).
 
 ## Licencia y aviso
 
