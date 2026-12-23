@@ -476,7 +476,7 @@ Dos diagnósticos confirmados, con sus códigos
 | id | codigo_cie10 | codigo_sct | descripcion | estado_clinico | categoria | inicio |
 |---|---|---|---|---|---|---|
 | condition-intox | A05.9 | *(vacío)* | Intoxicación alimentaria bacteriana, no especificada | resolved | encounter-diagnosis | 2025-03-17 |
-| condition-cancer | C50.9 | 254837009 | Carcinoma ductal infiltrante de mama izquierda | active | problem-list-item | 2025-05-13 |
+| condition-cancer | C50.4 | 254837009 | Carcinoma ductal infiltrante de mama izquierda | active | problem-list-item | 2025-05-13 |
 
 (La columna `paciente` se omite aquí por espacio; vale `patient` en las dos.)
 
@@ -494,11 +494,7 @@ antes de agregar.**
 |---|---|---|---|---|---|
 | 08a-immunization-diferida | not-done | 2025-03-20T08:00:00-05:00 | 141 | Influenza estacional | *(vacío)* |
 | flu-immunization | completed | 2025-04-03T10:10:00-05:00 | 141 | Influenza estacional | FLU-25-0417 |
-| 08e-immunization-td | completed | 2025-04-03T10:10:00-05:00 | 09 | Td (tétanos y difteria, adultos) | TD-24-1180 |
-
-(El archivo de fhirviews conserva una versión anterior del caso: usa **Td**, el
-nombre internacional de la vacuna que en Ecuador se llama **dT**, y el código
-`C50.9` en lugar de `C50.4`.)
+| 08e-immunization-td | completed | 2025-04-03T10:10:00-05:00 | 09 | dT (tétanos y difteria, adultos) | TD-24-1180 |
 
 Tres filas, pero **dos vacunas aplicadas**. La primera es la influenza que se
 difirió porque Luis tenía fiebre (módulo 08): existe como registro, con su
