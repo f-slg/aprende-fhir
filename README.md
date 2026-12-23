@@ -124,12 +124,11 @@ hagas un módulo y cuentes dónde te trabaste, en el
 ## Cómo citar
 
 > Salas Guerrero, R. F., & Canto Rondón, S. (2026). *Aprende FHIR desde cero:
-> taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano* (versión 1.0.0).
-> Zenodo. <https://doi.org/10.5281/zenodo.25549761>
+> taller práctico de HL7 FHIR R4 con un caso clínico ecuatoriano* (versión 1.0.1).
+> Zenodo. <https://doi.org/10.5281/zenodo.25549760>
 
-Ese DOI es el de la versión 1.0.0. Para citar el taller en general, usa
-[10.5281/zenodo.25549760](https://doi.org/10.5281/zenodo.25549760), que lleva
-siempre a la versión más reciente.
+Ese DOI lleva siempre a la versión más reciente. En Zenodo, cada versión tiene
+además su propio DOI, por si necesitas citar una en concreto.
 
 GitHub ofrece la cita en otros formatos con **Cite this repository**
 ([`CITATION.cff`](CITATION.cff)).
