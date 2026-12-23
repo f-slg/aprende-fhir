@@ -116,7 +116,7 @@
       },
       "text": {
         "status": "generated",
-        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>Td, refuerzo (3 de abril de 2025).</p></div>"
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>dT, refuerzo (3 de abril de 2025).</p></div>"
       },
       "entry": [
         {
@@ -125,7 +125,7 @@
         },
         {
           "reference": "Immunization/{{tdImmunizationId}}",
-          "display": "Td, 3 de abril de 2025"
+          "display": "dT, 3 de abril de 2025"
         }
       ]
     },

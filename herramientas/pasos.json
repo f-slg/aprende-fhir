@@ -415,7 +415,7 @@
     {
       "id": "08e",
       "modulo": "08-vacunacion",
-      "nombre": "Refuerzo de Td",
+      "nombre": "Refuerzo de dT",
       "metodo": "POST",
       "ruta": "Immunization",
       "archivo": "modulos/08-vacunacion/soluciones/08e_immunization_td.json",

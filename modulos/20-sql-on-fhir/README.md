@@ -496,6 +496,9 @@ antes de agregar.**
 | flu-immunization | completed | 2025-04-03T10:10:00-05:00 | 141 | Influenza estacional | FLU-25-0417 |
 | 08e-immunization-td | completed | 2025-04-03T10:10:00-05:00 | 09 | Td (tétanos y difteria, adultos) | TD-24-1180 |
 
+(El archivo de fhirviews usa **Td**, el nombre internacional de la vacuna que
+en Ecuador se llama **dT**: ver el módulo 08.)
+
 Tres filas, pero **dos vacunas aplicadas**. La primera es la influenza que se
 difirió porque Luis tenía fiebre (módulo 08): existe como registro, con su
 motivo, pero no se puso. Por eso no tiene lote.

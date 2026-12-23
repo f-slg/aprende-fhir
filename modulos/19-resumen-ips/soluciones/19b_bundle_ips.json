@@ -127,7 +127,7 @@
             },
             "text": {
               "status": "generated",
-              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>Td, refuerzo (3 de abril de 2025).</p></div>"
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Influenza estacional (3 de abril de 2025).</p><p>dT, refuerzo (3 de abril de 2025).</p></div>"
             },
             "entry": [
               {
@@ -136,7 +136,7 @@
               },
               {
                 "reference": "urn:uuid:7a34d1ce-2f4f-5266-bcba-2bfbbc582b04",
-                "display": "Td, 3 de abril de 2025"
+                "display": "dT, 3 de abril de 2025"
               }
             ]
           },
@@ -826,7 +826,7 @@
         "resourceType": "Immunization",
         "text": {
           "status": "generated",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Refuerzo de Td (tétanos y difteria), 0,5 mL IM en el brazo derecho, lote TD-24-1180.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Refuerzo de dT (tétanos y difteria), 0,5 mL IM en el brazo derecho, lote TD-24-1180.</p></div>"
         },
         "status": "completed",
         "vaccineCode": {
@@ -837,7 +837,7 @@
               "display": "Td (adult), 2 Lf tetanus toxoid, preservative free, adsorbed"
             }
           ],
-          "text": "Td (tétanos y difteria, adultos)"
+          "text": "dT (tétanos y difteria, adultos)"
         },
         "patient": {
           "reference": "urn:uuid:e0a33887-7d17-5a74-b931-ff942cb15b50",
@@ -876,7 +876,7 @@
         },
         "protocolApplied": [
           {
-            "series": "Esquema de adultos (refuerzo cada 10 años)",
+            "series": "Refuerzo de dT en adultos (cada 10 años)",
             "targetDisease": [
               {
                 "coding": [
@@ -887,10 +887,19 @@
                   }
                 ],
                 "text": "Tétanos"
+              },
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "397428000",
+                    "display": "Diphtheria"
+                  }
+                ],
+                "text": "Difteria"
               }
             ],
-            "doseNumberPositiveInt": 4,
-            "seriesDosesPositiveInt": 4
+            "doseNumberString": "Refuerzo"
           }
         ]
       }
