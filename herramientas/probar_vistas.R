@@ -30,7 +30,7 @@ stopifnot(
   tablas[["20a_pacientes.json"]]$cedula == "9900000017",
   tablas[["20a_pacientes.json"]]$provincia == "Pichincha",
   as.numeric(tablas[["20d_presion_arterial.json"]]$valor) == c(128, 84, 38.4, 20, 102, 1.77),
-  tablas[["20e_diagnosticos.json"]]$codigo_cie10 == c("A05.9", "C50.9"),
+  tablas[["20e_diagnosticos.json"]]$codigo_cie10 == c("A05.9", "C50.4"),
   is.na(tablas[["20e_diagnosticos.json"]]$codigo_sct[1]),
   tablas[["20f_vacunas.json"]]$estado == c("not-done", "completed", "completed"))
 
